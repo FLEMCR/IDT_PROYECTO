@@ -331,7 +331,6 @@ body.conectando #lienzo:active {
   padding: 6px 8px 8px;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
   justify-content: space-between;
-  cursor: default;
 }
 .reacciones button {
   display: inline-flex;
@@ -424,7 +423,7 @@ body.conectando #lienzo:active {
   z-index: 1;
   overflow: visible;
   box-sizing: border-box;
-  cursor: grab;
+  cursor: move;
 }
 .pool.pool-arrastrando {
   z-index: 3;
@@ -443,7 +442,7 @@ body.conectando #lienzo:active {
   gap: 12px;
   padding: 12px 10px;
   border-right: 1.5px solid #f0f1f5;
-  cursor: grab;
+  cursor: move;
   touch-action: none;
   min-height: 0;
 }
@@ -488,7 +487,7 @@ body.conectando #lienzo:active {
 }
 .pool-cuerpo {
   flex: 1 1 auto;
-  cursor: grab;
+  cursor: move;
   touch-action: none;
   min-width: 0;
 }

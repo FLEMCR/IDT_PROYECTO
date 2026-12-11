@@ -512,6 +512,17 @@ const crearElementoNota = (id, datos) => {
     enfocarNota(id);
     // Clic fuera del texto -> deja de editar: flechas/teclas actuan sobre la nota
     if (e.target !== texto) texto.blur();
+
+    // Táctil: pulsado sostenido en cualquier punto de la nota (no barra/aas/botones)
+    // arrastra la nota con el dedo
+    if (e.pointerType === "touch"
+        && !e.target.closest(".barra")
+        && !e.target.closest(".asa")
+        && !e.target.closest(".reacciones")
+        && !e.target.closest(".editar")
+        && !e.target.closest(".borrar")) {
+      iniciarArrastreNotaTactil(e, id);
+    }
   });
 
   barra.addEventListener("pointerdown", (e) => iniciarArrastreNota(e, id));
@@ -577,16 +588,11 @@ const eliminarElementoNota = (id) => {
   pintarConexiones();
 };
 
-const iniciarArrastreNota = (e, id) => {
-  e.preventDefault();
-  const nota = notas.get(id);
-  if (!nota) return;
-  const barInicialX = e.clientX, barInicialY = e.clientY;
-  const origX = nota.datos.x || 0, origY = nota.datos.y || 0;
-
+// Núcleo de arrastre de una nota (compartido por mouse, tactil y pulsacion larga)
+const hacerArrastreNota = (id, nota, startX, startY, origX, origY) => {
   const alMover = (ev) => {
-    const dx = (ev.clientX - barInicialX) / vista.escala;
-    const dy = (ev.clientY - barInicialY) / vista.escala;
+    const dx = (ev.clientX - startX) / vista.escala;
+    const dy = (ev.clientY - startY) / vista.escala;
     nota.datos.x = origX + dx;
     nota.datos.y = origY + dy;
     nota.el.style.left = nota.datos.x + "px";
@@ -602,6 +608,51 @@ const iniciarArrastreNota = (e, id) => {
   window.addEventListener("pointermove", alMover);
   window.addEventListener("pointerup", alSoltar);
   window.addEventListener("pointercancel", alSoltar);
+};
+
+const iniciarArrastreNota = (e, id) => {
+  e.preventDefault();
+  const nota = notas.get(id);
+  if (!nota) return;
+  hacerArrastreNota(id, nota, e.clientX, e.clientY, nota.datos.x || 0, nota.datos.y || 0);
+};
+
+// Arrastre táctil: pulsado sostenido (>8px) en cualquier parte de la nota arrastra;
+// un toque breve (sin moverse) deja enfocar el texto (escribir).
+const iniciarArrastreNotaTactil = (e, id) => {
+  const nota = notas.get(id);
+  if (!nota) return;
+  const startX = e.clientX, startY = e.clientY;
+  const origX = nota.datos.x || 0, origY = nota.datos.y || 0;
+  let arrastrando = false;
+  let ya = false;
+
+  const alMover = (ev) => {
+    const dx = ev.clientX - startX, dy = ev.clientY - startY;
+    if (!arrastrando) {
+      if (Math.hypot(dx, dy) < 9) return;
+      arrastrando = true;
+      ya = true;
+      const texto = nota.el.querySelector(".texto");
+      if (texto && typeof texto.blur === "function") texto.blur();
+      hacerArrastreNota(id, nota, startX, startY, origX, origY);
+    }
+  };
+  const alSoltar = () => {
+    window.removeEventListener("pointermove", alMover);
+    window.removeEventListener("pointerup", alSoltar);
+    window.removeEventListener("pointercancel", alSoltar);
+    if (!arrastrando) {
+      // toque breve: dejar enfocar el texto (escribir)
+      nota.el.querySelector(".texto")?.focus();
+    }
+  };
+  window.addEventListener("pointermove", alMover);
+  window.addEventListener("pointerup", alSoltar);
+  window.addEventListener("pointercancel", alSoltar);
+  if (!ya) {
+    // si no hay arrastre posible, el toque queda como edición del texto
+  }
 };
 
 const agregarNota = (pantallaX, pantallaY) => {
