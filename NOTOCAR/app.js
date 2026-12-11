@@ -1001,7 +1001,7 @@ document.getElementById("boton-centralizar").addEventListener("click", centraliz
 
 /* -------------------------------------------------------------------------
  * 12) CONEXIONES ENTRE NOTAS (circulo de la esquina superior izquierda)
- *     Encima: curva bezier suave + flecha en el extremo destino.
+ *     Encima: linea recta + flecha al final de la linea (junto a la nota destino).
  * ----------------------------------------------------------------------- */
 const obtenerRectNota = (datos, el) => ({
   x: datos.x || 0,
@@ -1021,19 +1021,13 @@ const puntoBorde = (rect, cx, cy) => {
   return { x: centroX + dx * t, y: centroY + dy * t };
 };
 
-// Ruta curva suave: Bezier cuadrático con punto de control perpendicular
-const rutaCurva = (a, b, offset) => {
-  const dx = b.x - a.x, dy = b.y - a.y;
-  const d = Math.hypot(dx, dy) || 1;
-  const midX = (a.x + b.x) / 2, midY = (a.y + b.y) / 2;
-  const nx = -dy / d, ny = dx / d;
-  const off = Math.min(offset !== undefined ? offset : 70, d * 0.25);
-  return {
-    d: `M ${a.x} ${a.y} Q ${midX + nx * off} ${midY + ny * off} ${b.x} ${b.y}`,
-    cx: midX + nx * off,
-    cy: midY + ny * off,
-  };
-};
+// Ruta recta entre dos puntos. cx/cy apuntan a la nota origen para que el
+// grosor de la linea sea la direccion real (no un punto de control).
+const rutaLinea = (a, b) => ({
+  d: `M ${a.x} ${a.y} L ${b.x} ${b.y}`,
+  cx: a.x,
+  cy: a.y,
+});
 
 // Punta de flecha triangular al final de una curva
 const construirPunta = (b, cx, cy, longitud = 15, ancho = 11) => {
@@ -1055,7 +1049,7 @@ const ajustarPuntoFinal = (b, hacia, margen) => {
 
 const dibujarConexion = (id, a, b, flags = {}) => {
   const { temporaria = false, cargarPunta = true } = flags;
-  const ruta = rutaCurva(a, b);
+  const ruta = rutaLinea(a, b);
   const hit = document.createElementNS(ESTILO_NS, "path");
   hit.setAttribute("d", ruta.d);
   hit.setAttribute("class", "conexion-hit");
@@ -1108,7 +1102,7 @@ const pintarConexiones = () => {
     const centroDe = { x: rectDe.x + rectDe.w / 2, y: rectDe.y + rectDe.h / 2 };
     const a = puntoBorde(rectDe, centroPara.x, centroPara.y);
     const b = puntoBorde(rectPara, centroDe.x, centroDe.y);
-    const bAjustado = ajustarPuntoFinal(b, centroDe, 10);
+    const bAjustado = ajustarPuntoFinal(b, centroDe, 4);
     dibujarConexion(id, a, bAjustado, { cargarPunta: true });
   }
 };
@@ -1151,7 +1145,7 @@ const iniciarConexion = (e, id) => {
     const { x: cx, y: cy } = pantallaAMundo(ev.clientX, ev.clientY);
     const rect = obtenerRectNota(nota.datos, nota.el);
     const inicio = puntoBorde(rect, cx, cy);
-    const ruta = rutaCurva(inicio, { x: cx, y: cy });
+    const ruta = rutaLinea(inicio, { x: cx, y: cy });
     arco.linea.setAttribute("d", ruta.d);
     // punta temporal apuntando al cursor
     arco.punta.setAttribute("d", construirPunta({ x: cx, y: cy }, ruta.cx, ruta.cy, 13, 9));

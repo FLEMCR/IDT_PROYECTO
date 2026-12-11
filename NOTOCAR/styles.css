@@ -395,78 +395,84 @@ body.conectando #lienzo:active {
   }
 }
 
-/* ===== Pools ===== */
+/* ===== Pools: solo el borde es visible (interior transparente) ===== */
 .pool {
   position: absolute;
-  background: #ffffff;
-  border: 1px solid #e5e7ee;
+  background: transparent;
+  border: 2px solid #f0f1f5;
   border-radius: 12px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30);
   display: flex;
-  flex-direction: column;
-  color: #1a1a1a;
+  flex-direction: row;
+  color: #ffffff;
   z-index: 1;
   overflow: visible;
+  box-sizing: border-box;
 }
 .pool.pool-arrastrando {
   z-index: 3;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+  border-color: #cfe0ff;
+  box-shadow: 0 0 0 1px rgba(207, 224, 255, 0.35);
 }
 .pool.pool-transicion {
   transition: left 0.22s ease, top 0.22s ease, width 0.22s ease, height 0.22s ease;
 }
 .pool-header {
+  flex: 0 0 128px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 12px;
-  border-bottom: 1px solid #e8eaef;
-  border-radius: 12px 12px 0 0;
-  background: #f7f8fa;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 10px;
+  border-right: 1.5px solid #f0f1f5;
   cursor: move;
   touch-action: none;
+  min-height: 0;
 }
 .pool-nombre {
   font-weight: 700;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.02em;
+  color: #ffffff;
   min-width: 40px;
+  max-width: 100%;
   outline: none;
   border-radius: 6px;
-  padding: 2px 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  padding: 4px 6px;
+  text-align: center;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
   cursor: text;
+  transition: background 0.12s ease;
 }
 .pool-nombre:focus {
-  background: rgba(0, 0, 0, 0.07);
+  background: rgba(255, 255, 255, 0.12);
 }
 .pool-borrar {
   cursor: pointer;
   border: none;
   background: transparent;
-  color: #6b7280;
+  color: rgba(255, 255, 255, 0.72);
   display: inline-flex;
   align-items: center;
   border-radius: 6px;
-  min-width: 26px;
-  min-height: 26px;
+  min-width: 28px;
+  min-height: 28px;
   justify-content: center;
   opacity: 0.85;
   transition: opacity 0.12s ease, background 0.12s ease, color 0.12s ease;
 }
 .pool-borrar:hover {
-  background: rgba(0, 0, 0, 0.08);
-  color: #8f1f1f;
+  background: rgba(255, 96, 96, 0.22);
+  color: #ffd2d2;
   opacity: 1;
 }
 .pool-cuerpo {
   flex: 1 1 auto;
   cursor: move;
-  border-radius: 0 0 12px 12px;
   touch-action: none;
+  min-width: 0;
 }
 .pool-snap {
   position: absolute;
@@ -570,12 +576,12 @@ body.conectando #lienzo:active {
 /* ===== Handles de estiramiento del pool ===== */
 .pool-handle {
   position: absolute;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1.5px solid rgba(0, 0, 0, 0.32);
+  background: #ffffff;
+  border: 1.5px solid rgba(20, 22, 28, 0.55);
   z-index: 3;
   touch-action: none;
   transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 .pool-handle::after {
   content: "";
