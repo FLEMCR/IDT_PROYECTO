@@ -468,23 +468,6 @@ body.conectando #lienzo:active {
   border-radius: 0 0 12px 12px;
   touch-action: none;
 }
-.pool-resize {
-  position: absolute;
-  right: 6px;
-  bottom: 6px;
-  width: 18px;
-  height: 18px;
-  border-right: 2px solid rgba(0, 0, 0, 0.28);
-  border-bottom: 2px solid rgba(0, 0, 0, 0.28);
-  border-bottom-right-radius: 6px;
-  cursor: nwse-resize;
-  touch-action: none;
-  border-radius: 0 0 6px 0;
-  transition: border-color 0.12s ease;
-}
-.pool-resize:hover {
-  border-color: rgba(0, 0, 0, 0.5);
-}
 .pool-snap {
   position: absolute;
   background: rgba(147, 196, 255, 0.16);
@@ -582,4 +565,52 @@ body.conectando #lienzo:active {
 }
 .conexion-tip-temporal {
   pointer-events: none;
+}
+
+/* ===== Handles de estiramiento del pool ===== */
+.pool-handle {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(0, 0, 0, 0.32);
+  z-index: 3;
+  touch-action: none;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+.pool-handle::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+}
+.pool-handle:hover {
+  background: #cfe0ff;
+  border-color: #93c4ff;
+  box-shadow: 0 2px 6px rgba(147, 196, 255, 0.4);
+}
+.pool-handle-tl { top: -10px; left: -10px; width: 18px; height: 18px; cursor: nwse-resize; border-radius: 5px; }
+.pool-handle-tr { top: -10px; right: -10px; width: 18px; height: 18px; cursor: nesw-resize; border-radius: 5px; }
+.pool-handle-bl { bottom: -10px; left: -10px; width: 18px; height: 18px; cursor: nesw-resize; border-radius: 5px; }
+.pool-handle-br { bottom: -10px; right: -10px; width: 18px; height: 18px; cursor: nwse-resize; border-radius: 5px; }
+.pool-handle-n { top: -10px; left: 50%; transform: translateX(-50%); width: 34px; height: 12px; cursor: ns-resize; border-radius: 6px; }
+.pool-handle-s { bottom: -10px; left: 50%; transform: translateX(-50%); width: 34px; height: 12px; cursor: ns-resize; border-radius: 6px; }
+.pool-handle-w { left: -10px; top: 50%; transform: translateY(-50%); width: 12px; height: 34px; cursor: ew-resize; border-radius: 6px; }
+.pool-handle-e { right: -10px; top: 50%; transform: translateY(-50%); width: 12px; height: 34px; cursor: ew-resize; border-radius: 6px; }
+
+/* ===== Fade al borrar (nota / pool) ===== */
+.nota-borrando {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+.pool-borrando {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+
+/* Arrastre de resize: el pool sube sobre las notas para que los tiradores
+   sean accesibles incluso si una nota está en el borde */
+.pool.pool-resizando {
+  z-index: 20;
 }

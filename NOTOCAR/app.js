@@ -48,6 +48,7 @@ const pools = new Map();            // id -> { el, datos }
 const conexiones = new Map();       // id -> { de, para }
 let refsFirebase = null;
 let contadorZ = 10;
+let notaEnfocada = null;
 
 const ESTILO_NS = "http://www.w3.org/2000/svg";
 let ultimoToqueLinea = 0, ultimoToqueLineaX = 0, ultimoToqueLineaY = 0;
@@ -305,7 +306,38 @@ modal.addEventListener("click", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !modal.classList.contains("oculto")) cerrarModal();
+  const modalAbierto = !modal.classList.contains("oculto");
+  if (e.key === "Escape") {
+    if (modalAbierto) cerrarModal();
+    return;
+  }
+  if (modalAbierto) return;
+
+  const activo = document.activeElement;
+  const escribiendo = activo && (activo.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(activo.tagName));
+  if (escribiendo) return;
+
+  if (e.key === "Delete" || e.key === "Backspace") {
+    if (notaEnfocada && notas.has(notaEnfocada)) {
+      e.preventDefault();
+      const nota = notas.get(notaEnfocada);
+      const id = notaEnfocada;
+      abrirModal("¿Borrar nota?", "Esta acción no se puede deshacer.", () => {
+        nota.el.classList.add("nota-borrando");
+        setTimeout(() => {
+          persistirBorradoNota(id);
+          eliminarElementoNota(id);
+          if (notaEnfocada === id) notaEnfocada = null;
+        }, 210);
+      });
+    }
+    return;
+  }
+  if ((e.ctrlKey || e.metaKey) && (e.key === "n" || e.key === "N")) {
+    e.preventDefault();
+    agregarPool();
+    return;
+  }
 });
 
 /* -------------------------------------------------------------------------
@@ -398,6 +430,7 @@ const crearElementoNota = (id, datos) => {
   el.addEventListener("pointerdown", () => {
     contadorZ += 1;
     nota.el.style.zIndex = contadorZ;
+    notaEnfocada = id;
   });
 
   barra.addEventListener("pointerdown", (e) => iniciarArrastreNota(e, id));
@@ -413,8 +446,11 @@ const crearElementoNota = (id, datos) => {
 
   botonBorrar.addEventListener("click", () => {
     abrirModal("¿Borrar nota?", "Esta acción no se puede deshacer.", () => {
-      persistirBorradoNota(id);
-      eliminarElementoNota(id);
+      nota.el.classList.add("nota-borrando");
+      setTimeout(() => {
+        persistirBorradoNota(id);
+        eliminarElementoNota(id);
+      }, 210);
     });
   });
 
@@ -534,13 +570,28 @@ const crearElementoPool = (id, datos) => {
   const cuerpo = document.createElement("div");
   cuerpo.className = "pool-cuerpo";
 
-  const resize = document.createElement("div");
-  resize.className = "pool-resize";
-  resize.title = "Estira el pool";
+  // Handles de estiramiento por costado/esquina
+  const HANDLE_DIRS = [
+    { key: "tl", cls: "pool-handle-tl" },
+    { key: "tr", cls: "pool-handle-tr" },
+    { key: "bl", cls: "pool-handle-bl" },
+    { key: "br", cls: "pool-handle-br" },
+    { key: "n", cls: "pool-handle-n" },
+    { key: "s", cls: "pool-handle-s" },
+    { key: "w", cls: "pool-handle-w" },
+    { key: "e", cls: "pool-handle-e" },
+  ];
+  for (const { key, cls } of HANDLE_DIRS) {
+    const hd = document.createElement("div");
+    hd.className = `pool-handle ${cls}`;
+    hd.dataset.dir = key;
+    hd.title = "Estira el pool";
+    el.appendChild(hd);
+    hd.addEventListener("pointerdown", (e) => iniciarArrastreResize(e, id, key));
+  }
 
   el.appendChild(header);
   el.appendChild(cuerpo);
-  el.appendChild(resize);
   mundo.appendChild(el);
 
   const pool = { el, datos: { ...datos } };
@@ -562,12 +613,13 @@ const crearElementoPool = (id, datos) => {
 
   botonBorrar.addEventListener("click", () => {
     abrirModal("¿Borrar pool?", "Las notas dentro del pool no se borran.", () => {
-      persistirBorradoPool(id);
-      eliminarElementoPool(id);
+      pool.el.classList.add("pool-borrando");
+      setTimeout(() => {
+        persistirBorradoPool(id);
+        eliminarElementoPool(id);
+      }, 190);
     });
   });
-
-  resize.addEventListener("pointerdown", (e) => iniciarArrastreResize(e, id));
 
   return pool;
 };
@@ -620,7 +672,7 @@ const buscarSnapY = (id, nx, ny, nw, nh) => {
     if (pid === id) continue;
     const d = p.datos;
     const overlapX = Math.min(nx + nw, d.x + d.w) - Math.max(nx, d.x);
-    if (overlapX < nw * 0.4) continue;  // sin cierta superposicion horizontal no hay pega
+    if (overlapX < nw * 0.25) continue;  // sin cierta superposicion horizontal no hay pega
     // Una sola regla: cuando el pool queda completamente por arriba/abajo del otro y
     // está dentro del rango de atraccion vertical, se acopla.
     if (ny + nh <= d.y) {
@@ -718,38 +770,109 @@ const iniciarArrastrePool = (e, id) => {
   window.addEventListener("pointercancel", alSoltar);
 };
 
-const iniciarArrastreResize = (e, id) => {
+// Direcciones de resize: cada handle ajusta ejes distintos.
+// dx/dy mueven la esquina, w/h ajustan el tamaño.
+const DIRS_RESIZE = {
+  "br": { dx: 0, dy: 0, dw: 1, dh: 1 },   // esquina inferior derecha
+  "bl": { dx: -1, dy: 0, dw: -1, dh: 1 },  // esquina inferior izquierda
+  "tr": { dx: 0, dy: -1, dw: 1, dh: -1 },  // esquina superior derecha
+  "tl": { dx: -1, dy: -1, dw: -1, dh: -1 },// esquina superior izquierda
+  "e":  { dx: 0, dy: 0, dw: 1, dh: 0 },    // borde derecho
+  "w":  { dx: -1, dy: 0, dw: -1, dh: 0 },   // borde izquierdo
+  "s":  { dx: 0, dy: 0, dw: 0, dh: 1 },     // borde inferior
+  "n":  { dx: 0, dy: -1, dw: 0, dh: -1 },   // borde superior
+};
+
+const iniciarArrastreResize = (e, id, dir) => {
   e.preventDefault();
   e.stopPropagation();
   const pool = pools.get(id);
   if (!pool) return;
+  const d = DIRS_RESIZE[dir];
+  if (!d) return;
+  pool.el.classList.add("pool-resizando");
   const startX = e.clientX, startY = e.clientY;
+  const origX = pool.datos.x || 0, origY = pool.datos.y || 0;
   const origW = pool.datos.w || 520, origH = pool.datos.h || 360;
+  const minW = 260, minH = 160;
+
+  // Notas contenidas geométricamente: deben seguir al borde cuando el pool se
+  // mueve por el lado/esquina
+  const contenidas = [...notas.entries()]
+    .filter(([, n]) => puntoDentro(n.datos, { x: origX, y: origY, w: origW, h: origH }))
+    .map(([id, n]) => ({ id, nota: n }));
+
+  let prevX = origX, prevY = origY;
 
   const alMover = (ev) => {
-    const w = Math.max(260, origW + (ev.clientX - startX) / vista.escala);
-    const h = Math.max(160, origH + (ev.clientY - startY) / vista.escala);
-    pool.datos.w = w; pool.datos.h = h;
-    pool.el.style.width = w + "px";
-    pool.el.style.height = h + "px";
+    const dx = (ev.clientX - startX) / vista.escala;
+    const dy = (ev.clientY - startY) / vista.escala;
+    let newX = origX, newY = origY, newW = origW, newH = origH;
+    if (d.dx !== 0) {
+      const proposed = origW + dx * d.dw;
+      const clamp = Math.max(minW, proposed);
+      newW = clamp;
+      newX = origX + (origW - clamp);
+    }
+    if (d.dw !== 0 && d.dx === 0) {
+      newW = Math.max(minW, origW + dx * d.dw);
+    }
+    if (d.dy !== 0) {
+      const proposed = origH + dy * d.dh;
+      const clamp = Math.max(minH, proposed);
+      newH = clamp;
+      newY = origY + (origH - clamp);
+    }
+    if (d.dh !== 0 && d.dy === 0) {
+      newH = Math.max(minH, origH + dy * d.dh);
+    }
+    pool.datos.x = newX; pool.datos.y = newY;
+    pool.datos.w = newW; pool.datos.h = newH;
+    pool.el.style.left = newX + "px";
+    pool.el.style.top = newY + "px";
+    pool.el.style.width = newW + "px";
+    pool.el.style.height = newH + "px";
+
+    // Mover contenido junto con el borde (delta de origen)
+    const deltaX = newX - prevX, deltaY = newY - prevY;
+    if (deltaX !== 0 || deltaY !== 0) {
+      for (const c of contenidas) {
+        c.nota.datos.x += deltaX; c.nota.datos.y += deltaY;
+        c.nota.el.style.left = c.nota.datos.x + "px";
+        c.nota.el.style.top = c.nota.datos.y + "px";
+      }
+      prevX = newX; prevY = newY;
+    }
     pintarConexiones();
   };
   const alSoltar = () => {
     window.removeEventListener("pointermove", alMover);
     window.removeEventListener("pointerup", alSoltar);
     window.removeEventListener("pointercancel", alSoltar);
+    pool.el.classList.remove("pool-resizando");
     persistirPool(id, pool.datos);
+    contenidas.forEach((c) => persistirNota(c.id, c.nota.datos));
   };
   window.addEventListener("pointermove", alMover);
   window.addEventListener("pointerup", alSoltar);
   window.addEventListener("pointercancel", alSoltar);
 };
 
+const siguienteNombrePool = () => {
+  // máximo número usado por pools actuales + 1 (nombres "Pool N")
+  let max = pools.size;
+  pools.forEach((p) => {
+    const m = /Pool\s+(\d+)\s*$/.exec((p.datos.nombre || "").trim());
+    if (m) max = Math.max(max, parseInt(m[1], 10));
+  });
+  return "Pool " + (max + 1);
+};
+
 const agregarPool = () => {
   const id = "p_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
   const rect = lienzo.getBoundingClientRect();
   const centro = pantallaAMundo(rect.left + rect.width / 2, rect.top + rect.height / 2);
-  const nombre = "Pool " + (pools.size + 1);
+  const nombre = siguienteNombrePool();
   const datos = {
     nombre,
     x: Math.round(centro.x - 260),
