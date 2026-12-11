@@ -1,0 +1,123 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2_player"]
+[ext_resource type="Script" path="res://scripts/teacher.gd" id="3_teacher"]
+
+[sub_resource type="RectangleShape2D" id="SR_player"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="SR_teacher"]
+size = Vector2(36, 36)
+
+[sub_resource type="RectangleShape2D" id="SR_goal"]
+size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="SR_wall_h"]
+size = Vector2(960, 20)
+
+[sub_resource type="RectangleShape2D" id="SR_wall_v"]
+size = Vector2(20, 540)
+
+[sub_resource type="RectangleShape2D" id="SR_wall_m"]
+size = Vector2(300, 20)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_game")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Background" type="ColorRect" parent="World"]
+position = Vector2(0, 0)
+size = Vector2(960, 540)
+color = Color(0.08, 0.09, 0.12, 1)
+
+[node name="WallTop" type="StaticBody2D" parent="World"]
+position = Vector2(480, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallTop"]
+shape = SubResource("SR_wall_h")
+
+[node name="Visual" type="Polygon2D" parent="World/WallTop"]
+polygon = PackedVector2Array(-480, -10, 480, -10, 480, 10, -480, 10)
+color = Color(0.25, 0.27, 0.32, 1)
+
+[node name="WallBottom" type="StaticBody2D" parent="World"]
+position = Vector2(480, 530)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallBottom"]
+shape = SubResource("SR_wall_h")
+
+[node name="Visual" type="Polygon2D" parent="World/WallBottom"]
+polygon = PackedVector2Array(-480, -10, 480, -10, 480, 10, -480, 10)
+color = Color(0.25, 0.27, 0.32, 1)
+
+[node name="WallLeft" type="StaticBody2D" parent="World"]
+position = Vector2(10, 270)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallLeft"]
+shape = SubResource("SR_wall_v")
+
+[node name="Visual" type="Polygon2D" parent="World/WallLeft"]
+polygon = PackedVector2Array(-10, -270, 10, -270, 10, 270, -10, 270)
+color = Color(0.25, 0.27, 0.32, 1)
+
+[node name="WallRight" type="StaticBody2D" parent="World"]
+position = Vector2(950, 270)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallRight"]
+shape = SubResource("SR_wall_v")
+
+[node name="Visual" type="Polygon2D" parent="World/WallRight"]
+polygon = PackedVector2Array(-10, -270, 10, -270, 10, 270, -10, 270)
+color = Color(0.25, 0.27, 0.32, 1)
+
+[node name="WallMid" type="StaticBody2D" parent="World"]
+position = Vector2(480, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallMid"]
+shape = SubResource("SR_wall_m")
+
+[node name="Visual" type="Polygon2D" parent="World/WallMid"]
+polygon = PackedVector2Array(-150, -10, 150, -10, 150, 10, -150, 10)
+color = Color(0.25, 0.27, 0.32, 1)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(120, 120)
+script = ExtResource("2_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("SR_player")
+
+[node name="Visual" type="Polygon2D" parent="Player"]
+polygon = PackedVector2DArray(-16, -16, 16, -16, 16, 16, -16, 16)
+color = Color(0.2, 0.8, 1, 1)
+
+[node name="Teacher" type="CharacterBody2D" parent="."]
+position = Vector2(820, 420)
+script = ExtResource("3_teacher")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Teacher"]
+shape = SubResource("SR_teacher")
+
+[node name="Visual" type="Polygon2D" parent="Teacher"]
+polygon = PackedVector2DArray(-18, -18, 18, -18, 18, 18, -18, 18)
+color = Color(1, 0.25, 0.25, 1)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(820, 120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("SR_goal")
+
+[node name="Visual" type="Polygon2D" parent="Goal"]
+polygon = PackedVector2DArray(-20, -20, 20, -20, 20, 20, -20, 20)
+color = Color(0.3, 1, 0.4, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Label" parent="CanvasLayer"]
+offset_right = 960.0
+offset_bottom = 96.0
+text = "Cargando…"
+horizontal_alignment = 1
