@@ -38,10 +38,6 @@ y formas creativas de que "te descubran".
 | Motor     | **Godot** (4.2, GDScript)        | Gratis, open-source, un solo archivo, ideal para aprender. Mejor que Roblox (limitado a su plataforma) y mas practico que armar un `.exe` desde cero. |
 | Formato   | Juego de escritorio (`.exe`/app) | Godot exporta facil a Windows/Linux/Mac. Mas adelante se puede pensar en otras plataformas.                                                           |
 
-> **Por que NO Roblox ni un `.exe` hecho a mano?** Roblox te encierra en su
-> ecosistema y su propio lenguaje; un `.exe` desde cero (C++/Python) es demasiado
-> para empezar. Godot nos da un motor real, gratis y exportable, sin complicarnos.
-
 ---
 
 ## Concepto e historia (idea del grupo)
