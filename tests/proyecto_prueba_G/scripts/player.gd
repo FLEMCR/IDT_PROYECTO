@@ -1,6 +1,6 @@
 extends CharacterBody2D
 # =========================================================================
-# Jugador (estilo "Baldi"/sigilo): se mueve con WASD o flechas.
+# Jugador (sigilo): se mueve con WASD o flechas.
 # Si mantiene ESPACIO está "usando el celular": va más lento y lo
 # descubren más fácil (lo lee game.gd a través de `using_phone`).
 # =========================================================================

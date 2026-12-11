@@ -1,9 +1,9 @@
 # proyecto_prueba_G - MVP de prueba en Godot (2D)
 
 Este es un proyecto **super básico** para aprender cómo funciona Godot antes de
-hacer el juego grande del instituto IDAT. Es un mini "sigilo" estilo
-*Baldi*: te mueves, un profesor patrulla, y tenés que llegar al examen sin que
-te descubran.
+hacer el juego grande del instituto IDAT. Es un mini juego de sigilo: te
+mueves, un profesor patrulla, y tenés que llegar al examen sin que te
+descubran.
 
 > Objetivo de esta carpeta: entender **escenas, nodos, GDScript, física e
 > input**. No es el juego final, es el "hola mundo" del grupo.

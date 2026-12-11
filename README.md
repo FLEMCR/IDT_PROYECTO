@@ -19,8 +19,8 @@ vibra de terror "real" relacionada con las clases y los examenes: la presion por
 aprobar, el plagio, los profesores vigilando, las camaras y la idea de que,
 si te descubren mirando el movil para pedir ayuda a la IA, te pillan.
 
-La inspiracion visual/mecanica es parecida a ***Baldi's Basics***: un entorno
-de escuela, persecucion y formas creativas de que "te descubran".
+El tono es de un juego de susto escolar: un entorno de escuela, persecucion
+y formas creativas de que "te descubran".
 
 ---
 
@@ -51,7 +51,7 @@ El juego se divide en niveles, siguiendo esta historia propuesta:
 4. **El recorrido con pesadillas:** el trayecto esta lleno de pesadillas,
    profesores fantasma, camaras y sustos.
 
-### Mecanicas clave (estilo *Baldi*)
+### Mecanicas clave
 - Te mueves por pasillos/aulas intentando no ser visto.
 - **El profesor patrulla** y te descubre si te acercas demasiado.
 - **Camaras de seguridad** que suman "sospecha" si te ven.
@@ -113,5 +113,3 @@ juego grande.
 - Idea y concepto: grupo de companeros del instituto **IDAT**.
 - Motor: **Godot 4.2** (2D).
 - Este repositorio es el punto de partida y esta pensado para ir creciendo poco a poco.
-
-> Proyecto en desarrollo. Si sos nuevo, empeza por el MVP de Godot.
