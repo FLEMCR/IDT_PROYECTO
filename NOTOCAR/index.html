@@ -14,7 +14,7 @@
     <header id="barra-herramientas">
       <div class="marca">IDEAS IDT</div>
       <div class="herramientas">
-        <button id="boton-nueva-nota" title="Añadir nota (o doble clic / doble toque)">
+        <button id="boton-nueva-nota" title="Añadir nota">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M12 5v14M5 12h14" />
           </svg>
@@ -41,7 +41,6 @@
           </svg>
           <span>Centrar</span>
         </button>
-        <span class="estado" id="estado">Cargando...</span>
       </div>
     </header>
 
@@ -53,7 +52,11 @@
     </main>
 
     <footer id="pistas">
-      Arrastra el fondo para moverte &middot; Rueda o pellizco para zoom &middot; Doble clic / doble toque para crear nota &middot; Arrastra la barra superior para moverla &middot; Toca el texto para editarlo &middot; Arrastra el círculo de la esquina superior izquierda para conectar notas &middot; Doble clic en una línea para borrarla
+      Arrastra el fondo para moverte &middot; Rueda o pellizco para zoom &middot; Botón Nueva para crear notas &middot; Arrastra la barra superior para moverlas &middot; Toca el texto para editarlo &middot; Arrastra el círculo de la esquina superior izquierda para conectar notas &middot; Doble clic en una línea para borrarla
     </footer>
+    <!-- Loader de arranque: muestra el brandeo hasta que el tablero esta listo -->
+    <div id="cargador" aria-hidden="true">
+      <span class="cargador-texto">IDT</span>
+    </div>
   </body>
 </html>

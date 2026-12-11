@@ -2,8 +2,7 @@
  * IDEAS IDT - Tablero de notas infinito (lienzo que se mueve y hace zoom)
  * Guarda las notas en Firebase Cloud Firestore para que cualquiera
  * pueda colaborar en la nube. Si Firebase falla, usa localStorage.
- * Funciona con raton y con tactil (un dedo = mover, pellizco = zoom,
- * doble toque = nueva nota).
+ * Funciona con raton y con tactil (un dedo = mover, pellizco = zoom).
  * ========================================================================= */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -29,15 +28,19 @@ const USAR_FIREBASE = FIREBASE_CONFIG.apiKey.startsWith("AIza");
 const CLAVE_NOTAS = "ideas_idt";
 const CLAVE_CONEXIONES = "ideas_idt_conexiones";
 const CLAVE_USUARIO = "ideas_idt_uid";
-const INTERVALO_BORRAR = 320;
 
 /* -------------------------------------------------------------------------
  * 2) ESTADO Y REFERENCIAS DEL DOM
  * ----------------------------------------------------------------------- */
+const ocultarCargador = () => {
+  if (!cargador || cargador.classList.contains("oculto")) return;
+  cargador.classList.add("oculto");
+  setTimeout(() => cargador.remove(), 450);
+};
 const lienzo = document.getElementById("lienzo");
 const mundo = document.getElementById("mundo");
 const capaConexiones = document.getElementById("conexiones");
-const estado = document.getElementById("estado");
+const cargador = document.getElementById("cargador");
 
 const vista = { x: 0, y: 0, escala: 1 };     // posición y zoom del lienzo
 const notas = new Map();                     // id -> { el, datos }
@@ -46,6 +49,7 @@ let refsFirebase = null;                     // { db, collection, doc, onSnapsho
 let contadorZ = 10;                          // para que las notas se apoyen unas sobre otras
 
 const ESTILO_NS = "http://www.w3.org/2000/svg";
+let ultimoToqueLinea = 0, ultimoToqueLineaX = 0, ultimoToqueLineaY = 0;
 
 /* -------------------------------------------------------------------------
  * 3) INICIO: conectar Firebase o usar localStorage
@@ -56,12 +60,12 @@ const iniciar = async () => {
       const app = initializeApp(FIREBASE_CONFIG);
       const db = getFirestore(app);
       refsFirebase = { db, collection, doc, onSnapshot, setDoc, deleteDoc };
-      estado.textContent = "Firebase conectado";
 
       onSnapshot(collection(db, "notes"), (snap) => {
         const datos = {};
         snap.forEach((d) => { datos[d.id] = d.data(); });
         aplicarDatosRemotos(datos);
+        ocultarCargador();
       });
 
       onSnapshot(collection(db, "conexiones"), (snap) => {
@@ -71,12 +75,12 @@ const iniciar = async () => {
       });
     } catch (error) {
       console.error(error);
-      estado.textContent = "Error Firebase -> modo local";
       reiniciarModoLocal();
+      ocultarCargador();
     }
   } else {
-    estado.textContent = "Modo local (sin Firebase)";
     reiniciarModoLocal();
+    ocultarCargador();
   }
 };
 
@@ -410,26 +414,6 @@ const finalizarPuntero = (e) => {
 lienzo.addEventListener("pointerup", finalizarPuntero);
 lienzo.addEventListener("pointercancel", finalizarPuntero);
 
-// Doble clic (raton) -> nueva nota en el punto
-lienzo.addEventListener("dblclick", (e) => {
-  if (e.target.closest(".nota")) return;
-  agregarNota(e.clientX, e.clientY);
-});
-
-// Doble toque (tactil) -> nueva nota
-let ultimoToque = 0, ultimoToqueX = 0, ultimoToqueY = 0;
-lienzo.addEventListener("pointerup", (e) => {
-  if (e.pointerType !== "touch") return;
-  if (e.target.closest(".nota")) return;
-  const ahora = Date.now();
-  if (ahora - ultimoToque < INTERVALO_BORRAR && Math.hypot(e.clientX - ultimoToqueX, e.clientY - ultimoToqueY) < 30) {
-    agregarNota(e.clientX, e.clientY);
-    ultimoToque = 0;
-  } else {
-    ultimoToque = ahora; ultimoToqueX = e.clientX; ultimoToqueY = e.clientY;
-  }
-});
-
 // Zoom con la rueda (raton), manteniendo el punto bajo el cursor
 lienzo.addEventListener("wheel", (e) => {
   e.preventDefault();
@@ -531,6 +515,16 @@ const dibujarConexion = (id, a, b) => {
   hit.setAttribute("fill", "none");
   hit.setAttribute("data-id", id);
   hit.addEventListener("dblclick", () => borrarConexion(id));
+  hit.addEventListener("pointerup", (e) => {
+    if (e.pointerType !== "touch") return;
+    const ahora = Date.now();
+    if (ahora - ultimoToqueLinea < 320 && Math.hypot(e.clientX - ultimoToqueLineaX, e.clientY - ultimoToqueLineaY) < 40) {
+      borrarConexion(id);
+      ultimoToqueLinea = 0;
+    } else {
+      ultimoToqueLinea = ahora; ultimoToqueLineaX = e.clientX; ultimoToqueLineaY = e.clientY;
+    }
+  });
 
   const linea = document.createElementNS(ESTILO_NS, "path");
   linea.setAttribute("d", `M ${a.x} ${a.y} L ${b.x} ${b.y}`);

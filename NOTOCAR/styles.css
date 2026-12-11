@@ -63,10 +63,35 @@ body {
 .herramientas button svg {
   display: block;
 }
-.estado {
-  font-size: 12px;
-  color: #9aa0ad;
-  margin-left: 4px;
+
+
+/* Cargador de arranque: cubre todo hasta que el tablero esta listo */
+#cargador {
+  position: fixed;
+  inset: 0;
+  background: #15171c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: opacity 0.4s ease;
+}
+#cargador.oculto {
+  opacity: 0;
+  pointer-events: none;
+}
+.cargador-texto {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 0.35em;
+  color: #e8eaf0;
+  text-transform: uppercase;
+  animation: pulso-cargador 1.5s ease-in-out infinite;
+  padding-left: 0.35em; /* corrige la letter-spacing visual */
+}
+@keyframes pulso-cargador {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
 }
 
 /* Lienzo */
