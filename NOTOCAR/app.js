@@ -61,6 +61,9 @@ const iniciar = async () => {
       const db = getFirestore(app);
       refsFirebase = { db, collection, doc, onSnapshot, setDoc, deleteDoc };
 
+      // Fallback: si Firebase no contesta en 5 s, mostramos el tablero igualmente
+      setTimeout(ocultarCargador, 5000);
+
       onSnapshot(collection(db, "notes"), (snap) => {
         const datos = {};
         snap.forEach((d) => { datos[d.id] = d.data(); });
