@@ -58,12 +58,12 @@ async function init() {
     } catch (err) {
       console.error(err);
       statusEl.textContent = "Error Firebase -> uso local";
-      const local = JSON.parse(localStorage.getItem("notocar") || "{}");
+      const local = JSON.parse(localStorage.getItem("ideas_idt") || "{}");
       applyRemote(local);
     }
   } else {
     statusEl.textContent = "Modo local (sin Firebase)";
-    const local = JSON.parse(localStorage.getItem("notocar") || "{}");
+    const local = JSON.parse(localStorage.getItem("ideas_idt") || "{}");
     applyRemote(local);
   }
 }
@@ -88,9 +88,9 @@ function persist(id, data) {
     setDoc(firebaseRefs.doc(firebaseRefs.db, "notes", id), data)
       .catch((e) => console.warn("Firebase write failed:", e));
   } else {
-    const all = JSON.parse(localStorage.getItem("notocar") || "{}");
+    const all = JSON.parse(localStorage.getItem("ideas_idt") || "{}");
     all[id] = data;
-    localStorage.setItem("notocar", JSON.stringify(all));
+    localStorage.setItem("ideas_idt", JSON.stringify(all));
   }
 }
 
@@ -100,9 +100,9 @@ function persistDelete(id) {
     deleteDoc(firebaseRefs.doc(firebaseRefs.db, "notes", id))
       .catch((e) => console.warn("Firebase delete failed:", e));
   } else {
-    const all = JSON.parse(localStorage.getItem("notocar") || "{}");
+    const all = JSON.parse(localStorage.getItem("ideas_idt") || "{}");
     delete all[id];
-    localStorage.setItem("notocar", JSON.stringify(all));
+    localStorage.setItem("ideas_idt", JSON.stringify(all));
   }
 }
 
