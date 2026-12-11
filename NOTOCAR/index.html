@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOTOCAR - Tablero de ideas del proyecto IDAT</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Firebase v9+ (modular, por CDN). Configurado en app.js -->
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- Barra de herramientas superior -->
+  <header id="toolbar">
+    <div class="brand">NOTOCAR</div>
+    <div class="tools">
+      <button id="addNote" title="Añadir una nota (o doble clic en el lienzo)">+ Nota</button>
+      <button id="zoomIn" title="Acercar">Zoom +</button>
+      <button id="zoomOut" title="Alejar">Zoom -</button>
+      <button id="resetView" title="Centrar y reiniciar el zoom">Centrar</button>
+      <span class="status" id="status">Cargando...</span>
+    </div>
+  </header>
+
+  <!-- El "viewport" es la ventana. El "world" es el lienzo gigante que se mueve/zoom -->
+  <main id="viewport">
+    <div id="world"></div>
+  </main>
+
+  <footer id="hint">
+    Arrastra el fondo para moverte - Rueda del raton para hacer zoom - Doble clic para crear nota -
+    Arrastra una nota para moverla - Clic en el texto para editarlo - X para borrarla
+  </footer>
+</body>
+</html>
