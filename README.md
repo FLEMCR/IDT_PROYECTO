@@ -24,13 +24,19 @@ y formas creativas de que "te descubran".
 
 ---
 
+## PAGINA WEB PARA DAR IDEAS (cualquier idea que se te ocurra asi no sea tan relacionado)
+
+- https://ideas-idt-proyecto.netlify.app/
+
+---
+
 ## Decisiones tecnicas (importantes)
 
-| Decision | Eleccion | Por que? |
-|----------|----------|-----------|
-| Dimension | **2D** | El 3D es mucho mas dificil y lento de hacer para un grupo principiante. El 2D nos permite avanzar rapido y enfocarnos en la jugabilidad. |
-| Motor | **Godot** (4.2, GDScript) | Gratis, open-source, un solo archivo, ideal para aprender. Mejor que Roblox (limitado a su plataforma) y mas practico que armar un `.exe` desde cero. |
-| Formato | Juego de escritorio (`.exe`/app) | Godot exporta facil a Windows/Linux/Mac. Mas adelante se puede pensar en otras plataformas. |
+| Decision  | Eleccion                         | Por que?                                                                                                                                              |
+| --------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dimension | **2D**                           | El 3D es mucho mas dificil y lento de hacer para un grupo principiante. El 2D nos permite avanzar rapido y enfocarnos en la jugabilidad.              |
+| Motor     | **Godot** (4.2, GDScript)        | Gratis, open-source, un solo archivo, ideal para aprender. Mejor que Roblox (limitado a su plataforma) y mas practico que armar un `.exe` desde cero. |
+| Formato   | Juego de escritorio (`.exe`/app) | Godot exporta facil a Windows/Linux/Mac. Mas adelante se puede pensar en otras plataformas.                                                           |
 
 > **Por que NO Roblox ni un `.exe` hecho a mano?** Roblox te encierra en su
 > ecosistema y su propio lenguaje; un `.exe` desde cero (C++/Python) es demasiado
@@ -52,6 +58,7 @@ El juego se divide en niveles, siguiendo esta historia propuesta:
    profesores fantasma, camaras y sustos.
 
 ### Mecanicas clave
+
 - Te mueves por pasillos/aulas intentando no ser visto.
 - **El profesor patrulla** y te descubre si te acercas demasiado.
 - **Camaras de seguridad** que suman "sospecha" si te ven.
@@ -87,6 +94,7 @@ IDT_PROYECTO/
 No hace falta saber programar para arrancar: seguí estos pasos.
 
 ### 1) Probar el MVP de Godot (lo primero)
+
 Anda a [`tests/proyecto_prueba_G/README.md`](tests/proyecto_prueba_G/README.md).
 Ahi esta paso a paso: descargar Godot 4.2, importar la carpeta y jugar con
 `F5`. Es un mini-juego para entender **escenas, nodos y GDScript** antes del
