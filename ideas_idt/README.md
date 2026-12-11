@@ -1,19 +1,19 @@
-# NOTOCAR - Tablero de ideas del proyecto IDAT
+# IDEAS IDT - Tablero de ideas del proyecto IDAT
 
 Un "lienzo infinito" donde pegamos notas con nuestras ideas para el juego.
 Podés **moverte** por el tablero, **hacer zoom** (acercar/alejar), **añadir notas**,
 **arrastrarlas**, **editar su texto** y **borrarlas**. Todo se guarda en la nube
 con **Firebase Cloud Firestore** para que cualquiera del grupo pueda colaborar
-al mismo tiempo.
+al mismo tiempo. Disenado para usarse tambien desde el celular.
 
 > Si Firebase no está disponible, la app funciona igual usando
 > `localStorage` de tu navegador (solo en tu computadora). Perfecto para probar.
 
 ---
 
-## Cómo usarlo (modo local, sin configurar nada)
+## Como usarlo (modo local, sin configurar nada)
 
-1. Abrí la carpeta `NOTOCAR`.
+1. Abrí la carpeta `ideas_idt`.
 2. Con algún servidor local (para que cargue bien el JS), desde la terminal:
    ```bash
    # Opcion A: Python (ya viene en casi todos lados)
@@ -22,8 +22,8 @@ al mismo tiempo.
    npx serve .
    ```
 3. Entrá a `http://localhost:8080` en tu navegador.
-4. ¡Listo! Doble clic en el fondo crea una nota; arrastrá el fondo para moverte;
-   rueda del ratón para zoom.
+4. ¡Listo! Doble clic (o doble toque en el celular) crea una nota; arrastrá el
+   fondo para moverte; rueda del ratón o pellizco para zoom.
 
 > Por qué un servidor y no abrir el archivo directo: el navegador bloquea
 > módulos (`type="module"`) si abrís con `file://`. Por eso usamos `http.server`.
@@ -85,9 +85,9 @@ notes / n_1700000000000_123
 
 ## Subirlo a Netlify (para que cualquiera lo use online)
 
-1. Subí esta carpeta `NOTOCAR` a un repo de GitHub (o usá "Drag & drop" en Netlify).
+1. Subí esta carpeta `ideas_idt` a un repo de GitHub (o usá "Drag & drop" en Netlify).
 2. En https://app.netlify.com -> **"Add new site" -> "Deploy manually"** y soltás
-   la carpeta `NOTOCAR`.
+   la carpeta `ideas_idt`.
 3. Netlify te da un link `https://xxxx.netlify.app`. Ese link lo pondremos en la
    descripción del repositorio principal.
 
@@ -95,11 +95,12 @@ notes / n_1700000000000_123
 
 ## Controles
 
-| Acción | Cómo |
+| Acción | Como |
 |--------|------|
-| Moverse por el tablero | Arrastrar el fondo |
-| Zoom | Rueda del ratón (o botones Zoom) |
-| Nueva nota | Doble clic en el fondo o botón **+ Nota** |
+| Moverse por el tablero | Arrastrar el fondo (un dedo en movil) |
+| Zoom | Rueda del ratón o pellizco con dos dedos |
+| Nueva nota | Doble clic / doble toque, o botón **Nueva** (centro de pantalla) |
 | Mover una nota | Arrastrar su barra superior |
-| Editar texto | Clic en el texto y escribir |
+| Editar texto | Tocar/hacer clic en el texto y escribir |
 | Borrar nota | Botón **X** de la nota |
+| Centrar | Botón **Centrar** (lleva al centro del lienzo) |

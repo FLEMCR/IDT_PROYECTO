@@ -1,0 +1,157 @@
+/* ===== IDEAS IDT · estilos ===== */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #15171c;
+  color: #eee;
+  overflow: hidden;
+}
+
+/* Layout en columna: barra arriba, lienzo al medio, pie abajo.
+   Asi el viewport ocupa el espacio restante aunque la barra crezca en movil. */
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Barra de herramientas */
+#toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #1f222b;
+  border-bottom: 1px solid #2c2f3a;
+  flex-wrap: wrap;
+}
+.brand {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: .5px;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #2c2f3a;
+  color: #eee;
+  border: 1px solid #3a3e4d;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 14px;
+  min-height: 40px;            /* buen area de toque en movil */
+}
+.tools button:hover { background: #383d4d; }
+.tools button svg { display: block; }
+.status {
+  font-size: 12px;
+  color: #9aa0ad;
+  margin-left: 4px;
+}
+
+/* Lienzo */
+#viewport {
+  position: relative;
+  flex: 1 1 auto;
+  overflow: hidden;
+  background-color: #15171c;
+  /* Cuadricula: se dibuja aqui y se desplaza con el pan/zoom (efecto infinito) */
+  background-image:
+    linear-gradient(#2a2d38 1px, transparent 1px),
+    linear-gradient(90deg, #2a2d38 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 0 0;
+  cursor: grab;
+  touch-action: none;          /* el navegador no maneja pan/zoom: lo hacemos en JS */
+  overscroll-behavior: none;
+  user-select: none;
+}
+#viewport:active { cursor: grabbing; }
+
+/* El mundo no tiene tamaño fijo: las notas se posicionan en coordenadas del mundo */
+#world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+/* Notas */
+.note {
+  position: absolute;
+  width: 200px;
+  min-height: 120px;
+  background: #ffe27a;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.35);
+  display: flex;
+  flex-direction: column;
+  color: #1a1a1a;
+}
+.note .bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 4px 6px;
+  cursor: move;
+  border-radius: 8px 8px 0 0;
+  background: rgba(0,0,0,.08);
+}
+.note .bar .del {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  color: #7a5b00;
+  font-size: 14px;
+  line-height: 1;
+}
+.note .text {
+  flex: 1;
+  padding: 6px 10px 10px;
+  outline: none;
+  font-size: 14px;
+  line-height: 1.35;
+  overflow: auto;
+  /* permite editar el texto con el dedo sin arrastrar la nota */
+  touch-action: manipulation;
+}
+.note .text:focus { background: rgba(255,255,255,.35); }
+
+/* Pie */
+#hint {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #8b919e;
+  background: #1f222b;
+  border-top: 1px solid #2c2f3a;
+  padding: 6px 10px;
+  text-align: center;
+}
+
+/* Pantallas pequenas: solo iconos, botones cuadrados, texto mas compacto */
+@media (max-width: 560px) {
+  .tools button span { display: none; }
+  .tools button {
+    padding: 8px;
+    min-width: 40px;
+    justify-content: center;
+  }
+  .brand { font-size: 16px; }
+  #hint { font-size: 11px; }
+}

@@ -1,7 +1,9 @@
 /* =========================================================================
- * NOTOCAR - Tablero de notas infinito (lienzo que se mueve y hace zoom)
+ * IDEAS IDT - Tablero de notas infinito (lienzo que se mueve y hace zoom)
  * Guarda las notas en Firebase Cloud Firestore para que cualquiera
  * pueda colaborar en la nube. Si Firebase falla, usa localStorage.
+ * Funciona con raton y con tactil (un dedo = mover, pellizco = zoom,
+ * doble toque = nueva nota).
  * ========================================================================= */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -70,13 +72,11 @@ async function init() {
  * 4) SINCRONIZACION: pintar lo que llega de Firebase/localStorage
  * ----------------------------------------------------------------------- */
 function applyRemote(data) {
-  // Crear/actualizar notas que llegaron
   for (const id in data) {
     const d = data[id];
     if (!notes.has(id)) createNoteEl(id, d);
     else updateNoteEl(id, d);
   }
-  // Borrar notas que ya no existen
   for (const id of [...notes.keys()]) {
     if (!(id in data)) removeNoteEl(id);
   }
@@ -85,7 +85,6 @@ function applyRemote(data) {
 /* Guardar una nota en el backend activo (Firestore o localStorage) */
 function persist(id, data) {
   if (firebaseRefs) {
-    // Escribimos el documento notes/<id>
     setDoc(firebaseRefs.doc(firebaseRefs.db, "notes", id), data)
       .catch((e) => console.warn("Firebase write failed:", e));
   } else {
@@ -135,8 +134,8 @@ function createNoteEl(id, data) {
   notes.set(id, note);
   updateNoteEl(id, data);
 
-  // Mover la nota arrastrando la barra
-  bar.addEventListener("mousedown", (e) => startDragNote(e, id));
+  // Mover la nota arrastrando la barra (puntero)
+  bar.addEventListener("pointerdown", (e) => startDragNote(e, id));
   // Editar texto
   text.addEventListener("input", () => {
     note.data.text = text.innerText;
@@ -174,13 +173,11 @@ function removeNoteEl(id) {
 /* -------------------------------------------------------------------------
  * 6) MOVER NOTAS (drag) y AÑADIR NOTAS
  * ----------------------------------------------------------------------- */
-let dragNote = null;
 function startDragNote(e, id) {
   e.preventDefault();
   const note = notes.get(id);
   const startX = e.clientX, startY = e.clientY;
   const origX = note.data.x, origY = note.data.y;
-  dragNote = { id, startX, startY, origX, origY };
 
   const move = (ev) => {
     const dx = (ev.clientX - startX) / view.scale;
@@ -191,13 +188,12 @@ function startDragNote(e, id) {
     note.el.style.top  = note.data.y + "px";
   };
   const up = () => {
-    window.removeEventListener("mousemove", move);
-    window.removeEventListener("mouseup", up);
+    window.removeEventListener("pointermove", move);
+    window.removeEventListener("pointerup", up);
     persist(id, note.data);
-    dragNote = null;
   };
-  window.addEventListener("mousemove", move);
-  window.addEventListener("mouseup", up);
+  window.addEventListener("pointermove", move);
+  window.addEventListener("pointerup", up);
 }
 
 function addNote(screenX, screenY) {
@@ -223,34 +219,89 @@ function addNote(screenX, screenY) {
 }
 
 /* -------------------------------------------------------------------------
- * 7) MOVER Y ZOOM DEL LIENZO (pan & zoom)
+ * 7) MOVER Y ZOOM DEL LIENZO (pan & zoom) - raton y tactil
  * ----------------------------------------------------------------------- */
 function applyTransform() {
   world.style.transform =
     `translate(${view.x}px, ${view.y}px) scale(${view.scale})`;
+  // Cuadricula infinita: se dibuja en el viewport y se desplaza con pan/zoom
+  const size = 40 * view.scale;
+  viewport.style.backgroundSize = `${size}px ${size}px`;
+  viewport.style.backgroundPosition = `${view.x}px ${view.y}px`;
 }
 
-// Pan: arrastrar el fondo
+// Pan con un dedo/raton y zoom con pellizco (dos punteros)
+const pointers = new Map();
+let pinchStartDist = 1;
+let pinchStartScale = 1;
 let panning = null;
-viewport.addEventListener("mousedown", (e) => {
-  if (e.target.closest(".note")) return; // si es una nota, no movemos el lienzo
-  panning = { x: e.clientX, y: e.clientY, ox: view.x, oy: view.y };
-});
-window.addEventListener("mousemove", (e) => {
-  if (!panning) return;
-  view.x = panning.ox + (e.clientX - panning.x);
-  view.y = panning.oy + (e.clientY - panning.y);
-  applyTransform();
-});
-window.addEventListener("mouseup", () => (panning = null));
 
-// Doble clic en el fondo -> nueva nota
+function midOf(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+
+viewport.addEventListener("pointerdown", (e) => {
+  if (e.target.closest(".note")) return; // la nota maneja su propio arrastre
+  try { viewport.setPointerCapture(e.pointerId); } catch (_) {}
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 1) {
+    panning = { x: e.clientX, y: e.clientY, ox: view.x, oy: view.y };
+  } else if (pointers.size === 2) {
+    const p = [...pointers.values()];
+    pinchStartDist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1;
+    pinchStartScale = view.scale;
+    panning = null;
+  }
+});
+
+viewport.addEventListener("pointermove", (e) => {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size >= 2) {
+    const p = [...pointers.values()];
+    const dist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1;
+    const rect = viewport.getBoundingClientRect();
+    const m = midOf(p[0], p[1]);
+    const mx = m.x - rect.left, my = m.y - rect.top;
+    const newScale = Math.min(3, Math.max(0.2, pinchStartScale * (dist / pinchStartDist)));
+    view.x = mx - (mx - view.x) * (newScale / view.scale);
+    view.y = my - (my - view.y) * (newScale / view.scale);
+    view.scale = newScale;
+    applyTransform();
+  } else if (panning) {
+    view.x = panning.ox + (e.clientX - panning.x);
+    view.y = panning.oy + (e.clientY - panning.y);
+    applyTransform();
+  }
+});
+
+function endPointer(e) {
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2) pinchStartDist = 1;
+  if (pointers.size === 0) panning = null;
+}
+viewport.addEventListener("pointerup", endPointer);
+viewport.addEventListener("pointercancel", endPointer);
+
+// Doble clic (raton) -> nueva nota en el punto
 viewport.addEventListener("dblclick", (e) => {
   if (e.target.closest(".note")) return;
   addNote(e.clientX, e.clientY);
 });
 
-// Zoom con la rueda, manteniendo el punto bajo el cursor
+// Doble toque (tactil) -> nueva nota
+let lastTap = 0, lastTapX = 0, lastTapY = 0;
+viewport.addEventListener("pointerup", (e) => {
+  if (e.pointerType !== "touch") return;
+  if (e.target.closest(".note")) return;
+  const now = Date.now();
+  if (now - lastTap < 320 && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) < 30) {
+    addNote(e.clientX, e.clientY);
+    lastTap = 0;
+  } else {
+    lastTap = now; lastTapX = e.clientX; lastTapY = e.clientY;
+  }
+});
+
+// Zoom con la rueda (raton), manteniendo el punto bajo el cursor
 viewport.addEventListener("wheel", (e) => {
   e.preventDefault();
   const rect = viewport.getBoundingClientRect();
@@ -258,7 +309,6 @@ viewport.addEventListener("wheel", (e) => {
   const my = e.clientY - rect.top;
   const factor = e.deltaY < 0 ? 1.1 : 1 / 1.1;
   const newScale = Math.min(3, Math.max(0.2, view.scale * factor));
-  // Ajusta el desplazamiento para hacer zoom hacia el cursor
   view.x = mx - (mx - view.x) * (newScale / view.scale);
   view.y = my - (my - view.y) * (newScale / view.scale);
   view.scale = newScale;
@@ -276,7 +326,12 @@ document.getElementById("addNote").addEventListener("click", () => {
 document.getElementById("zoomIn").addEventListener("click", () => zoomBy(1.2));
 document.getElementById("zoomOut").addEventListener("click", () => zoomBy(1 / 1.2));
 document.getElementById("resetView").addEventListener("click", () => {
-  view.x = view.y = 0; view.scale = 1; applyTransform();
+  // Va al centro literal del lienzo: el origen (0,0) queda en el centro de la pantalla
+  const rect = viewport.getBoundingClientRect();
+  view.scale = 1;
+  view.x = rect.width / 2;
+  view.y = rect.height / 2;
+  applyTransform();
 });
 
 function zoomBy(factor) {

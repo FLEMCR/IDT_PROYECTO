@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IDEAS IDT</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Firebase v9+ (modular, por CDN). Configurado en app.js -->
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- Barra de herramientas superior -->
+  <header id="toolbar">
+    <div class="brand">IDEAS IDT</div>
+    <div class="tools">
+      <button id="addNote" title="Añadir nota (o doble clic / doble toque)">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        <span>Nueva</span>
+      </button>
+      <button id="zoomIn" title="Acercar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-4.3-4.3M11 8v6M8 11h6" />
+        </svg>
+        <span>Zoom+</span>
+      </button>
+      <button id="zoomOut" title="Alejar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-4.3-4.3M8 11h6" />
+        </svg>
+        <span>Zoom−</span>
+      </button>
+      <button id="resetView" title="Ir al centro del lienzo">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" />
+          <circle cx="12" cy="12" r="2.2" />
+        </svg>
+        <span>Centrar</span>
+      </button>
+      <span class="status" id="status">Cargando...</span>
+    </div>
+  </header>
+
+  <!-- El "viewport" es la ventana. El "world" es el lienzo infinito que se mueve/zoom -->
+  <main id="viewport">
+    <div id="world"></div>
+  </main>
+
+  <footer id="hint">
+    Arrastra el fondo para moverte &middot; Rueda o pellizco para zoom &middot;
+    Doble clic / doble toque para crear nota &middot; Arrastra una nota para moverla &middot;
+    Toca el texto para editarlo &middot; X para borrarla
+  </footer>
+</body>
+</html>
