@@ -49,6 +49,7 @@ const conexiones = new Map();       // id -> { de, para }
 let refsFirebase = null;
 let contadorZ = 10;
 let notaEnfocada = null;
+let poolEnfocado = null;
 
 const ESTILO_NS = "http://www.w3.org/2000/svg";
 let ultimoToqueLinea = 0, ultimoToqueLineaX = 0, ultimoToqueLineaY = 0;
@@ -305,6 +306,66 @@ modal.addEventListener("click", (e) => {
   }
 });
 
+const enfocarNota = (id) => {
+  notaEnfocada = id;
+  poolEnfocado = null;
+  pools.forEach((p) => p.el.classList.remove("pool-enfocado"));
+  notas.forEach((n, nid) => {
+    const on = nid === id;
+    n.el.classList.toggle("nota-enfocada", on);
+  });
+};
+
+const enfocarPool = (id) => {
+  poolEnfocado = id;
+  notaEnfocada = null;
+  notas.forEach((n) => n.el.classList.remove("nota-enfocada"));
+  pools.forEach((p, pid) => {
+    if (p.el) p.el.classList.toggle("pool-enfocado", pid === id);
+  });
+};
+
+const limpiarEnfoque = () => {
+  notaEnfocada = null;
+  poolEnfocado = null;
+  notas.forEach((n) => n.el.classList.remove("nota-enfocada"));
+  pools.forEach((p) => p.el.classList.remove("pool-enfocado"));
+};
+
+// Mueve una nota X px (con persistencia y refrescar conexones)
+const moverNota = (id, dx, dy) => {
+  const nota = notas.get(id);
+  if (!nota) return;
+  nota.datos.x = (nota.datos.x || 0) + dx;
+  nota.datos.y = (nota.datos.y || 0) + dy;
+  nota.el.style.left = nota.datos.x + "px";
+  nota.el.style.top = nota.datos.y + "px";
+  persistirNota(id, nota.datos);
+  pintarConexiones();
+};
+
+// Mueve un pool X px junto con las notas contenidas
+const moverPoolConNotas = (id, dx, dy) => {
+  const pool = pools.get(id);
+  if (!pool) return;
+  const contenidas = [...notas.entries()]
+    .filter(([, n]) => puntoDentro(n.datos, pool.datos))
+    .map(([nid, n]) => ({ id: nid, nota: n }));
+  pool.datos.x += dx;
+  pool.datos.y += dy;
+  pool.el.style.left = pool.datos.x + "px";
+  pool.el.style.top = pool.datos.y + "px";
+  for (const c of contenidas) {
+    c.nota.datos.x += dx;
+    c.nota.datos.y += dy;
+    c.nota.el.style.left = c.nota.datos.x + "px";
+    c.nota.el.style.top = c.nota.datos.y + "px";
+  }
+  persistirPool(id, pool.datos);
+  contenidas.forEach((c) => persistirNota(c.id, c.nota.datos));
+  pintarConexiones();
+};
+
 document.addEventListener("keydown", (e) => {
   const modalAbierto = !modal.classList.contains("oculto");
   if (e.key === "Escape") {
@@ -316,6 +377,24 @@ document.addEventListener("keydown", (e) => {
   const activo = document.activeElement;
   const escribiendo = activo && (activo.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(activo.tagName));
   if (escribiendo) return;
+
+  // Flechas: mover nota o pool enfocado milimetricamente (2px por tecla)
+  if (e.key.startsWith("Arrow")) {
+    const paso = 2;
+    const dx = e.key === "ArrowLeft" ? -paso : e.key === "ArrowRight" ? paso : 0;
+    const dy = e.key === "ArrowUp" ? -paso : e.key === "ArrowDown" ? paso : 0;
+    if (notaEnfocada && notas.has(notaEnfocada)) {
+      e.preventDefault();
+      moverNota(notaEnfocada, dx, dy);
+      return;
+    }
+    if (poolEnfocado && pools.has(poolEnfocado)) {
+      e.preventDefault();
+      moverPoolConNotas(poolEnfocado, dx, dy);
+      return;
+    }
+    return;
+  }
 
   if (e.key === "Delete" || e.key === "Backspace") {
     if (notaEnfocada && notas.has(notaEnfocada)) {
@@ -427,10 +506,12 @@ const crearElementoNota = (id, datos) => {
   actualizarElementoNota(id, datos);
   pintarNota(nota);
 
-  el.addEventListener("pointerdown", () => {
+  el.addEventListener("pointerdown", (e) => {
     contadorZ += 1;
     nota.el.style.zIndex = contadorZ;
-    notaEnfocada = id;
+    enfocarNota(id);
+    // Clic fuera del texto -> deja de editar: flechas/teclas actuan sobre la nota
+    if (e.target !== texto) texto.blur();
   });
 
   barra.addEventListener("pointerdown", (e) => iniciarArrastreNota(e, id));
@@ -587,7 +668,10 @@ const crearElementoPool = (id, datos) => {
     hd.dataset.dir = key;
     hd.title = "Estira el pool";
     el.appendChild(hd);
-    hd.addEventListener("pointerdown", (e) => iniciarArrastreResize(e, id, key));
+    hd.addEventListener("pointerdown", (e) => {
+      enfocarPool(id);
+      iniciarArrastreResize(e, id, key);
+    });
   }
 
   el.appendChild(header);
@@ -601,10 +685,17 @@ const crearElementoPool = (id, datos) => {
   const moverDesdeCabecera = (e) => {
     if (e.target.closest(".pool-nombre")) return;
     if (e.target.closest(".pool-borrar")) return;
+    // Clic fuera del nombre -> deja de editar el nombre
+    nombre.blur();
+    enfocarPool(id);
     iniciarArrastrePool(e, id);
   };
   header.addEventListener("pointerdown", moverDesdeCabecera);
-  cuerpo.addEventListener("pointerdown", (e) => iniciarArrastrePool(e, id));
+  cuerpo.addEventListener("pointerdown", (e) => {
+    nombre.blur();
+    enfocarPool(id);
+    iniciarArrastrePool(e, id);
+  });
 
   nombre.addEventListener("input", () => {
     pool.datos.nombre = nombre.innerText.trim();
@@ -914,6 +1005,7 @@ lienzo.addEventListener("pointerdown", (e) => {
   if (e.target.closest(".nota")) return;        // la nota maneja su propio arrastre
   if (e.target.closest(".pool")) return;        // el pool gestiona su propio arrastre
   if (e.target.closest(".conexiones")) return;  // la linea maneja su propio evento
+  limpiarEnfoque();
   try { lienzo.setPointerCapture(e.pointerId); } catch (_) {}
   punteros.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (punteros.size === 1) {
@@ -958,6 +1050,19 @@ lienzo.addEventListener("pointercancel", finalizarPuntero);
 // Zoom con la rueda (raton), manteniendo el punto bajo el cursor
 lienzo.addEventListener("wheel", (e) => {
   e.preventDefault();
+  if (e.shiftKey) {
+    // Shift + rueda: paneo horizontal
+    const d = e.deltaY !== 0 ? e.deltaY : e.deltaX;
+    vista.x -= d * 1.4;
+    aplicarTransformacion();
+    return;
+  }
+  if (e.altKey) {
+    // Alt + rueda: paneo vertical
+    vista.y -= e.deltaY * 1.4;
+    aplicarTransformacion();
+    return;
+  }
   const rect = lienzo.getBoundingClientRect();
   const mx = e.clientX - rect.left;
   const my = e.clientY - rect.top;

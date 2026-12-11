@@ -199,6 +199,21 @@ body.conectando #lienzo:active {
   box-shadow: 0 0 0 6px rgba(147, 196, 255, 0.25), 0 8px 22px rgba(0, 0, 0, 0.45);
 }
 
+.nota {
+  cursor: text;
+}
+
+.nota.nota-enfocada {
+  outline: 2px solid #7fb2ff;
+  outline-offset: 1px;
+}
+
+.pool.pool-enfocado {
+  outline: 2.5px solid #cfe0ff;
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
 /* Circulo de conexion (esquina superior izquierda) */
 .asa {
   position: absolute;
@@ -286,6 +301,7 @@ body.conectando #lienzo:active {
   flex: 1;
   padding: 6px 10px 10px;
   outline: none;
+  cursor: text;
   font-size: 14px;
   line-height: 1.35;
   overflow: auto;
@@ -315,6 +331,7 @@ body.conectando #lienzo:active {
   padding: 6px 8px 8px;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
   justify-content: space-between;
+  cursor: default;
 }
 .reacciones button {
   display: inline-flex;
@@ -407,6 +424,7 @@ body.conectando #lienzo:active {
   z-index: 1;
   overflow: visible;
   box-sizing: border-box;
+  cursor: grab;
 }
 .pool.pool-arrastrando {
   z-index: 3;
@@ -425,7 +443,7 @@ body.conectando #lienzo:active {
   gap: 12px;
   padding: 12px 10px;
   border-right: 1.5px solid #f0f1f5;
-  cursor: move;
+  cursor: grab;
   touch-action: none;
   min-height: 0;
 }
@@ -470,7 +488,7 @@ body.conectando #lienzo:active {
 }
 .pool-cuerpo {
   flex: 1 1 auto;
-  cursor: move;
+  cursor: grab;
   touch-action: none;
   min-width: 0;
 }
