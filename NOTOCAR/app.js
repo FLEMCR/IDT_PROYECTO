@@ -1,8 +1,8 @@
 /* =========================================================================
- * IDEAS IDT - Tablero de notas infinito (lienzo que se mueve y hace zoom)
- * Guarda las notas en Firebase Cloud Firestore para que cualquiera
- * pueda colaborar en la nube. Si Firebase falla, usa localStorage.
- * Funciona con raton y con tactil (un dedo = mover, pellizco = zoom).
+ * IDEAS IDT - Tablero de ideas infinito (lienzo con notas, pools y lineas)
+ * Guarda las notas, los pools y las conexiones en Firebase Cloud Firestore
+ * para que cualquiera pueda colaborar en la nube. Si Firebase falla,
+ * usa localStorage. Funciona con raton y con tactil.
  * ========================================================================= */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -26,30 +26,40 @@ const FIREBASE_CONFIG = {
 const USAR_FIREBASE = FIREBASE_CONFIG.apiKey.startsWith("AIza");
 
 const CLAVE_NOTAS = "ideas_idt";
+const CLAVE_POOLS = "ideas_idt_pools";
 const CLAVE_CONEXIONES = "ideas_idt_conexiones";
 const CLAVE_USUARIO = "ideas_idt_uid";
+const GAP_POOL = 14;           // separacion entre pools pegados
+const RADIO_SNAP = 130;         // distancia de atraccion para los pools
 
 /* -------------------------------------------------------------------------
  * 2) ESTADO Y REFERENCIAS DEL DOM
+ * ----------------------------------------------------------------------- */
+const lienzo = document.getElementById("lienzo");
+const mundo = document.getElementById("mundo");
+const capaConexiones = document.getElementById("conexiones");
+const cargador = document.getElementById("cargador");
+const poolSnap = document.getElementById("pool-snap");
+const modal = document.getElementById("modal-confirmacion");
+
+const vista = { x: 0, y: 0, escala: 1 };
+const notas = new Map();            // id -> { el, datos }
+const pools = new Map();            // id -> { el, datos }
+const conexiones = new Map();       // id -> { de, para }
+let refsFirebase = null;
+let contadorZ = 10;
+
+const ESTILO_NS = "http://www.w3.org/2000/svg";
+let ultimoToqueLinea = 0, ultimoToqueLineaX = 0, ultimoToqueLineaY = 0;
+
+/* -------------------------------------------------------------------------
+ * Loader de arranque
  * ----------------------------------------------------------------------- */
 const ocultarCargador = () => {
   if (!cargador || cargador.classList.contains("oculto")) return;
   cargador.classList.add("oculto");
   setTimeout(() => cargador.remove(), 450);
 };
-const lienzo = document.getElementById("lienzo");
-const mundo = document.getElementById("mundo");
-const capaConexiones = document.getElementById("conexiones");
-const cargador = document.getElementById("cargador");
-
-const vista = { x: 0, y: 0, escala: 1 };     // posición y zoom del lienzo
-const notas = new Map();                     // id -> { el, datos }
-const conexiones = new Map();                // id -> { de, para }
-let refsFirebase = null;                     // { db, collection, doc, onSnapshot, setDoc, deleteDoc }
-let contadorZ = 10;                          // para que las notas se apoyen unas sobre otras
-
-const ESTILO_NS = "http://www.w3.org/2000/svg";
-let ultimoToqueLinea = 0, ultimoToqueLineaX = 0, ultimoToqueLineaY = 0;
 
 /* -------------------------------------------------------------------------
  * 3) INICIO: conectar Firebase o usar localStorage
@@ -61,7 +71,7 @@ const iniciar = async () => {
       const db = getFirestore(app);
       refsFirebase = { db, collection, doc, onSnapshot, setDoc, deleteDoc };
 
-      // Fallback: si Firebase no contesta en 5 s, mostramos el tablero igualmente
+      // Muestra el tablero aunque Firebase no contesta en 5 s
       setTimeout(ocultarCargador, 5000);
 
       onSnapshot(collection(db, "notes"), (snap) => {
@@ -69,6 +79,12 @@ const iniciar = async () => {
         snap.forEach((d) => { datos[d.id] = d.data(); });
         aplicarDatosRemotos(datos);
         ocultarCargador();
+      });
+
+      onSnapshot(collection(db, "pools"), (snap) => {
+        const datos = {};
+        snap.forEach((d) => { datos[d.id] = d.data(); });
+        aplicarPoolsRemotos(datos);
       });
 
       onSnapshot(collection(db, "conexiones"), (snap) => {
@@ -88,10 +104,9 @@ const iniciar = async () => {
 };
 
 const reiniciarModoLocal = () => {
-  const locales = JSON.parse(localStorage.getItem(CLAVE_NOTAS) || "{}");
-  aplicarDatosRemotos(locales);
-  const localesConexiones = JSON.parse(localStorage.getItem(CLAVE_CONEXIONES) || "{}");
-  aplicarConexionesRemotos(localesConexiones);
+  aplicarDatosRemotos(JSON.parse(localStorage.getItem(CLAVE_NOTAS) || "{}"));
+  aplicarPoolsRemotos(JSON.parse(localStorage.getItem(CLAVE_POOLS) || "{}"));
+  aplicarConexionesRemotos(JSON.parse(localStorage.getItem(CLAVE_CONEXIONES) || "{}"));
 };
 
 /* -------------------------------------------------------------------------
@@ -108,6 +123,32 @@ const aplicarDatosRemotos = (datos) => {
   pintarConexiones();
 };
 
+const aplicarPoolsRemotos = (datos) => {
+  for (const id in datos) {
+    if (!pools.has(id)) crearElementoPool(id, datos[id]);
+    else actualizarElementoPool(id, datos[id]);
+  }
+  for (const id of [...pools.keys()]) {
+    if (!(id in datos)) eliminarElementoPool(id);
+  }
+  pintarConexiones();
+};
+
+const aplicarConexionesRemotos = (datos) => {
+  for (const id in datos) {
+    const d = datos[id];
+    if (!d) continue;
+    conexiones.set(id, { ...d, id });
+  }
+  for (const id of [...conexiones.keys()]) {
+    if (!(id in datos)) conexiones.delete(id);
+  }
+  pintarConexiones();
+};
+
+/* -------------------------------------------------------------------------
+ * 5) PERSISTENCIA (notas / pools / conexiones)
+ * ----------------------------------------------------------------------- */
 const persistirNota = (id, datos) => {
   if (refsFirebase) {
     refsFirebase.setDoc(refsFirebase.doc(refsFirebase.db, "notes", id), datos)
@@ -116,6 +157,28 @@ const persistirNota = (id, datos) => {
     const all = JSON.parse(localStorage.getItem(CLAVE_NOTAS) || "{}");
     all[id] = datos;
     localStorage.setItem(CLAVE_NOTAS, JSON.stringify(all));
+  }
+};
+
+const persistirPool = (id, datos) => {
+  if (refsFirebase) {
+    refsFirebase.setDoc(refsFirebase.doc(refsFirebase.db, "pools", id), datos)
+      .catch((e) => console.warn("Firebase write failed:", e));
+  } else {
+    const all = JSON.parse(localStorage.getItem(CLAVE_POOLS) || "{}");
+    all[id] = datos;
+    localStorage.setItem(CLAVE_POOLS, JSON.stringify(all));
+  }
+};
+
+const guardarConexion = (id, datos) => {
+  if (refsFirebase) {
+    refsFirebase.setDoc(refsFirebase.doc(refsFirebase.db, "conexiones", id), datos)
+      .catch((e) => console.warn("Firebase write failed:", e));
+  } else {
+    const all = JSON.parse(localStorage.getItem(CLAVE_CONEXIONES) || "{}");
+    all[id] = datos;
+    localStorage.setItem(CLAVE_CONEXIONES, JSON.stringify(all));
   }
 };
 
@@ -128,14 +191,39 @@ const persistirBorradoNota = (id) => {
     delete all[id];
     localStorage.setItem(CLAVE_NOTAS, JSON.stringify(all));
   }
-  // Tambien borrar las conexiones que apuntan a esa nota
   for (const [idConexion, c] of [...conexiones]) {
     if (c.de === id || c.para === id) borrarConexion(idConexion, { llamarBackend: true });
   }
 };
 
+const persistirBorradoPool = (id) => {
+  if (refsFirebase) {
+    refsFirebase.deleteDoc(refsFirebase.doc(refsFirebase.db, "pools", id))
+      .catch((e) => console.warn("Firebase delete failed:", e));
+  } else {
+    const all = JSON.parse(localStorage.getItem(CLAVE_POOLS) || "{}");
+    delete all[id];
+    localStorage.setItem(CLAVE_POOLS, JSON.stringify(all));
+  }
+};
+
+const borrarConexion = (id, opciones = {}) => {
+  const { llamarBackend = true } = opciones;
+  conexiones.delete(id);
+  pintarConexiones();
+  if (!llamarBackend) return;
+  if (refsFirebase) {
+    refsFirebase.deleteDoc(refsFirebase.doc(refsFirebase.db, "conexiones", id))
+      .catch((e) => console.warn("Firebase delete failed:", e));
+  } else {
+    const all = JSON.parse(localStorage.getItem(CLAVE_CONEXIONES) || "{}");
+    delete all[id];
+    localStorage.setItem(CLAVE_CONEXIONES, JSON.stringify(all));
+  }
+};
+
 /* -------------------------------------------------------------------------
- * 5) VOTOS - a favor / en contra, un voto por navegador, en tiempo real
+ * 6) VOTOS - a favor / en contra, un voto por navegador, en tiempo real
  * ----------------------------------------------------------------------- */
 const obtenerIdUsuario = () => {
   let id = localStorage.getItem(CLAVE_USUARIO);
@@ -166,8 +254,8 @@ const alternarVoto = (id, direccion) => {
   if (!nota) return;
   const votos = { ...(nota.datos.votos || {}) };
   const actual = votos[idUsuarioActual] || null;
-  if (actual === direccion) delete votos[idUsuarioActual];  // quitar voto
-  else votos[idUsuarioActual] = direccion;                // poner o cambiar voto
+  if (actual === direccion) delete votos[idUsuarioActual];
+  else votos[idUsuarioActual] = direccion;
   nota.datos.votos = votos;
   persistirNota(id, nota.datos);
   pintarReacciones(nota);
@@ -188,8 +276,64 @@ const pintarReacciones = (nota) => {
 };
 
 /* -------------------------------------------------------------------------
- * 6) CREAR Y EDITAR NOTAS EN PANTALLA
+ * 7) MODAL DE CONFIRMACION
  * ----------------------------------------------------------------------- */
+let confirmarCallback = null;
+
+const cerrarModal = () => {
+  modal.classList.add("oculto");
+  confirmarCallback = null;
+};
+
+const abrirModal = (titulo, detalle, callback) => {
+  document.getElementById("modal-titulo").textContent = titulo;
+  document.getElementById("modal-detalle").textContent = detalle;
+  confirmarCallback = callback;
+  modal.classList.remove("oculto");
+  const aceptar = modal.querySelector('[data-act="aceptar"]');
+  aceptar && aceptar.focus();
+};
+
+modal.addEventListener("click", (e) => {
+  const accion = e.target.closest("[data-act]")?.dataset.act;
+  if (accion === "cancelar") cerrarModal();
+  else if (accion === "aceptar") {
+    const callback = confirmarCallback;
+    cerrarModal();
+    callback && callback();
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !modal.classList.contains("oculto")) cerrarModal();
+});
+
+/* -------------------------------------------------------------------------
+ * 8) NOTAS: crear / editar / borrar
+ * ----------------------------------------------------------------------- */
+const PALETA_COLORES = ["#ffe27a", "#a7e8bd", "#9ec5ff", "#ffb3c1", "#d9b3ff"];
+
+const ES_URL = /^\s*(https?:\/\/[^\s]+)/i;
+
+const esEnlace = (texto) => {
+  const match = (texto || "").match(ES_URL);
+  return match ? match[1] : null;
+};
+
+const pintarNota = (nota) => {
+  const url = esEnlace(nota.datos.text);
+  const textoEl = nota.el.querySelector(".texto");
+  if (url && document.activeElement !== textoEl) {
+    nota.el.classList.add("nota-enlace");
+    textoEl.contentEditable = "false";
+    textoEl.innerHTML = `<a class="enlace-url" href="${url}" target="_blank" rel="noopener">${url}</a>`;
+    return;
+  }
+  nota.el.classList.remove("nota-enlace");
+  textoEl.contentEditable = "true";
+  textoEl.innerText = nota.datos.text || "";
+};
+
 const crearElementoNota = (id, datos) => {
   const el = document.createElement("div");
   el.className = "nota";
@@ -204,14 +348,20 @@ const crearElementoNota = (id, datos) => {
   asa.innerHTML = "<svg viewBox=\"0 0 24 24\" width=\"11\" height=\"11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></svg>";
   el.appendChild(asa);
 
-  // Barra superior (zona de arrastre)
+  // Barra superior (zona de arrastre + editar enlace + borrar)
   const barra = document.createElement("div");
   barra.className = "barra";
+  const botonEditar = document.createElement("button");
+  botonEditar.className = "editar";
+  botonEditar.type = "button";
+  botonEditar.title = "Editar nota";
+  botonEditar.innerHTML = "<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z\"/></svg>";
   const botonBorrar = document.createElement("button");
   botonBorrar.className = "borrar";
   botonBorrar.type = "button";
-  botonBorrar.innerHTML = "<svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg>";
   botonBorrar.title = "Borrar nota";
+  botonBorrar.innerHTML = "<svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg>";
+  barra.appendChild(botonEditar);
   barra.appendChild(botonBorrar);
   el.appendChild(barra);
 
@@ -243,32 +393,46 @@ const crearElementoNota = (id, datos) => {
   const nota = { el, datos: { ...datos } };
   notas.set(id, nota);
   actualizarElementoNota(id, datos);
+  pintarNota(nota);
 
-  // Traer la nota al frente al enfocarse
   el.addEventListener("pointerdown", () => {
     contadorZ += 1;
     nota.el.style.zIndex = contadorZ;
   });
 
-  // Arrastrar la nota desde la barra
   barra.addEventListener("pointerdown", (e) => iniciarArrastreNota(e, id));
-
-  // Editar texto
   texto.addEventListener("input", () => {
     nota.datos.text = texto.innerText;
     persistirNota(id, nota.datos);
   });
-
-  // Borrar
-  botonBorrar.addEventListener("click", () => {
-    persistirBorradoNota(id);
-    eliminarElementoNota(id);
+  texto.addEventListener("blur", () => {
+    nota.datos.text = texto.innerText;
+    persistirNota(id, nota.datos);
+    pintarNota(nota);
   });
 
-  // Conexion por el circulo de la esquina
+  botonBorrar.addEventListener("click", () => {
+    abrirModal("¿Borrar nota?", "Esta acción no se puede deshacer.", () => {
+      persistirBorradoNota(id);
+      eliminarElementoNota(id);
+    });
+  });
+
+  botonEditar.addEventListener("click", (e) => {
+    e.stopPropagation();
+    texto.contentEditable = "true";
+    texto.innerHTML = "";
+    texto.innerText = nota.datos.text || "";
+    nota.el.classList.remove("nota-enlace");
+    texto.focus();
+    const range = document.createRange();
+    range.selectNodeContents(texto);
+    const sel = window.getSelection();
+    sel.removeAllRanges(); sel.addRange(range);
+  });
+
   asa.addEventListener("pointerdown", (e) => iniciarConexion(e, id));
 
-  // Votos
   reacciones.querySelector(".favor").addEventListener("click", () => alternarVoto(id, "favor"));
   reacciones.querySelector(".contra").addEventListener("click", () => alternarVoto(id, "contra"));
 
@@ -282,7 +446,6 @@ const actualizarElementoNota = (id, datos) => {
   nota.el.style.left = (nota.datos.x || 0) + "px";
   nota.el.style.top = (nota.datos.y || 0) + "px";
   nota.el.style.background = nota.datos.color || "#ffe27a";
-  // No pisamos el texto mientras el usuario está escribiendo ahí
   const textoEl = nota.el.querySelector(".texto");
   if (document.activeElement !== textoEl) {
     textoEl.innerText = nota.datos.text || "";
@@ -297,9 +460,6 @@ const eliminarElementoNota = (id) => {
   pintarConexiones();
 };
 
-/* -------------------------------------------------------------------------
- * 7) MOVER NOTAS (drag) y AÑADIR NOTAS
- * ----------------------------------------------------------------------- */
 const iniciarArrastreNota = (e, id) => {
   e.preventDefault();
   const nota = notas.get(id);
@@ -327,8 +487,6 @@ const iniciarArrastreNota = (e, id) => {
   window.addEventListener("pointercancel", alSoltar);
 };
 
-const PALETA_COLORES = ["#ffe27a", "#a7e8bd", "#9ec5ff", "#ffb3c1", "#d9b3ff"];
-
 const agregarNota = (pantallaX, pantallaY) => {
   const id = "n_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
   const { x: wx, y: wy } = pantallaAMundo(pantallaX, pantallaY);
@@ -341,7 +499,6 @@ const agregarNota = (pantallaX, pantallaY) => {
   const nota = crearElementoNota(id, datos);
   persistirNota(id, datos);
   nota.el.querySelector(".texto").focus();
-  // Selecciona el texto para reemplazarlo fácil
   const range = document.createRange();
   range.selectNodeContents(nota.el.querySelector(".texto"));
   const sel = window.getSelection();
@@ -349,7 +506,263 @@ const agregarNota = (pantallaX, pantallaY) => {
 };
 
 /* -------------------------------------------------------------------------
- * 8) MOVER Y ZOOM DEL LIENZO (pan & zoom) - raton y tactil
+ * 9) POOLS: carril/contenedor con nombre, resizable y pegable arriba/abajo
+ * ----------------------------------------------------------------------- */
+const crearElementoPool = (id, datos) => {
+  const el = document.createElement("div");
+  el.className = "pool";
+  el.dataset.id = id;
+
+  const header = document.createElement("div");
+  header.className = "pool-header";
+
+  const nombre = document.createElement("span");
+  nombre.className = "pool-nombre";
+  nombre.contentEditable = "true";
+  nombre.setAttribute("spellcheck", "false");
+  nombre.textContent = datos.nombre || "Pool";
+
+  const botonBorrar = document.createElement("button");
+  botonBorrar.className = "pool-borrar";
+  botonBorrar.type = "button";
+  botonBorrar.title = "Borrar pool";
+  botonBorrar.innerHTML = "<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg>";
+
+  header.appendChild(nombre);
+  header.appendChild(botonBorrar);
+
+  const cuerpo = document.createElement("div");
+  cuerpo.className = "pool-cuerpo";
+
+  const resize = document.createElement("div");
+  resize.className = "pool-resize";
+  resize.title = "Estira el pool";
+
+  el.appendChild(header);
+  el.appendChild(cuerpo);
+  el.appendChild(resize);
+  mundo.appendChild(el);
+
+  const pool = { el, datos: { ...datos } };
+  pools.set(id, pool);
+  actualizarElementoPool(id, datos);
+
+  const moverDesdeCabecera = (e) => {
+    if (e.target.closest(".pool-nombre")) return;
+    if (e.target.closest(".pool-borrar")) return;
+    iniciarArrastrePool(e, id);
+  };
+  header.addEventListener("pointerdown", moverDesdeCabecera);
+  cuerpo.addEventListener("pointerdown", (e) => iniciarArrastrePool(e, id));
+
+  nombre.addEventListener("input", () => {
+    pool.datos.nombre = nombre.innerText.trim();
+    persistirPool(id, pool.datos);
+  });
+
+  botonBorrar.addEventListener("click", () => {
+    abrirModal("¿Borrar pool?", "Las notas dentro del pool no se borran.", () => {
+      persistirBorradoPool(id);
+      eliminarElementoPool(id);
+    });
+  });
+
+  resize.addEventListener("pointerdown", (e) => iniciarArrastreResize(e, id));
+
+  return pool;
+};
+
+const actualizarElementoPool = (id, datos) => {
+  const pool = pools.get(id);
+  if (!pool) return;
+  pool.datos = { ...pool.datos, ...datos };
+  pool.el.style.left = (pool.datos.x || 0) + "px";
+  pool.el.style.top = (pool.datos.y || 0) + "px";
+  pool.el.style.width = (pool.datos.w || 520) + "px";
+  pool.el.style.height = (pool.datos.h || 360) + "px";
+  const nombreEl = pool.el.querySelector(".pool-nombre");
+  if (document.activeElement !== nombreEl) nombreEl.textContent = pool.datos.nombre || "";
+};
+
+const eliminarElementoPool = (id) => {
+  const pool = pools.get(id);
+  if (pool) pool.el.remove();
+  pools.delete(id);
+  pintarConexiones();
+};
+
+const puntoDentro = (notaDatos, poolDatos) => {
+  const centroX = notaDatos.x + 100;
+  const centroY = notaDatos.y + 65;
+  return (
+    centroX > poolDatos.x &&
+    centroX < poolDatos.x + poolDatos.w &&
+    centroY > poolDatos.y &&
+    centroY < poolDatos.y + poolDatos.h
+  );
+};
+
+const mostrarSnap = (cand) => {
+  poolSnap.hidden = false;
+  poolSnap.style.left = cand.x + "px";
+  poolSnap.style.top = cand.y + "px";
+  poolSnap.style.width = cand.w + "px";
+  poolSnap.style.height = cand.h + "px";
+};
+
+const ocultarSnap = () => {
+  poolSnap.hidden = true;
+};
+
+const buscarSnapY = (id, nx, ny, nw, nh) => {
+  let mejor = null, mejorDistancia = Infinity;
+  for (const [pid, p] of pools) {
+    if (pid === id) continue;
+    const d = p.datos;
+    const overlapX = Math.min(nx + nw, d.x + d.w) - Math.max(nx, d.x);
+    if (overlapX < nw * 0.4) continue;  // sin cierta superposicion horizontal no hay pega
+    // Una sola regla: cuando el pool queda completamente por arriba/abajo del otro y
+    // está dentro del rango de atraccion vertical, se acopla.
+    if (ny + nh <= d.y) {
+      // zona arriba (mi pool completamente encima del otro)
+      const space = d.y - (ny + nh);
+      if (space >= 0 && space < RADIO_SNAP) {
+        const cand = { x: d.x, y: d.y - nh - GAP_POOL, w: nw, h: nh };
+        const dist = Math.abs(cand.y - ny);
+        if (dist < mejorDistancia) { mejorDistancia = dist; mejor = cand; }
+      }
+    } else if (ny >= d.y + d.h) {
+      // zona abajo
+      const space = ny - (d.y + d.h);
+      if (space >= 0 && space < RADIO_SNAP) {
+        const cand = { x: d.x, y: d.y + d.h + GAP_POOL, w: nw, h: nh };
+        const dist = Math.abs(cand.y - ny);
+        if (dist < mejorDistancia) { mejorDistancia = dist; mejor = cand; }
+      }
+    }
+  }
+  return mejor;
+};
+
+const iniciarArrastrePool = (e, id) => {
+  e.preventDefault();
+  const pool = pools.get(id);
+  if (!pool) return;
+  e.stopPropagation();
+  const startX = e.clientX, startY = e.clientY;
+  const origX = pool.datos.x || 0, origY = pool.datos.y || 0;
+  const w = pool.datos.w || 520, h = pool.datos.h || 360;
+  pool.el.classList.add("pool-arrastrando");
+
+  const contenidas = [...notas.entries()]
+    .filter(([, n]) => puntoDentro(n.datos, pool.datos))
+    .map(([id, n]) => ({ id, nota: n, origX: n.datos.x, origY: n.datos.y }));
+
+  let snapActual = null;
+
+  const alMover = (ev) => {
+    const dx = (ev.clientX - startX) / vista.escala;
+    const dy = (ev.clientY - startY) / vista.escala;
+    const newX = origX + dx, newY = origY + dy;
+    pool.datos.x = newX; pool.datos.y = newY;
+    pool.el.style.left = newX + "px";
+    pool.el.style.top = newY + "px";
+    for (const c of contenidas) {
+      c.nota.datos.x = c.origX + dx;
+      c.nota.datos.y = c.origY + dy;
+      c.nota.el.style.left = c.nota.datos.x + "px";
+      c.nota.el.style.top = c.nota.datos.y + "px";
+    }
+    const snap = buscarSnapY(id, newX, newY, w, h);
+    snapActual = snap;
+    if (snap) mostrarSnap({ x: snap.x, y: snap.y, w, h });
+    else ocultarSnap();
+    pintarConexiones();
+  };
+
+  const alSoltar = () => {
+    window.removeEventListener("pointermove", alMover);
+    window.removeEventListener("pointerup", alSoltar);
+    window.removeEventListener("pointercancel", alSoltar);
+    pool.el.classList.remove("pool-arrastrando");
+    if (snapActual) {
+      poolSnap.hidden = true;
+      const deltaX = snapActual.x - pool.datos.x;
+      const deltaY = snapActual.y - pool.datos.y;
+      pool.el.classList.add("pool-transicion");
+      pool.datos.x = snapActual.x;
+      pool.datos.y = snapActual.y;
+      pool.el.style.left = pool.datos.x + "px";
+      pool.el.style.top = pool.datos.y + "px";
+      for (const c of contenidas) {
+        c.nota.el.classList.add("nota-transicion");
+        c.nota.datos.x += deltaX;
+        c.nota.datos.y += deltaY;
+        c.nota.el.style.left = c.nota.datos.x + "px";
+        c.nota.el.style.top = c.nota.datos.y + "px";
+      }
+      setTimeout(() => {
+        pool.el.classList.remove("pool-transicion");
+        contenidas.forEach((c) => c.nota.el.classList.remove("nota-transicion"));
+      }, 240);
+    } else {
+      ocultarSnap();
+    }
+    persistirPool(id, pool.datos);
+    contenidas.forEach((c) => persistirNota(c.id, c.nota.datos));
+    pintarConexiones();
+  };
+
+  window.addEventListener("pointermove", alMover);
+  window.addEventListener("pointerup", alSoltar);
+  window.addEventListener("pointercancel", alSoltar);
+};
+
+const iniciarArrastreResize = (e, id) => {
+  e.preventDefault();
+  e.stopPropagation();
+  const pool = pools.get(id);
+  if (!pool) return;
+  const startX = e.clientX, startY = e.clientY;
+  const origW = pool.datos.w || 520, origH = pool.datos.h || 360;
+
+  const alMover = (ev) => {
+    const w = Math.max(260, origW + (ev.clientX - startX) / vista.escala);
+    const h = Math.max(160, origH + (ev.clientY - startY) / vista.escala);
+    pool.datos.w = w; pool.datos.h = h;
+    pool.el.style.width = w + "px";
+    pool.el.style.height = h + "px";
+    pintarConexiones();
+  };
+  const alSoltar = () => {
+    window.removeEventListener("pointermove", alMover);
+    window.removeEventListener("pointerup", alSoltar);
+    window.removeEventListener("pointercancel", alSoltar);
+    persistirPool(id, pool.datos);
+  };
+  window.addEventListener("pointermove", alMover);
+  window.addEventListener("pointerup", alSoltar);
+  window.addEventListener("pointercancel", alSoltar);
+};
+
+const agregarPool = () => {
+  const id = "p_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+  const rect = lienzo.getBoundingClientRect();
+  const centro = pantallaAMundo(rect.left + rect.width / 2, rect.top + rect.height / 2);
+  const nombre = "Pool " + (pools.size + 1);
+  const datos = {
+    nombre,
+    x: Math.round(centro.x - 260),
+    y: Math.round(centro.y - 180),
+    w: 520,
+    h: 360,
+  };
+  crearElementoPool(id, datos);
+  persistirPool(id, datos);
+};
+
+/* -------------------------------------------------------------------------
+ * 10) MOVER Y ZOOM DEL LIENZO (pan & zoom) - raton y tactil
  * ----------------------------------------------------------------------- */
 const aplicarTransformacion = () => {
   mundo.style.transform = `translate(${vista.x}px, ${vista.y}px) scale(${vista.escala})`;
@@ -375,7 +788,9 @@ let panning = null;
 const momentoCentro = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 
 lienzo.addEventListener("pointerdown", (e) => {
-  if (e.target.closest(".nota")) return; // la nota maneja su propio arrastre
+  if (e.target.closest(".nota")) return;        // la nota maneja su propio arrastre
+  if (e.target.closest(".pool")) return;        // el pool gestiona su propio arrastre
+  if (e.target.closest(".conexiones")) return;  // la linea maneja su propio evento
   try { lienzo.setPointerCapture(e.pointerId); } catch (_) {}
   punteros.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (punteros.size === 1) {
@@ -441,16 +856,17 @@ const hacerZoomPor = (factor) => {
 };
 
 /* -------------------------------------------------------------------------
- * 9) BOTONES DE LA BARRA
+ * 11) BOTONES DE LA BARRA
  * ----------------------------------------------------------------------- */
 document.getElementById("boton-nueva-nota").addEventListener("click", () => {
   const rect = lienzo.getBoundingClientRect();
   agregarNota(rect.left + rect.width / 2, rect.top + rect.height / 2);
 });
+document.getElementById("boton-pool").addEventListener("click", agregarPool);
 document.getElementById("boton-zoom-mas").addEventListener("click", () => hacerZoomPor(1.2));
 document.getElementById("boton-zoom-menos").addEventListener("click", () => hacerZoomPor(1 / 1.2));
+
 const centralizarEnLienzo = () => {
-  // Va al centro literal del lienzo: el origen (0,0) queda en el centro de la pantalla
   const rect = lienzo.getBoundingClientRect();
   vista.escala = 1;
   vista.x = rect.width / 2;
@@ -461,7 +877,8 @@ const centralizarEnLienzo = () => {
 document.getElementById("boton-centralizar").addEventListener("click", centralizarEnLienzo);
 
 /* -------------------------------------------------------------------------
- * 10) CONEXIONES ENTRE NOTAS (circulo de la esquina superior izquierda)
+ * 12) CONEXIONES ENTRE NOTAS (circulo de la esquina superior izquierda)
+ *     Encima: curva bezier suave + flecha en el extremo destino.
  * ----------------------------------------------------------------------- */
 const obtenerRectNota = (datos, el) => ({
   x: datos.x || 0,
@@ -481,20 +898,81 @@ const puntoBorde = (rect, cx, cy) => {
   return { x: centroX + dx * t, y: centroY + dy * t };
 };
 
-const aplicarConexionesRemotos = (datos) => {
-  for (const id in datos) {
-    const d = datos[id];
-    if (!d) continue;
-    conexiones.set(id, { ...d, id });
+// Ruta curva suave: Bezier cuadrático con punto de control perpendicular
+const rutaCurva = (a, b, offset) => {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const d = Math.hypot(dx, dy) || 1;
+  const midX = (a.x + b.x) / 2, midY = (a.y + b.y) / 2;
+  const nx = -dy / d, ny = dx / d;
+  const off = Math.min(offset !== undefined ? offset : 70, d * 0.25);
+  return {
+    d: `M ${a.x} ${a.y} Q ${midX + nx * off} ${midY + ny * off} ${b.x} ${b.y}`,
+    cx: midX + nx * off,
+    cy: midY + ny * off,
+  };
+};
+
+// Punta de flecha triangular al final de una curva
+const construirPunta = (b, cx, cy, longitud = 15, ancho = 11) => {
+  const ang = Math.atan2(b.y - cy, b.x - cx);
+  const tipx = b.x, tipy = b.y;
+  const bx = tipx - Math.cos(ang) * longitud;
+  const by = tipy - Math.sin(ang) * longitud;
+  const px = Math.cos(ang + Math.PI / 2) * (ancho / 2);
+  const py = Math.sin(ang + Math.PI / 2) * (ancho / 2);
+  return `M ${tipx} ${tipy} L ${bx + px} ${by + py} L ${bx - px} ${by - py} Z`;
+};
+
+// Ajuste de la punta hacia adentro de la nota destino para que no se vea por fuera
+const ajustarPuntoFinal = (b, hacia, margen) => {
+  const dx = hacia.x - b.x, dy = hacia.y - b.y;
+  const d = Math.hypot(dx, dy) || 1;
+  return { x: b.x + (dx / d) * margen, y: b.y + (dy / d) * margen };
+};
+
+const dibujarConexion = (id, a, b, flags = {}) => {
+  const { temporaria = false, cargarPunta = true } = flags;
+  const ruta = rutaCurva(a, b);
+  const hit = document.createElementNS(ESTILO_NS, "path");
+  hit.setAttribute("d", ruta.d);
+  hit.setAttribute("class", "conexion-hit");
+  hit.setAttribute("fill", "none");
+  hit.setAttribute("data-id", id);
+  const linea = document.createElementNS(ESTILO_NS, "path");
+  linea.setAttribute("d", ruta.d);
+  linea.setAttribute("class", temporaria ? "conexion-linea conexion-temporal" : "conexion-linea");
+  linea.setAttribute("fill", "none");
+  linea.setAttribute("data-id", id);
+
+  capaConexiones.appendChild(hit);
+  capaConexiones.appendChild(linea);
+
+  if (cargarPunta && !temporaria) {
+    const punta = construirPunta(b, ruta.cx, ruta.cy);
+    const tip = document.createElementNS(ESTILO_NS, "path");
+    tip.setAttribute("d", punta);
+    tip.setAttribute("class", "conexion-tip");
+    tip.setAttribute("fill", "#cfe0ff");
+    tip.setAttribute("data-id", id);
+    capaConexiones.appendChild(tip);
   }
-  for (const id of [...conexiones.keys()]) {
-    if (!(id in datos)) conexiones.delete(id);
+  if (!temporaria) {
+    hit.addEventListener("dblclick", () => borrarConexion(id));
+    hit.addEventListener("pointerup", (e) => {
+      if (e.pointerType !== "touch") return;
+      const ahora = Date.now();
+      if (ahora - ultimoToqueLinea < 320 && Math.hypot(e.clientX - ultimoToqueLineaX, e.clientY - ultimoToqueLineaY) < 40) {
+        borrarConexion(id);
+        ultimoToqueLinea = 0;
+      } else {
+        ultimoToqueLinea = ahora; ultimoToqueLineaX = e.clientX; ultimoToqueLineaY = e.clientY;
+      }
+    });
   }
-  pintarConexiones();
 };
 
 const pintarConexiones = () => {
-  for (const el of capaConexiones.querySelectorAll(".conexion-hit, .conexion-linea")) {
+  for (const el of capaConexiones.querySelectorAll(".conexion-hit, .conexion-linea, .conexion-tip")) {
     el.remove();
   }
   for (const [id, c] of conexiones) {
@@ -507,61 +985,8 @@ const pintarConexiones = () => {
     const centroDe = { x: rectDe.x + rectDe.w / 2, y: rectDe.y + rectDe.h / 2 };
     const a = puntoBorde(rectDe, centroPara.x, centroPara.y);
     const b = puntoBorde(rectPara, centroDe.x, centroDe.y);
-    dibujarConexion(id, a, b);
-  }
-};
-
-const dibujarConexion = (id, a, b) => {
-  const hit = document.createElementNS(ESTILO_NS, "path");
-  hit.setAttribute("d", `M ${a.x} ${a.y} L ${b.x} ${b.y}`);
-  hit.setAttribute("class", "conexion-hit");
-  hit.setAttribute("fill", "none");
-  hit.setAttribute("data-id", id);
-  hit.addEventListener("dblclick", () => borrarConexion(id));
-  hit.addEventListener("pointerup", (e) => {
-    if (e.pointerType !== "touch") return;
-    const ahora = Date.now();
-    if (ahora - ultimoToqueLinea < 320 && Math.hypot(e.clientX - ultimoToqueLineaX, e.clientY - ultimoToqueLineaY) < 40) {
-      borrarConexion(id);
-      ultimoToqueLinea = 0;
-    } else {
-      ultimoToqueLinea = ahora; ultimoToqueLineaX = e.clientX; ultimoToqueLineaY = e.clientY;
-    }
-  });
-
-  const linea = document.createElementNS(ESTILO_NS, "path");
-  linea.setAttribute("d", `M ${a.x} ${a.y} L ${b.x} ${b.y}`);
-  linea.setAttribute("class", "conexion-linea");
-  linea.setAttribute("fill", "none");
-  linea.setAttribute("data-id", id);
-
-  capaConexiones.appendChild(hit);
-  capaConexiones.appendChild(linea);
-};
-
-const guardarConexion = (id, datos) => {
-  if (refsFirebase) {
-    refsFirebase.setDoc(refsFirebase.doc(refsFirebase.db, "conexiones", id), datos)
-      .catch((e) => console.warn("Firebase write failed:", e));
-  } else {
-    const all = JSON.parse(localStorage.getItem(CLAVE_CONEXIONES) || "{}");
-    all[id] = datos;
-    localStorage.setItem(CLAVE_CONEXIONES, JSON.stringify(all));
-  }
-};
-
-const borrarConexion = (id, opciones = {}) => {
-  const { llamarBackend = true } = opciones;
-  conexiones.delete(id);
-  pintarConexiones();
-  if (!llamarBackend) return;
-  if (refsFirebase) {
-    refsFirebase.deleteDoc(refsFirebase.doc(refsFirebase.db, "conexiones", id))
-      .catch((e) => console.warn("Firebase delete failed:", e));
-  } else {
-    const all = JSON.parse(localStorage.getItem(CLAVE_CONEXIONES) || "{}");
-    delete all[id];
-    localStorage.setItem(CLAVE_CONEXIONES, JSON.stringify(all));
+    const bAjustado = ajustarPuntoFinal(b, centroDe, 10);
+    dibujarConexion(id, a, bAjustado, { cargarPunta: true });
   }
 };
 
@@ -585,16 +1010,28 @@ const iniciarConexion = (e, id) => {
   try { asa.setPointerCapture(e.pointerId); } catch (_) {}
   document.body.classList.add("conectando");
 
-  const arco = document.createElementNS(ESTILO_NS, "path");
-  arco.setAttribute("class", "conexion-temporal");
-  arco.setAttribute("fill", "none");
-  capaConexiones.appendChild(arco);
+  // Arco temporal: curva suave + punta hacia la nota destino
+  const arco = {
+    linea: document.createElementNS(ESTILO_NS, "path"),
+    punta: document.createElementNS(ESTILO_NS, "path"),
+  };
+  arco.linea.setAttribute("class", "conexion-temporal");
+  arco.linea.setAttribute("fill", "none");
+  arco.punta.setAttribute("class", "conexion-tip-temporal");
+  arco.punta.setAttribute("fill", "#cfe0ff");
+  capaConexiones.appendChild(arco.linea);
+  capaConexiones.appendChild(arco.punta);
 
-  const alMover = (ev) => {
+  let alMover = null, alSoltar = null;
+
+  const paso = (ev) => {
     const { x: cx, y: cy } = pantallaAMundo(ev.clientX, ev.clientY);
     const rect = obtenerRectNota(nota.datos, nota.el);
     const inicio = puntoBorde(rect, cx, cy);
-    arco.setAttribute("d", `M ${inicio.x} ${inicio.y} L ${cx} ${cy}`);
+    const ruta = rutaCurva(inicio, { x: cx, y: cy });
+    arco.linea.setAttribute("d", ruta.d);
+    // punta temporal apuntando al cursor
+    arco.punta.setAttribute("d", construirPunta({ x: cx, y: cy }, ruta.cx, ruta.cy, 13, 9));
     // resaltar la nota destino
     const bajo = document.elementFromPoint(ev.clientX, ev.clientY)?.closest?.(".nota");
     const destinoId = bajo ? bajo.dataset.id : null;
@@ -603,11 +1040,14 @@ const iniciarConexion = (e, id) => {
     });
   };
 
-  const alSoltar = (ev) => {
+  alMover = (ev) => paso(ev);
+
+  alSoltar = (ev) => {
     window.removeEventListener("pointermove", alMover);
     window.removeEventListener("pointerup", alSoltar);
     window.removeEventListener("pointercancel", alSoltar);
-    arco.remove();
+    arco.linea.remove();
+    arco.punta.remove();
     document.body.classList.remove("conectando");
     notas.forEach((n) => n.el.classList.remove("nota-destino"));
     const bajo = document.elementFromPoint(ev.clientX, ev.clientY)?.closest?.(".nota");
@@ -621,7 +1061,7 @@ const iniciarConexion = (e, id) => {
 };
 
 /* -------------------------------------------------------------------------
- * 11) ARRANQUE
+ * 13) ARRANQUE
  * ----------------------------------------------------------------------- */
 centralizarEnLienzo();
 iniciar();

@@ -136,7 +136,7 @@ body.conectando #lienzo:active {
   height: 10px;
   overflow: visible;
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
 }
 .conexion-hit {
   stroke: transparent;
@@ -163,6 +163,14 @@ body.conectando #lienzo:active {
   vector-effect: non-scaling-stroke;
   pointer-events: none;
   opacity: 0.9;
+  animation: deslizar-linea 1.2s linear infinite;
+}
+.conexion-tip {
+  pointer-events: none;
+}
+@keyframes deslizar-linea {
+  from { stroke-dashoffset: 12; }
+  to { stroke-dashoffset: 0; }
 }
 
 /* Notas */
@@ -176,8 +184,11 @@ body.conectando #lienzo:active {
   display: flex;
   flex-direction: column;
   color: #1a1a1a;
-  z-index: 2;
+  z-index: 4;
   transition: box-shadow 0.15s ease;
+}
+.nota.nota-transicion {
+  transition: left 0.22s ease, top 0.22s ease;
 }
 .nota:hover {
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
@@ -236,6 +247,22 @@ body.conectando #lienzo:active {
   background: rgba(0, 0, 0, 0.08);
   touch-action: none;
 }
+.barra .editar {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  color: #7a5b00;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: 6px;
+}
+.nota-enlace .barra .editar {
+  display: inline-flex;
+}
 .barra .borrar {
   cursor: pointer;
   border: none;
@@ -269,6 +296,16 @@ body.conectando #lienzo:active {
 }
 .texto:focus {
   background: rgba(255, 255, 255, 0.35);
+}
+.nota-enlace .texto {
+  cursor: pointer;
+  color: #123a63;
+}
+.nota-enlace .texto .enlace-url {
+  color: #1d4fa3;
+  text-decoration: underline;
+  word-break: break-all;
+  font-weight: 600;
 }
 
 /* Barra de reacciones (a favor / en contra) */
@@ -356,4 +393,193 @@ body.conectando #lienzo:active {
   #barra-herramientas {
     justify-content: space-between;
   }
+}
+
+/* ===== Pools ===== */
+.pool {
+  position: absolute;
+  background: #ffffff;
+  border: 1px solid #e5e7ee;
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30);
+  display: flex;
+  flex-direction: column;
+  color: #1a1a1a;
+  z-index: 1;
+  overflow: visible;
+}
+.pool.pool-arrastrando {
+  z-index: 3;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+}
+.pool.pool-transicion {
+  transition: left 0.22s ease, top 0.22s ease, width 0.22s ease, height 0.22s ease;
+}
+.pool-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e8eaef;
+  border-radius: 12px 12px 0 0;
+  background: #f7f8fa;
+  cursor: move;
+  touch-action: none;
+}
+.pool-nombre {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  min-width: 40px;
+  outline: none;
+  border-radius: 6px;
+  padding: 2px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: text;
+}
+.pool-nombre:focus {
+  background: rgba(0, 0, 0, 0.07);
+}
+.pool-borrar {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  min-width: 26px;
+  min-height: 26px;
+  justify-content: center;
+  opacity: 0.85;
+  transition: opacity 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+.pool-borrar:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: #8f1f1f;
+  opacity: 1;
+}
+.pool-cuerpo {
+  flex: 1 1 auto;
+  cursor: move;
+  border-radius: 0 0 12px 12px;
+  touch-action: none;
+}
+.pool-resize {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 18px;
+  height: 18px;
+  border-right: 2px solid rgba(0, 0, 0, 0.28);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.28);
+  border-bottom-right-radius: 6px;
+  cursor: nwse-resize;
+  touch-action: none;
+  border-radius: 0 0 6px 0;
+  transition: border-color 0.12s ease;
+}
+.pool-resize:hover {
+  border-color: rgba(0, 0, 0, 0.5);
+}
+.pool-snap {
+  position: absolute;
+  background: rgba(147, 196, 255, 0.16);
+  border: 2px dashed #93c4ff;
+  border-radius: 12px;
+  pointer-events: none;
+  z-index: 2;
+}
+.pool-snap[hidden] {
+  display: none;
+}
+
+/* ===== Modal de confirmacion ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 400;
+}
+.modal.oculto {
+  display: none;
+}
+.modal-fondo {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 10, 14, 0.6);
+  backdrop-filter: blur(2px);
+}
+.modal-caja {
+  position: relative;
+  background: #1f222b;
+  border: 1px solid #3a3e4d;
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 300px;
+  max-width: 360px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+.modal-titulo {
+  font-size: 17px;
+  margin: 0 0 6px;
+  color: #eee;
+  font-weight: 700;
+}
+.modal-detalle {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #9aa0ad;
+  margin: 0 0 16px;
+}
+.modal-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.boton-secundario {
+  background: #2c2f3a;
+  color: #eee;
+  border: 1px solid #3a3e4d;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.boton-secundario:hover {
+  background: #383d4d;
+}
+.boton-peligro {
+  background: #c0392b;
+  color: #fff;
+  border: 1px solid #a03428;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.boton-peligro:hover {
+  background: #d45242;
+}
+
+/* links: la nota de enlace muestra la URL subrayada */
+.nota-enlace .texto {
+  color: #16325e;
+}
+
+@media (max-width: 560px) {
+  .modal-caja {
+    min-width: calc(100vw - 40px);
+    max-width: none;
+  }
+}
+.conexion-tip-temporal {
+  pointer-events: none;
 }

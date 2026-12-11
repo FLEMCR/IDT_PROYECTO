@@ -20,6 +20,13 @@
           </svg>
           <span>Nueva</span>
         </button>
+        <button id="boton-pool" title="Agregar pool">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2.5" />
+            <path d="M3 10.5h18" />
+          </svg>
+          <span>Pool</span>
+        </button>
         <button id="boton-zoom-mas" title="Acercar">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="7" />
@@ -48,12 +55,26 @@
     <main id="lienzo">
       <div id="mundo">
         <svg id="conexiones" class="conexiones" aria-hidden="true"></svg>
+        <div id="pool-snap" class="pool-snap" hidden></div>
       </div>
     </main>
 
     <footer id="pistas">
-      Arrastra el fondo para moverte &middot; Rueda o pellizco para zoom &middot; Botón Nueva para crear notas &middot; Arrastra la barra superior para moverlas &middot; Toca el texto para editarlo &middot; Arrastra el círculo de la esquina superior izquierda para conectar notas &middot; Doble clic en una línea para borrarla
+      Arrastra el fondo para moverte &middot; Rueda o pellizco para zoom &middot; Nueva para crear notas &middot; Pool para crear un encuadre &middot; Arrastra la barra superior para mover las notas &middot; Toca el texto para editarlo &middot; Arrastra el círculo de la esquina superior izquierda para conectar notas &middot; Doble clic en una línea para borrarla
     </footer>
+    <!-- Modal de confirmación -->
+    <div id="modal-confirmacion" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" aria-describedby="modal-detalle">
+      <div class="modal-fondo" data-act="cancelar"></div>
+      <div class="modal-caja">
+        <h2 class="modal-titulo" id="modal-titulo">¿Borrar?</h2>
+        <p class="modal-detalle" id="modal-detalle"></p>
+        <div class="modal-botones">
+          <button class="boton-secundario" data-act="cancelar">Cancelar</button>
+          <button class="boton-peligro" data-act="aceptar">Borrar</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Loader de arranque: muestra el brandeo hasta que el tablero esta listo -->
     <div id="cargador" aria-hidden="true">
       <span class="cargador-texto">IDT</span>
