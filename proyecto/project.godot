@@ -1,0 +1,13 @@
+; Proyecto para aprender Godot - base minima
+; Para aprender las bases: escena, nodos y GDScript.
+config_version=5
+
+[application]
+
+config/name="Proyecto - Aprender Godot"
+run/main_scene="res://main.tscn"
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=540
