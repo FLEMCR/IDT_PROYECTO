@@ -1,11 +1,13 @@
-; Engine configuration file.
-; Editado a mano para el MVP. Godot 4.2.
+; =========================================================================
+; proyecto_prueba_G - MVP de "El Sustitutorio" (IDT)
+; Base de prueba del juego del instituto IDAT. Escrito a mano para Godot 4.8.
+; =========================================================================
 config_version=5
 
 [application]
 
-config/name="Proyecto Prueba G (MVP IDAT)"
-config/features=PackedStringArray("4.2", "GL Compatibility")
+config/name="El Sustitutorio (MVP)"
+config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [display]

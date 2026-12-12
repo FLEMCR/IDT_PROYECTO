@@ -50,7 +50,7 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 
 **Stack tecnológico (100% gratuito):**
 
-- **Motor:** Godot Engine 4.x (2D, licencia MIT sin regalías).
+- **Motor:** Godot Engine 4.8 (2D, licencia MIT sin regalías).
 - **Multijugador:** `ENetMultiplayerPeer` / sistema Host-Cliente directo (sin servidores dedicados).
 - **Control de versiones:** Git + GitHub (repositorio privado gratuito).
 - **Arte:** Krita / GIMP / LibreSprite / Inkscape + nodos `Control` nativos de Godot.
@@ -207,36 +207,6 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 
 ---
 
-## Estructura del repositorio
-
-```
-IDT_PROYECTO/
-├── README.md                # Este archivo (guia general)
-├── ideas/                   # Imagenes del proyecto (portada y conceptos)
-│   ├── image-1.png          # Portada (se usa en este README)
-│   ├── image-2.png
-│   ├── image-4.png
-│   └── image-5.png
-├── proyecto/                # Base minima de aprendizaje de Godot 4.8
-│   ├── project.godot        # Nombre, ventana 960x540, main scene
-│   ├── main.tscn            # Escena: fondo color + circulo personaje
-│   ├── main.gd              # Script: WASD/flechas y limites de pantalla
-│   └── README.md            # Paso a paso para aprender Godot
-├── NOTOCAR/                 # Tablero web "IDEAS IDT" (notas, pools y conexiones, Firebase)
-│   ├── index.html
-│   ├── styles.css
-│   └── app.js
-└── tests/
-    └── proyecto_prueba_G/   # MVP de prueba en Godot (para aprender)
-        ├── project.godot
-        ├── icon.svg
-        ├── scenes/main.tscn
-        ├── scripts/{game,player,teacher}.gd
-        └── README.md        # Paso a paso: Godot 4.2 (aún), jugar con F5
-```
-
----
-
 ## Cómo empezar (para nuevos)
 
 No hace falta saber programar para arrancar.
@@ -260,10 +230,42 @@ Para ver un mini-juego de sigilo completo. Detalle en
 
 > En el MVP ya hay: jugador que se mueve, un profesor que patrulla, muros, una
 > meta y la mecánica de "usar el celular" (más lento + te descubren de lejos).
-> El MVP aún declara **Godot 4.2 / GL Compatibility** — abre y juega con
-> Godot 4.8 sin problema (el editor lo acepta).
+> El MVP está anclado a **Godot 4.8** (`config/features="4.8"`, renderer
+> GL Compatibility) al igual que la base de aprendizaje.
 
 **Controles MVP:** `WASD`/flechas para moverte · `ESPACIO` (mantener) para "usar el celular" · `R` para reiniciar. Meta: llegar al cuadrado **verde** sin que el profesor **rojo** te toque.
+
+---
+
+## Plan de trabajo — Scrum por sprints (1 semana)
+
+Organización del equipo por **sprints semanales** — un mismo ritmo para todos:
+
+- **Sprint = 1 semana** (Lunes → Viernes).
+- **Planning (lunes):** priorizar qué entra en el sprint. Objetivo del sprint =
+  una sola cosa visible (ej. "el personaje se mueve con WASD").
+- **Daily (15–20 min, diarios):** cada uno dice _qué hizo ayer / qué hará hoy /_
+  _qué le bloquea_. Respuesta corta.
+- **Review (viernes):** mostrar lo que se completó (build/GIF/video) y qué falta.
+- **Retro (viernes):** 3 cosas que salieron bien, 3 que hay que mejorar.
+- **Done (definición):** la feature funciona en Godot (4.8), se puede ver en la
+  pantalla de juego y no rompió nada de lo anterior.
+
+### Sprints por fases
+
+| Sprint | Objetivo | Entregable |
+| ------ | -------- | ---------- |
+| **1** (semana 1) | Base de aprendizaje (`proyecto/`) + MVP corriente (`tests/proyecto_prueba_G/`) — ya hechos | Ambos proyectos funcionan en Godot 4.8 |
+| **2** (semana 2) | Fase 1: escondites con máscara de visión oscura + agitación | MVP v0.2 |
+| **3** (semana 3) | Fase 1: arte (sprites) + cámara `Camera2D` + plataformas | MVP v0.3 |
+| **4** (semana 4) | Fase 1: sonido + enemigo mejorado (revisión/escondite tras pasada) | MVP v0.4 |
+| **5** (semana 5) | Fase 1: multijugador Host/Cliente (`ENetMultiplayerPeer`) | MVP v0.5 |
+| **6** (semana 6) | Fase 2: reloj de institución + interfaz celular (batería, sonido/vibración, intercambio) | Fase 2 parcial |
+| **7** (semana 7) | Fase 2: minijuego de computadora + alerta + delación ("soplón") | Fase 2 parcial |
+| **8** (semana 8) | Fase 3: eventos aleatorios, sala de castigo, espectador, roles secretos | Fase 3 parcial |
+
+*(El backlog se revisa cada planificación del lunes; si el sprint es más que una
+semana, lo cortamos en dos.)*
 
 ---
 
@@ -272,7 +274,7 @@ Para ver un mini-juego de sigilo completo. Detalle en
 1. **Fase 1 — Prototipo base (MVP):** movimiento lateral 2D, esconderse con
    máscara de visión oscura y agitación, 1 enemigo con patrulla y revisión
    básica, y conexión multijugador Host/Cliente funcional.
-   — *Estado actual:* `proyecto/` (base de aprendizaje, Godot 4.8) y `tests/proyecto_prueba_G/` (MVP estático) existen.
+   — *Estado actual:* `proyecto/` (base de aprendizaje, Godot 4.8) y `tests/proyecto_prueba_G/` (MVP anclado a Godot 4.8) existen.
 2. **Fase 2 — Sistemas centrales:** reloj de la institución, interfaz del
    celular (batería, sonido/vibración, chat 1 a 1, intercambio de móviles con
    botón rápido y colores por jugador), minijuego de computadora con alarma,
@@ -287,7 +289,7 @@ Para ver un mini-juego de sigilo completo. Detalle en
 ## Creditos y notas
 
 - Idea y concepto: grupo de compañeros del instituto IDAT.
-- Motor: **Godot 4.8** (2D, para la base de aprendizaje). El MVP aún declara 4.2.
+- Motor: **Godot 4.8** (2D, para la base de aprendizaje y el MVP).
 - Este repositorio es el punto de partida y está pensado para ir creciendo poco a poco.
 - **No** tocar el tablero web (`NOTOCAR/`) ni las decisiones de diseño del juego
   sin consultar al equipo.
