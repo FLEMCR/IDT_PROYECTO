@@ -363,6 +363,12 @@ const limpiarEnfoque = () => {
   poolEnfocado = null;
   notas.forEach((n) => n.el.classList.remove('nota-enfocada'));
   pools.forEach((p) => p.el.classList.remove('pool-enfocado'));
+  // al arrastrar el lienzo, cierra el foco de texto (teclado) para que el movil
+  // vuelva a la navegacion rapido
+  const el = document.activeElement;
+  if (el && typeof el.blur === 'function' && (el.classList.contains('texto') || el.classList.contains('pool-nombre'))) {
+    el.blur();
+  }
 };
 
 // Mueve una nota X px (con persistencia y refrescar conexones)
@@ -778,6 +784,9 @@ const crearElementoPool = (id, datos) => {
   header.addEventListener('pointerdown', moverDesdeCabecera);
   cuerpo.addEventListener('pointerdown', (e) => {
     nombre.blur();
+    // En movil (táctil) el interior del pool NO arrastra el pool: permite
+    // arrastrar el fondo para moverse. El header/border sigue arrastrando.
+    if (e.pointerType === 'touch') return;
     enfocarPool(id);
     iniciarArrastrePool(e, id);
   });
@@ -1104,8 +1113,11 @@ const momentoCentro = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 
 lienzo.addEventListener('pointerdown', (e) => {
   if (e.target.closest('.nota')) return; // la nota maneja su propio arrastre
-  if (e.target.closest('.pool')) return; // el pool gestiona su propio arrastre
   if (e.target.closest('.conexiones')) return; // la linea maneja su propio evento
+  if (e.target.closest('.pool-handle')) return; // los handles tienen su propio arrastre
+  if (e.target.closest('.pool-header')) return; // la cabecera arrastra el pool
+  // interior del pool: con raton arrastra el pool; con dedo se mueve el fondo
+  if (e.target.closest('.pool') && e.pointerType !== 'touch') return;
   limpiarEnfoque();
   try {
     lienzo.setPointerCapture(e.pointerId);
@@ -1151,29 +1163,17 @@ const finalizarPuntero = (e) => {
 lienzo.addEventListener('pointerup', finalizarPuntero);
 lienzo.addEventListener('pointercancel', finalizarPuntero);
 
-// Zoom con la rueda (raton), manteniendo el punto bajo el cursor
+// Rueda normal: mueve el lienzo (paneo horizontal/vertical).
+// El zoom se hace con los botones o la pinza en movil - no con la rueda.
 lienzo.addEventListener(
   'wheel',
   (e) => {
     e.preventDefault();
-    if (e.shiftKey) {
-      // Shift + rueda: paneo horizontal
-      const d = e.deltaY !== 0 ? e.deltaY : e.deltaX;
-      vista.x -= d * 1.4;
-      aplicarTransformacion();
-      return;
-    }
-    if (e.altKey) {
-      // Alt + rueda: paneo vertical
-      vista.y -= e.deltaY * 1.4;
-      aplicarTransformacion();
-      return;
-    }
-    const rect = lienzo.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
-    const factor = e.deltaY < 0 ? 1.1 : 1 / 1.1;
-    aplicarZoomEnPunto(mx, my, factor);
+    const dx = e.deltaX || 0;
+    const dy = e.deltaY || 0;
+    vista.x -= dx * 1.4;
+    vista.y -= dy * 1.4;
+    aplicarTransformacion();
   },
   { passive: false },
 );

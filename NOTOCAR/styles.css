@@ -129,6 +129,7 @@ body.conectando #lienzo:active {
   top: 0;
   left: 0;
   transform-origin: 0 0;
+  will-change: transform;
 }
 
 /* Capa SVG de conexiones (debajo de las notas) */
@@ -213,6 +214,7 @@ body.conectando #lienzo:active {
 
 .nota {
   cursor: text;
+  touch-action: none;
 }
 
 .nota.nota-enfocada {
@@ -316,11 +318,11 @@ body.conectando #lienzo:active {
   padding: 6px 10px 10px;
   outline: none;
   cursor: text;
-  font-size: 14px;
-  line-height: 1.35;
+  font-size: 15px;
+  line-height: 1.4;
   overflow: auto;
-  /* permite editar el texto con el dedo sin arrastrar la nota */
-  touch-action: manipulation;
+  /* con el dedo no se hace scroll: el gesto lo controla el arrastre de la nota */
+  touch-action: none;
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -400,21 +402,88 @@ body.conectando #lienzo:active {
   text-align: center;
 }
 
-/* Pantallas pequeñas: solo iconos, botones cuadrados, texto mas compacto */
+/* Pantallas pequeñas: solo iconos, botones cuadrados, texto mas compacto.
+   Y targets de toque mas grandes (44px+) para moviles */
 @media (max-width: 560px) {
   .herramientas button span {
     display: none;
   }
   .herramientas button {
-    padding: 8px;
-    min-width: 40px;
+    padding: 10px;
+    min-width: 46px;
+    min-height: 46px;
     justify-content: center;
   }
   .marca {
-    font-size: 16px;
+    font-size: 15px;
   }
   #pistas {
     font-size: 11px;
+    line-height: 1.4;
+  }
+  .nota {
+    width: 210px;
+    min-height: 136px;
+  }
+  .nota .texto {
+    font-size: 16px;
+    padding: 10px 12px 12px;
+  }
+  .barra {
+    padding: 6px 8px;
+  }
+  .barra .borrar,
+  .barra .editar {
+    min-width: 36px;
+    min-height: 36px;
+  }
+  .reacciones {
+    padding: 8px 8px 10px;
+  }
+  .reacciones button {
+    min-height: 38px;
+    font-size: 13px;
+  }
+  .asa {
+    width: 26px;
+    height: 26px;
+    top: -12px;
+    left: -12px;
+  }
+  .asa::before {
+    top: -14px;
+    left: -14px;
+    right: -14px;
+    bottom: -14px;
+  }
+  .pool-handle {
+    width: 26px;
+    height: 26px;
+  }
+  .pool-handle-n,
+  .pool-handle-s {
+    width: 44px;
+    height: 16px;
+  }
+  .pool-handle-w,
+  .pool-handle-e {
+    width: 16px;
+    height: 44px;
+  }
+  .pool-header {
+    flex: 0 0 110px;
+    padding: 8px 8px;
+    gap: 10px;
+  }
+  .pool-nombre {
+    font-size: 15px;
+    min-width: 56px;
+    min-height: 38px;
+    padding: 6px 8px;
+  }
+  .pool-borrar {
+    min-width: 34px;
+    min-height: 34px;
   }
 }
 
@@ -438,6 +507,7 @@ body.conectando #lienzo:active {
   overflow: visible;
   box-sizing: border-box;
   cursor: move;
+  touch-action: none;
 }
 .pool.pool-arrastrando {
   z-index: 3;
