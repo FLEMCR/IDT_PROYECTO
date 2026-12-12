@@ -24,10 +24,7 @@ en la institución IDAT. Los jugadores deben:
 El tono es de terror escolar: la presión por aprobar, el plagio, el fraude con
 el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 
-> Nombre: **IDT** (*Institución de Desarrollo y Tecnología*) — nombre ficticio
-> elegido para evitar conflictos de derechos de autor o marcas registradas, con
-> temática universal comprensible para cualquier jugador. El instituto "IDAT"
-> es el escenario dentro del juego.
+> Nombre: **IDT** (*Institución de Desarrollo y Tecnología*) — nombre ficticio.
 
 ---
 
