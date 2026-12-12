@@ -1,0 +1,73 @@
+/* =========================================================================
+ * ui.js - Botones de la barra, atajos de teclado y escape
+ * ========================================================================= */
+
+import { estado, modal, notas, pools, lienzo } from './estado.js';
+import { centralizarEnLienzo, hacerZoomPor } from './panzoom.js';
+import { agregarNota } from './notas.js';
+import { agregarPool, moverPoolConNotas } from './pools.js';
+import { pedirBorradoNota, moverNota } from './notas.js';
+import { cerrarModal } from './modal.js';
+
+/* -------------------------------------------------------------------------
+ * Botones de la barra
+ * ----------------------------------------------------------------------- */
+export const configurarBarra = () => {
+  document.getElementById('boton-nueva-nota').addEventListener('click', () => {
+    const rect = lienzo.getBoundingClientRect();
+    agregarNota(rect.left + rect.width / 2, rect.top + rect.height / 2);
+  });
+  document.getElementById('boton-pool').addEventListener('click', agregarPool);
+  document.getElementById('boton-zoom-mas').addEventListener('click', () => hacerZoomPor(1.2));
+  document.getElementById('boton-zoom-menos').addEventListener('click', () => hacerZoomPor(1 / 1.2));
+  document.getElementById('boton-centralizar').addEventListener('click', centralizarEnLienzo);
+};
+
+/* -------------------------------------------------------------------------
+ * Atajos de teclado
+ * ----------------------------------------------------------------------- */
+export const aplicarTeclas = () => {
+  document.addEventListener('keydown', (e) => {
+    const modalAbierto = !modal.classList.contains('oculto');
+    if (e.key === 'Escape') {
+      if (modalAbierto) cerrarModal();
+      return;
+    }
+    if (modalAbierto) return;
+
+    const activo = document.activeElement;
+    const escribiendo = activo && (activo.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(activo.tagName));
+    if (escribiendo) return;
+
+    // Flechas: mover nota o pool enfocado milimetricamente (2px por tecla)
+    if (e.key.startsWith('Arrow')) {
+      const paso = 2;
+      const dx = e.key === 'ArrowLeft' ? -paso : e.key === 'ArrowRight' ? paso : 0;
+      const dy = e.key === 'ArrowUp' ? -paso : e.key === 'ArrowDown' ? paso : 0;
+      if (estado.notaEnfocada && notas.has(estado.notaEnfocada)) {
+        e.preventDefault();
+        moverNota(estado.notaEnfocada, dx, dy);
+        return;
+      }
+      if (estado.poolEnfocado && pools.has(estado.poolEnfocado)) {
+        e.preventDefault();
+        moverPoolConNotas(estado.poolEnfocado, dx, dy);
+        return;
+      }
+      return;
+    }
+
+    if (e.key === 'Delete' || e.key === 'Backspace') {
+      if (estado.notaEnfocada && notas.has(estado.notaEnfocada)) {
+        e.preventDefault();
+        pedirBorradoNota(estado.notaEnfocada);
+      }
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'n' || e.key === 'N')) {
+      e.preventDefault();
+      agregarPool();
+      return;
+    }
+  });
+};
