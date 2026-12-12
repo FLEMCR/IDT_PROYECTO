@@ -681,14 +681,25 @@ body.conectando #lienzo:active {
   pointer-events: none;
 }
 
-/* ===== Handles de estiramiento del pool ===== */
+/* ===== Handles de estiramiento del pool =====
+   Solo se ven/activan cuando el pool está seleccionado (click) */
 .pool-handle {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.pool.pool-enfocado .pool-handle {
+  opacity: 1;
+  pointer-events: auto;
+}
+
   position: absolute;
   background: #ffffff;
   border: 1.5px solid rgba(20, 22, 28, 0.55);
   z-index: 3;
   touch-action: none;
   transition:
+    opacity 0.18s ease,
     background 0.15s ease,
     border-color 0.15s ease,
     box-shadow 0.15s ease;
