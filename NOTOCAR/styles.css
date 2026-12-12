@@ -57,6 +57,11 @@ body {
   font-size: 14px;
   min-height: 40px; /* buen area de toque en movil */
 }
+.herramientas button.activa {
+  background: #3d4a6b;
+  border-color: #5b6b8f;
+  color: #cfe0ff;
+}
 .herramientas button:hover {
   background: #383d4d;
 }

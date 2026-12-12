@@ -7,7 +7,7 @@ import { pantallaAMundo } from './panzoom.js';
 import { persistirPool, persistirBorradoPool, persistirNota } from './almacenamiento.js';
 import { pintarConexiones } from './conexiones.js';
 import { abrirModal } from './modal.js';
-import { GAP_POOL, RADIO_SNAP } from './configuracion.js';
+import { GAP_POOL, RADIO_SNAP, GRID_PASO } from './configuracion.js';
 
 /* -------------------------------------------------------------------------
  * Geometría
@@ -350,6 +350,13 @@ export const iniciarArrastrePool = (e, id) => {
       }, 240);
     } else {
       ocultarSnap();
+    }
+    if (!snapActual) {
+      // Snap suave a la rejilla al soltar (si no se pego a otro pool)
+      pool.datos.x = Math.round(pool.datos.x / GRID_PASO) * GRID_PASO;
+      pool.datos.y = Math.round(pool.datos.y / GRID_PASO) * GRID_PASO;
+      pool.el.style.left = pool.datos.x + 'px';
+      pool.el.style.top = pool.datos.y + 'px';
     }
     persistirPool(id, pool.datos);
     contenidas.forEach((c) => persistirNota(c.id, c.nota.datos));

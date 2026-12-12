@@ -34,6 +34,7 @@ export const estado = {
   punteros: new Map(),
   pinzaDiametroInicial: 1,
   pinzaEscalaInicial: 1,
+  rejillaVisible: localStorage.getItem('ideas_grid') !== '0',
 };
 
 /* =========================================================================

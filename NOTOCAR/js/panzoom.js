@@ -9,7 +9,7 @@
  *   Shift/Ctrl/Cmd + rueda y el pellizca en movil (ver gestos.js).
  * ========================================================================= */
 
-import { lienzo, mundo, vista } from './estado.js';
+import { lienzo, mundo, vista, estado } from './estado.js';
 import { ZOOM_MIN, ZOOM_MAX, GRID_SIZE, GRID_SUB } from './configuracion.js';
 
 /* -------------------------------------------------------------------------
@@ -61,6 +61,11 @@ export const moverPorRueda = (deltaX, deltaY) => {
  * ----------------------------------------------------------------------- */
 export const aplicarTransformacion = () => {
   mundo.style.transform = `translate(${vista.x}px, ${vista.y}px) scale(${vista.escala})`;
+  if (!estado.rejillaVisible) {
+    lienzo.style.backgroundImage = 'none';
+    lienzo.style.backgroundSize = 'auto';
+    return;
+  }
   // Cuadricula tipo draw.io: cada cuadrado principal (40px) lleva una rejilla
   // fina de 4x4 cuadraditos (10px). En zoom bajo la rejilla fina se oculta
   // para no ensuciar.
@@ -104,6 +109,27 @@ export const centralizarEnLienzo = () => {
   vista.escala = 1;
   vista.x = rect.width / 2;
   vista.y = rect.height / 2;
+  sincronizarObjetivo();
+  aplicarTransformacion();
+};
+
+/**
+ * Ajusta la vista a una caja de contenido (minx/miny/maxx/maxy) para que quepa
+ * en el lienzo con margen.
+ */
+export const ajustarVista = (minx, miny, maxx, maxy) => {
+  const rect = lienzo.getBoundingClientRect();
+  if (!isFinite(minx) || !isFinite(maxx)) {
+    centralizarEnLienzo();
+    return;
+  }
+  const pad = 40;
+  const w = Math.max(1, maxx - minx),
+    h = Math.max(1, maxy - miny);
+  const escala = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.min((rect.width - pad * 2) / w, (rect.height - pad * 2) / h)));
+  vista.escala = escala;
+  vista.x = rect.width / 2 - ((minx + maxx) / 2) * escala;
+  vista.y = rect.height / 2 - ((miny + maxy) / 2) * escala;
   sincronizarObjetivo();
   aplicarTransformacion();
 };

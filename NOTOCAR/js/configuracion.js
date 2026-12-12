@@ -55,3 +55,4 @@ export const ZOOM_MAX = 3;
  * ----------------------------------------------------------------------- */
 export const GRID_SIZE = 40; // tamano del cuadrado principal (px)
 export const GRID_SUB = 4; // sub-cuadrados por lado (4x4)
+export const GRID_PASO = GRID_SIZE / GRID_SUB; // paso de snap (10px)

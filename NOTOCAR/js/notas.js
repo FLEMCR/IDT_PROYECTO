@@ -3,7 +3,7 @@
  * ========================================================================= */
 
 import { estado, vista, notas, conexiones, mundo, enfocarNota } from './estado.js';
-import { PALETA_COLORES, ES_URL, CLAVE_USUARIO } from './configuracion.js';
+import { PALETA_COLORES, ES_URL, CLAVE_USUARIO, GRID_PASO } from './configuracion.js';
 import { pantallaAMundo } from './panzoom.js';
 import { persistirNota, persistirBorradoNota } from './almacenamiento.js';
 import { pintarConexiones, iniciarConexion, borrarConexion } from './conexiones.js';
@@ -257,6 +257,12 @@ export const hacerArrastreNota = (id, nota, startX, startY, origX, origY) => {
     window.removeEventListener('pointerup', alSoltar);
     window.removeEventListener('pointercancel', alSoltar);
     estado.cancelarArrastreActivo = null;
+    // Snap suave a la rejilla fina (10px) al soltar
+    nota.datos.x = Math.round(nota.datos.x / GRID_PASO) * GRID_PASO;
+    nota.datos.y = Math.round(nota.datos.y / GRID_PASO) * GRID_PASO;
+    nota.el.style.left = nota.datos.x + 'px';
+    nota.el.style.top = nota.datos.y + 'px';
+    pintarConexiones();
     persistirNota(id, nota.datos);
   };
   window.addEventListener('pointermove', alMover);

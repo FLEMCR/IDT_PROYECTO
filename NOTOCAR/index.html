@@ -41,6 +41,19 @@
           </svg>
           <span>Zoom −</span>
         </button>
+        <button id="boton-ajustar" title="Ajustar todo en pantalla (tecla 0)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="2.2" />
+            <path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" />
+          </svg>
+          <span>Ajustar</span>
+        </button>
+        <button id="boton-rejilla" title="Mostrar / ocultar rejilla (tecla G)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16v16H4zM4 9.33h16M4 14.67h16M9.33 4v16M14.67 4v16" />
+          </svg>
+          <span>Rejilla</span>
+        </button>
         <button id="boton-centralizar" title="Ir al centro del lienzo">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" />
@@ -59,7 +72,7 @@
       </div>
     </main>
 
-    <footer id="pistas">Arrastra el fondo o usa la rueda para moverte &middot; Shift o Ctrl + rueda / pellizca para zoom &middot; Nota y Pool para crear &middot; Flechas para mover lo enfocado &middot; Delete para borrar la nota</footer>
+    <footer id="pistas">Arrastra el fondo o usa la rueda para moverte &middot; Shift o Ctrl + rueda / pellizca para zoom &middot; Nota y Pool para crear &middot; Flechas para mover &middot; 0 = ajustar todo &middot; G = rejilla &middot; Delete para borrar la nota</footer>
     <!-- Modal de confirmación -->
     <div id="modal-confirmacion" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" aria-describedby="modal-detalle">
       <div class="modal-fondo" data-act="cancelar"></div>
