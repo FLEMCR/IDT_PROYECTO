@@ -1,16 +1,15 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://d3xjrg80efsgw"]
 
-[ext_resource type="Script" path="res://main.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://01uaixx4l3ig" path="res://main.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://cdb2vymsyx61o" path="res://personaje.gd" id="2_0xm2m"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=60611766]
 script = ExtResource("1_script")
 
-[node name="Fondo" type="ColorRect" parent="."]
-position = Vector2(0, 0)
-size = Vector2(960, 540)
-color = Color(0.08, 0.09, 0.12, 1)
+[node name="Fondo" type="ColorRect" parent="." unique_id=1410969930]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(1, 0.9882353, 0.45882353, 1)
 
-[node name="Personaje" type="Circle2D" parent="."]
-position = Vector2(480, 270)
-radius = 30.0
-color = Color(0.2, 0.8, 1, 1)
+[node name="Personaje" type="Node2D" parent="." unique_id=438403584]
+script = ExtResource("2_0xm2m")

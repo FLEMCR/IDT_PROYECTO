@@ -1,0 +1,11 @@
+6d3b77f294a95ad2bb592a87da89201d
+::res://::1797111292
+icon.svg::CompressedTexture2D::2866779971229373230::1797094090::1797111294::1::::<><><>0<>0<>2a3d8d0bd102d0af0cd678f6a368558e<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+mvp-concept.png::CompressedTexture2D::3074154884848971758::1797094090::1797111295::1::::<><><>0<>0<>f1807fa124ea28e8ad07bc45573e75ee<>res://.godot/imported/mvp-concept.png-e08da74ee8d3eca4526dd16c58f86406.ctex::
+README.md::TextFile::-1::1797094090::0::1::::<><><>0<>0<><>::
+::res://scenes/::1797027395
+main.tscn::PackedScene::-1::1797027395::0::1::::<><><>0<>0<><>::res://scripts/game.gd<>res://scripts/player.gd<>res://scripts/teacher.gd
+::res://scripts/::1797027395
+game.gd::GDScript::4626387378308453802::1797027395::0::1::::<>Node2D<><>0<>0<><>::
+player.gd::GDScript::4383462388025238605::1797027395::0::1::::<>CharacterBody2D<><>0<>0<><>::
+teacher.gd::GDScript::5551303860315887209::1797027395::0::1::::<>CharacterBody2D<><>0<>0<><>::
