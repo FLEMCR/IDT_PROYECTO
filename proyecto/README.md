@@ -10,7 +10,9 @@ Incluye:
 
 ## Cómo abrir y jugar
 
-1. Descargá **Godot 4** desde https://godotengine.org/download (archivos .exe/.app/.x86_64).
+1. Descargá **Godot 4.8** desde https://godotengine.org/download (archivos .exe/.app/.x86_64).
+   (La base está escrita para Godot 4.8: `config_version=5` y `config/features=("4.8")`.
+   Con una versión anterior, el editor puede avisar que el proyecto se guardó con una versión más nueva.)
 2. Abrí Godot - desde la pantalla de inicio - en **Import**.
 3. Elegí la carpeta **`proyecto`** (o el archivo `project.godot` que contiene esta base).
 4. Das **Import & Edit**.
