@@ -104,8 +104,9 @@ body {
   flex: 1 1 auto;
   overflow: hidden;
   background-color: #15171c;
-  /* Cuadricula infinita: se dibuja en el lienzo y se desplaza con pan/zoom */
-  background-image: linear-gradient(#2a2d38 1px, transparent 1px), linear-gradient(90deg, #2a2d38 1px, transparent 1px);
+  /* Cuadricula infinita estilo draw.io: cada cuadrado principal (40px) lleva una
+     rejilla fina de 4x4 cuadraditos (10px). Se configura en app.js */
+  background-image: linear-gradient(#2e3240 1px, transparent 1px), linear-gradient(90deg, #2e3240 1px, transparent 1px);
   background-size: 40px 40px;
   background-position: 0 0;
   cursor: grab;
@@ -471,7 +472,8 @@ body.conectando #lienzo:active {
     height: 44px;
   }
   .pool-header {
-    flex: 0 0 110px;
+    flex: 0 0 auto;
+    width: 110px;
     padding: 8px 8px;
     gap: 10px;
   }
@@ -522,18 +524,67 @@ body.conectando #lienzo:active {
     height 0.22s ease;
 }
 .pool-header {
-  flex: 0 0 128px;
+  flex: 0 0 auto;
+  width: 128px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 12px;
   padding: 12px 10px;
-  border-right: 1.5px solid #f0f1f5;
   cursor: move;
   touch-action: none;
   min-height: 0;
+  overflow: hidden;
 }
+/* Separador ajustable entre el titulo y el body del pool */
+.pool-divisor {
+  flex: 0 0 12px;
+  position: relative;
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 4;
+  outline: none;
+  min-height: 0;
+}
+/* Área de toque invisible ampliada (mejor en moviles) */
+.pool-divisor::after {
+  content: '';
+  position: absolute;
+  inset: -6px -8px;
+}
+.pool-divisor::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: rgba(240, 241, 245, 0.35);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.pool-divisor:hover::before,
+.pool.pool-ajustando .pool-divisor::before,
+.pool-divisor:focus-visible::before {
+  background: #cfe0ff;
+  box-shadow: 0 0 10px rgba(207, 224, 255, 0.5);
+}
+.pool-divisor:focus-visible {
+  outline: 2px dashed rgba(207, 224, 255, 0.7);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+/* Mientras se arrastra el divisor, el cursor se mantiene */
+.pool.pool-ajustando {
+  cursor: col-resize;
+}
+.pool.pool-ajustando,
+.pool.pool-ajustando * {
+  cursor: col-resize !important;
+}
+
 .pool-nombre {
   font-weight: 700;
   font-size: 14px;
@@ -693,6 +744,7 @@ body.conectando #lienzo:active {
   pointer-events: auto;
 }
 
+.pool-handle {
   position: absolute;
   background: #ffffff;
   border: 1.5px solid rgba(20, 22, 28, 0.55);

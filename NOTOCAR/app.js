@@ -704,6 +704,13 @@ const crearElementoPool = (id, datos) => {
   header.appendChild(nombre);
   header.appendChild(botonBorrar);
 
+  const divisor = document.createElement('div');
+  divisor.className = 'pool-divisor';
+  divisor.setAttribute('role', 'separator');
+  divisor.setAttribute('aria-orientation', 'vertical');
+  divisor.setAttribute('tabindex', '0');
+  divisor.title = 'Arrastra para ajustar el título · Doble clic para encajarlo en una línea';
+
   const cuerpo = document.createElement('div');
   cuerpo.className = 'pool-cuerpo';
 
@@ -733,12 +740,73 @@ const crearElementoPool = (id, datos) => {
   }
 
   el.appendChild(header);
+  el.appendChild(divisor);
   el.appendChild(cuerpo);
   mundo.appendChild(el);
 
   const pool = { el, datos: { ...datos } };
   pools.set(id, pool);
   actualizarElementoPool(id, datos);
+
+  // ---- Ancho del título (header): arrastrable + auto-ajuste ----
+  const headerW = () => pool.datos.headerW || (window.innerWidth <= 560 ? 110 : 128);
+  const limiteHeader = (w) => Math.max(56, Math.min(w, (pool.datos.w || 520) - 80));
+  const aplicarHeaderW = (nuevo) => {
+    const w = limiteHeader(nuevo);
+    pool.datos.headerW = w;
+    header.style.width = w + 'px';
+    header.style.flexBasis = w + 'px';
+  };
+  const autoFitTitulo = () => {
+    const prev = nombre.style.whiteSpace;
+    nombre.style.whiteSpace = 'nowrap';
+    const requerido = Math.ceil(nombre.scrollWidth) + 24;
+    nombre.style.whiteSpace = prev;
+    const actual = headerW();
+    if (requerido > actual + 4) {
+      aplicarHeaderW(requerido);
+      persistirPool(id, pool.datos);
+    }
+  };
+  aplicarHeaderW(headerW());
+
+  const iniciarDividir = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    enfocarPool(id);
+    try {
+      divisor.focus({ preventScroll: true });
+    } catch (_) {}
+    const startX = e.clientX;
+    const startW = headerW();
+    pool.el.classList.add('pool-ajustando');
+    let nuevo = startW;
+    const alMover = (ev) => {
+      const dw = (ev.clientX - startX) / vista.escala;
+      nuevo = limiteHeader(startW + dw);
+      aplicarHeaderW(nuevo);
+    };
+    const alSoltar = () => {
+      window.removeEventListener('pointermove', alMover);
+      window.removeEventListener('pointerup', alSoltar);
+      window.removeEventListener('pointercancel', alSoltar);
+      pool.el.classList.remove('pool-ajustando');
+      if (Math.abs(nuevo - startW) > 0.5) persistirPool(id, pool.datos);
+    };
+    window.addEventListener('pointermove', alMover);
+    window.addEventListener('pointerup', alSoltar);
+    window.addEventListener('pointercancel', alSoltar);
+  };
+  divisor.addEventListener('pointerdown', iniciarDividir);
+  divisor.addEventListener('dblclick', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    autoFitTitulo();
+  });
+  nombre.addEventListener('dblclick', (e) => {
+    e.preventDefault();
+    autoFitTitulo();
+  });
 
   const moverDesdeCabecera = (e) => {
     if (e.pointerType === 'touch') return; // movil: el lienzo gestiona el gesto
@@ -762,6 +830,8 @@ const crearElementoPool = (id, datos) => {
   nombre.addEventListener('input', () => {
     pool.datos.nombre = nombre.innerText.trim();
     persistirPool(id, pool.datos);
+    // Si el titulo se vuelve muy grande, amplia el titulo para que quepa en una linea
+    autoFitTitulo();
   });
 
   botonBorrar.addEventListener('click', () => {
@@ -785,6 +855,12 @@ const actualizarElementoPool = (id, datos) => {
   pool.el.style.top = (pool.datos.y || 0) + 'px';
   pool.el.style.width = (pool.datos.w || 520) + 'px';
   pool.el.style.height = (pool.datos.h || 360) + 'px';
+  const headerEl = pool.el.querySelector('.pool-header');
+  if (headerEl) {
+    const w = pool.datos.headerW || (window.innerWidth <= 560 ? 110 : 128);
+    headerEl.style.width = w + 'px';
+    headerEl.style.flexBasis = w + 'px';
+  }
   const nombreEl = pool.el.querySelector('.pool-nombre');
   if (document.activeElement !== nombreEl) nombreEl.textContent = pool.datos.nombre || '';
 };
@@ -794,6 +870,23 @@ const eliminarElementoPool = (id) => {
   if (pool) pool.el.remove();
   pools.delete(id);
   pintarConexiones();
+};
+
+// Ajustar el ancho del header/titulo si el pool se hace mas angosto
+const ajustarAnchoHeader = (id) => {
+  const pool = pools.get(id);
+  if (!pool) return;
+  const hw = pool.datos.headerW;
+  if (!hw) return;
+  const max = Math.max(56, (pool.datos.w || 520) - 80);
+  if (hw <= max) return;
+  pool.datos.headerW = max;
+  const headerEl = pool.el.querySelector('.pool-header');
+  if (headerEl) {
+    headerEl.style.width = max + 'px';
+    headerEl.style.flexBasis = max + 'px';
+  }
+  persistirPool(id, pool.datos);
 };
 
 const puntoDentro = (notaDatos, poolDatos) => {
@@ -1029,6 +1122,7 @@ const iniciarArrastreResize = (e, id, dir) => {
     registrarCancelar(null);
     pool.el.classList.remove('pool-resizando');
     persistirPool(id, pool.datos);
+    ajustarAnchoHeader(id);
     contenidas.forEach((c) => persistirNota(c.id, c.nota.datos));
   };
   window.addEventListener('pointermove', alMover);
@@ -1041,6 +1135,7 @@ const iniciarArrastreResize = (e, id, dir) => {
     registrarCancelar(null);
     pool.el.classList.remove('pool-resizando');
     persistirPool(id, pool.datos);
+    ajustarAnchoHeader(id);
     contenidas.forEach((c) => persistirNota(c.id, c.nota.datos));
   });
 };
@@ -1076,9 +1171,19 @@ const agregarPool = () => {
  * ----------------------------------------------------------------------- */
 const aplicarTransformacion = () => {
   mundo.style.transform = `translate(${vista.x}px, ${vista.y}px) scale(${vista.escala})`;
-  // Cuadricula infinita: se dibuja en el lienzo y se desplaza con pan/zoom
+  // Cuadricula tipo draw.io: cada cuadrado principal (40px) lleva una rejilla
+  // fina de 4x4 cuadraditos (10px). En zoom bajo la rejilla fina se oculta
+  // para no ensuciar.
   const tam = 40 * vista.escala;
-  lienzo.style.backgroundSize = `${tam}px ${tam}px`;
+  if (vista.escala >= 0.45) {
+    const min = tam / 4; // 10px a escala 1 (4x4 por cuadrado)
+    lienzo.style.backgroundImage =
+      'linear-gradient(#3a3f50 1px, transparent 1px), linear-gradient(90deg, #3a3f50 1px, transparent 1px), linear-gradient(#242832 1px, transparent 1px), linear-gradient(90deg, #242832 1px, transparent 1px)';
+    lienzo.style.backgroundSize = `${tam}px ${tam}px, ${tam}px ${tam}px, ${min}px ${min}px, ${min}px ${min}px`;
+  } else {
+    lienzo.style.backgroundImage = 'linear-gradient(#2a2d38 1px, transparent 1px), linear-gradient(90deg, #2a2d38 1px, transparent 1px)';
+    lienzo.style.backgroundSize = `${tam}px ${tam}px`;
+  }
   lienzo.style.backgroundPosition = `${vista.x}px ${vista.y}px`;
 };
 
@@ -1140,6 +1245,7 @@ lienzo.addEventListener('pointerdown', (e) => {
       e.target.closest('.pool-handle') ||
       e.target.closest('.pool-nombre') ||
       e.target.closest('.pool-borrar') ||
+      e.target.closest('.pool-divisor') ||
       e.target.closest('.reacciones') ||
       e.target.closest('.editar') ||
       e.target.closest('.borrar') ||
@@ -1302,16 +1408,25 @@ const finalizarPuntero = (e) => {
 lienzo.addEventListener('pointerup', finalizarPuntero);
 lienzo.addEventListener('pointercancel', finalizarPuntero);
 
-// Rueda normal: zoom (mantiene el punto bajo el cursor)
+// Rueda NORMAL: mueve el lienzo (del eje mayor: vertical o horizontal).
+// Shift + rueda o Ctrl/Cmd + rueda: zoom (estilo draw.io). Pellizca: zoom.
 lienzo.addEventListener(
   'wheel',
   (e) => {
     e.preventDefault();
-    const rect = lienzo.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
-    const factor = e.deltaY < 0 ? 1.11 : 1 / 1.11;
-    aplicarZoomEnPunto(mx, my, factor);
+    const hacerZoom = e.shiftKey || e.ctrlKey || e.metaKey;
+    if (hacerZoom) {
+      const rect = lienzo.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const factor = e.deltaY < 0 ? 1.11 : 1 / 1.11;
+      aplicarZoomEnPunto(mx, my, factor);
+      return;
+    }
+    // Pan normal: vertical y horizontal según deltaY / deltaX
+    vista.y -= e.deltaY;
+    vista.x -= e.deltaX;
+    aplicarTransformacion();
   },
   { passive: false },
 );
