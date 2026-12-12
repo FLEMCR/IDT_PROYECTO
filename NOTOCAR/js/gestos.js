@@ -12,7 +12,7 @@
  * ========================================================================= */
 
 import { estado, vista, lienzo, notas, enfocarNota, enfocarPool, limpiarEnfoque, cancelarArrastrePendiente } from './estado.js';
-import { aplicarTransformacion, aplicarZoomEnPunto, moverPorRueda, sincronizarObjetivo } from './panzoom.js';
+import { aplicarTransformacion, aplicarZoomEnPunto, moverPorRueda } from './panzoom.js';
 import { hacerArrastreNota } from './notas.js';
 import { iniciarArrastrePool } from './pools.js';
 import { ZOOM_MIN, ZOOM_MAX } from './configuracion.js';
@@ -136,14 +136,12 @@ export const aplicarGestos = () => {
         vista.x = mX - (mX - vista.x) * (nuevaEscala / vista.escala);
         vista.y = mY - (mY - vista.y) * (nuevaEscala / vista.escala);
         vista.escala = nuevaEscala;
-        sincronizarObjetivo();
         aplicarTransformacion();
         return;
       }
       if (estado.panning) {
         vista.x = estado.panning.origenX + (e.clientX - estado.panning.x);
         vista.y = estado.panning.origenY + (e.clientY - estado.panning.y);
-        sincronizarObjetivo();
         aplicarTransformacion();
       }
       return;
@@ -159,12 +157,10 @@ export const aplicarGestos = () => {
       vista.x = mX - (mX - vista.x) * (nuevaEscala / vista.escala);
       vista.y = mY - (mY - vista.y) * (nuevaEscala / vista.escala);
       vista.escala = nuevaEscala;
-      sincronizarObjetivo();
       aplicarTransformacion();
     } else if (estado.panning) {
       vista.x = estado.panning.origenX + (e.clientX - estado.panning.x);
       vista.y = estado.panning.origenY + (e.clientY - estado.panning.y);
-      sincronizarObjetivo();
       aplicarTransformacion();
     }
   });
@@ -207,7 +203,6 @@ export const aplicarGestos = () => {
       }
     }
     if (estado.punteros.size === 0) estado.panning = null;
-    sincronizarObjetivo();
   };
   lienzo.addEventListener('pointerup', finalizarPuntero);
   lienzo.addEventListener('pointercancel', finalizarPuntero);

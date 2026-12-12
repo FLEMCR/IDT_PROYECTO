@@ -3,8 +3,8 @@
  * ========================================================================= */
 
 import { estado, modal, notas, pools, lienzo } from './estado.js';
-import { centralizarEnLienzo, hacerZoomPor, ajustarVista, aplicarTransformacion } from './panzoom.js';
-import { cajaContenido, exportarPNG } from './exportacion.js';
+import { centralizarEnLienzo, hacerZoomPor, aplicarTransformacion } from './panzoom.js';
+import { exportarPNG } from './exportacion.js';
 import { agregarNota } from './notas.js';
 import { agregarPool, moverPoolConNotas } from './pools.js';
 import { pedirBorradoNota, moverNota } from './notas.js';
@@ -13,16 +13,6 @@ import { cerrarModal } from './modal.js';
 /* -------------------------------------------------------------------------
  * Botones de la barra
  * ----------------------------------------------------------------------- */
-// Caja envolvente de todo el contenido (notas y pools): la calcula exportacion.js
-const ajustarATodo = () => {
-  const caja = cajaContenido();
-  if (!caja) {
-    centralizarEnLienzo();
-    return;
-  }
-  ajustarVista(caja.minx, caja.miny, caja.maxx, caja.maxy);
-};
-
 export const toggleRejilla = () => {
   estado.rejillaVisible = !estado.rejillaVisible;
   localStorage.setItem('ideas_grid', estado.rejillaVisible ? '1' : '0');
@@ -40,7 +30,6 @@ export const configurarBarra = () => {
   document.getElementById('boton-zoom-mas').addEventListener('click', () => hacerZoomPor(1.2));
   document.getElementById('boton-zoom-menos').addEventListener('click', () => hacerZoomPor(1 / 1.2));
   document.getElementById('boton-centralizar').addEventListener('click', centralizarEnLienzo);
-  document.getElementById('boton-ajustar').addEventListener('click', ajustarATodo);
   document.getElementById('boton-rejilla').addEventListener('click', toggleRejilla);
   document.getElementById('boton-png').addEventListener('click', exportarPNG);
   // Estado inicial del botón de rejilla
@@ -96,10 +85,6 @@ export const aplicarTeclas = () => {
     }
     if (e.key === '-' || e.key === '_') {
       hacerZoomPor(1 / 1.2);
-      return;
-    }
-    if (e.key === '0') {
-      ajustarATodo();
       return;
     }
     if (e.key === '1') {
