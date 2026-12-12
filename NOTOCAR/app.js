@@ -76,10 +76,22 @@ const iniciar = async () => {
       // Muestra el tablero aunque Firebase no contesta en 5 s
       setTimeout(ocultarCargador, 5000);
 
+      const fallbackLocal = (clave, aplicar) => {
+        try {
+          aplicar(JSON.parse(localStorage.getItem(clave) || "{}"));
+        } catch (e) {
+          console.warn("No se pudo leer el respaldo local:", e);
+        }
+      };
+
       onSnapshot(collection(db, "notes"), (snap) => {
         const datos = {};
         snap.forEach((d) => { datos[d.id] = d.data(); });
         aplicarDatosRemotos(datos);
+        ocultarCargador();
+      }, (error) => {
+        console.warn("Firestore notes:", error);
+        fallbackLocal(CLAVE_NOTAS, aplicarDatosRemotos);
         ocultarCargador();
       });
 
@@ -87,12 +99,18 @@ const iniciar = async () => {
         const datos = {};
         snap.forEach((d) => { datos[d.id] = d.data(); });
         aplicarPoolsRemotos(datos);
+      }, (error) => {
+        console.warn("Firestore pools:", error);
+        fallbackLocal(CLAVE_POOLS, aplicarPoolsRemotos);
       });
 
       onSnapshot(collection(db, "conexiones"), (snap) => {
         const datos = {};
         snap.forEach((d) => { datos[d.id] = d.data(); });
         aplicarConexionesRemotos(datos);
+      }, (error) => {
+        console.warn("Firestore conexiones:", error);
+        fallbackLocal(CLAVE_CONEXIONES, aplicarConexionesRemotos);
       });
     } catch (error) {
       console.error(error);
@@ -152,46 +170,47 @@ const aplicarConexionesRemotos = (datos) => {
  * 5) PERSISTENCIA (notas / pools / conexiones)
  * ----------------------------------------------------------------------- */
 const persistirNota = (id, datos) => {
+  // Copia local siempre: asi aunque la regla de Firestore deniegue la escritura,
+  // los datos se conservan en este navegador.
+  const all = JSON.parse(localStorage.getItem(CLAVE_NOTAS) || "{}");
+  all[id] = datos;
+  localStorage.setItem(CLAVE_NOTAS, JSON.stringify(all));
   if (refsFirebase) {
     refsFirebase.setDoc(refsFirebase.doc(refsFirebase.db, "notes", id), datos)
       .catch((e) => console.warn("Firebase write failed:", e));
-  } else {
-    const all = JSON.parse(localStorage.getItem(CLAVE_NOTAS) || "{}");
-    all[id] = datos;
-    localStorage.setItem(CLAVE_NOTAS, JSON.stringify(all));
   }
 };
 
 const persistirPool = (id, datos) => {
+  // Copia local siempre
+  const all = JSON.parse(localStorage.getItem(CLAVE_POOLS) || "{}");
+  all[id] = datos;
+  localStorage.setItem(CLAVE_POOLS, JSON.stringify(all));
   if (refsFirebase) {
     refsFirebase.setDoc(refsFirebase.doc(refsFirebase.db, "pools", id), datos)
       .catch((e) => console.warn("Firebase write failed:", e));
-  } else {
-    const all = JSON.parse(localStorage.getItem(CLAVE_POOLS) || "{}");
-    all[id] = datos;
-    localStorage.setItem(CLAVE_POOLS, JSON.stringify(all));
   }
 };
 
 const guardarConexion = (id, datos) => {
+  const all = JSON.parse(localStorage.getItem(CLAVE_CONEXIONES) || "{}");
+  all[id] = datos;
+  localStorage.setItem(CLAVE_CONEXIONES, JSON.stringify(all));
   if (refsFirebase) {
     refsFirebase.setDoc(refsFirebase.doc(refsFirebase.db, "conexiones", id), datos)
       .catch((e) => console.warn("Firebase write failed:", e));
-  } else {
-    const all = JSON.parse(localStorage.getItem(CLAVE_CONEXIONES) || "{}");
-    all[id] = datos;
-    localStorage.setItem(CLAVE_CONEXIONES, JSON.stringify(all));
   }
 };
 
 const persistirBorradoNota = (id) => {
-  if (refsFirebase) {
-    refsFirebase.deleteDoc(refsFirebase.doc(refsFirebase.db, "notes", id))
-      .catch((e) => console.warn("Firebase delete failed:", e));
-  } else {
+  {
     const all = JSON.parse(localStorage.getItem(CLAVE_NOTAS) || "{}");
     delete all[id];
     localStorage.setItem(CLAVE_NOTAS, JSON.stringify(all));
+  }
+  if (refsFirebase) {
+    refsFirebase.deleteDoc(refsFirebase.doc(refsFirebase.db, "notes", id))
+      .catch((e) => console.warn("Firebase delete failed:", e));
   }
   for (const [idConexion, c] of [...conexiones]) {
     if (c.de === id || c.para === id) borrarConexion(idConexion, { llamarBackend: true });
@@ -199,13 +218,14 @@ const persistirBorradoNota = (id) => {
 };
 
 const persistirBorradoPool = (id) => {
-  if (refsFirebase) {
-    refsFirebase.deleteDoc(refsFirebase.doc(refsFirebase.db, "pools", id))
-      .catch((e) => console.warn("Firebase delete failed:", e));
-  } else {
+  {
     const all = JSON.parse(localStorage.getItem(CLAVE_POOLS) || "{}");
     delete all[id];
     localStorage.setItem(CLAVE_POOLS, JSON.stringify(all));
+  }
+  if (refsFirebase) {
+    refsFirebase.deleteDoc(refsFirebase.doc(refsFirebase.db, "pools", id))
+      .catch((e) => console.warn("Firebase delete failed:", e));
   }
 };
 
@@ -214,13 +234,14 @@ const borrarConexion = (id, opciones = {}) => {
   conexiones.delete(id);
   pintarConexiones();
   if (!llamarBackend) return;
-  if (refsFirebase) {
-    refsFirebase.deleteDoc(refsFirebase.doc(refsFirebase.db, "conexiones", id))
-      .catch((e) => console.warn("Firebase delete failed:", e));
-  } else {
+  {
     const all = JSON.parse(localStorage.getItem(CLAVE_CONEXIONES) || "{}");
     delete all[id];
     localStorage.setItem(CLAVE_CONEXIONES, JSON.stringify(all));
+  }
+  if (refsFirebase) {
+    refsFirebase.deleteDoc(refsFirebase.doc(refsFirebase.db, "conexiones", id))
+      .catch((e) => console.warn("Firebase delete failed:", e));
   }
 };
 
