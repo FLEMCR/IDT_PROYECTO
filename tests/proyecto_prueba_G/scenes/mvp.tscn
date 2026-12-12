@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/background.png" id="bg"]
+[ext_resource type="Texture2D" path="res://sprites/player.png" id="player_tex"]
+[ext_resource type="Texture2D" path="res://sprites/teacher.png" id="teacher_tex"]
+[ext_resource type="Texture2D" path="res://sprites/goal.png" id="goal_tex"]
+[ext_resource type="Script" path="res://scripts/game.gd" id="game_script"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="player_script"]
+[ext_resource type="Script" path="res://scripts/teacher.gd" id="teacher_script"]
+
+[sub_resource type="RectangleShape2D" id="SR_player"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="SR_teacher"]
+size = Vector2(36, 36)
+
+[sub_resource type="RectangleShape2D" id="SR_goal"]
+size = Vector2(40, 40)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("game_script")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("bg")
+scale = Vector2(0.703, 0.703)
+position = Vector2(480, 270)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(120, 120)
+script = ExtResource("player_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("SR_player")
+
+[node name="Visual" type="Sprite2D" parent="Player"]
+texture = ExtResource("player_tex")
+position = Vector2(0, -55)
+scale = Vector2(0.161, 0.161)
+
+[node name="Teacher" type="CharacterBody2D" parent="."]
+position = Vector2(820, 420)
+script = ExtResource("teacher_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Teacher"]
+shape = SubResource("SR_teacher")
+
+[node name="Visual" type="Sprite2D" parent="Teacher"]
+texture = ExtResource("teacher_tex")
+position = Vector2(0, -58)
+scale = Vector2(0.163, 0.163)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(820, 120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("SR_goal")
+
+[node name="Visual" type="Sprite2D" parent="Goal"]
+texture = ExtResource("goal_tex")
+position = Vector2(0, -36)
+scale = Vector2(0.12, 0.12)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Label" parent="CanvasLayer"]
+offset_right = 960.0
+offset_bottom = 96.0
+text = "Cargando…"
+horizontal_alignment = 1
