@@ -363,6 +363,12 @@ const limpiarEnfoque = () => {
   poolEnfocado = null;
   notas.forEach((n) => n.el.classList.remove('nota-enfocada'));
   pools.forEach((p) => p.el.classList.remove('pool-enfocado'));
+  // al arrastrar el lienzo, cierra el foco de texto (teclado) para que el movil
+  // vuelva a la navegacion rapido
+  const el = document.activeElement;
+  if (el && typeof el.blur === 'function' && (el.classList.contains('texto') || el.classList.contains('pool-nombre'))) {
+    el.blur();
+  }
 };
 
 // Mueve una nota X px (con persistencia y refrescar conexones)
@@ -540,20 +546,18 @@ const crearElementoNota = (id, datos) => {
   pintarNota(nota);
 
   el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') return; // movil: el lienzo gestiona el gesto (tap para seleccionar, arrastrar al final)
     contadorZ += 1;
     nota.el.style.zIndex = contadorZ;
     enfocarNota(id);
     // Clic fuera del texto -> deja de editar: flechas/teclas actuan sobre la nota
     if (e.target !== texto) texto.blur();
-
-    // Táctil: pulsado sostenido en cualquier punto de la nota (no barra/aas/botones)
-    // arrastra la nota con el dedo
-    if (e.pointerType === 'touch' && !e.target.closest('.barra') && !e.target.closest('.asa') && !e.target.closest('.reacciones') && !e.target.closest('.editar') && !e.target.closest('.borrar')) {
-      iniciarArrastreNotaTactil(e, id);
-    }
   });
 
-  barra.addEventListener('pointerdown', (e) => iniciarArrastreNota(e, id));
+  barra.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') return;
+    iniciarArrastreNota(e, id);
+  });
   texto.addEventListener('input', () => {
     nota.datos.text = texto.innerText;
     persistirNota(id, nota.datos);
@@ -632,11 +636,19 @@ const hacerArrastreNota = (id, nota, startX, startY, origX, origY) => {
     window.removeEventListener('pointermove', alMover);
     window.removeEventListener('pointerup', alSoltar);
     window.removeEventListener('pointercancel', alSoltar);
+    registrarCancelar(null);
     persistirNota(id, nota.datos);
   };
   window.addEventListener('pointermove', alMover);
   window.addEventListener('pointerup', alSoltar);
   window.addEventListener('pointercancel', alSoltar);
+  registrarCancelar(() => {
+    window.removeEventListener('pointermove', alMover);
+    window.removeEventListener('pointerup', alSoltar);
+    window.removeEventListener('pointercancel', alSoltar);
+    registrarCancelar(null);
+    persistirNota(id, nota.datos);
+  });
 };
 
 const iniciarArrastreNota = (e, id) => {
@@ -644,47 +656,6 @@ const iniciarArrastreNota = (e, id) => {
   const nota = notas.get(id);
   if (!nota) return;
   hacerArrastreNota(id, nota, e.clientX, e.clientY, nota.datos.x || 0, nota.datos.y || 0);
-};
-
-// Arrastre táctil: pulsado sostenido (>8px) en cualquier parte de la nota arrastra;
-// un toque breve (sin moverse) deja enfocar el texto (escribir).
-const iniciarArrastreNotaTactil = (e, id) => {
-  const nota = notas.get(id);
-  if (!nota) return;
-  const startX = e.clientX,
-    startY = e.clientY;
-  const origX = nota.datos.x || 0,
-    origY = nota.datos.y || 0;
-  let arrastrando = false;
-  let ya = false;
-
-  const alMover = (ev) => {
-    const dx = ev.clientX - startX,
-      dy = ev.clientY - startY;
-    if (!arrastrando) {
-      if (Math.hypot(dx, dy) < 9) return;
-      arrastrando = true;
-      ya = true;
-      const texto = nota.el.querySelector('.texto');
-      if (texto && typeof texto.blur === 'function') texto.blur();
-      hacerArrastreNota(id, nota, startX, startY, origX, origY);
-    }
-  };
-  const alSoltar = () => {
-    window.removeEventListener('pointermove', alMover);
-    window.removeEventListener('pointerup', alSoltar);
-    window.removeEventListener('pointercancel', alSoltar);
-    if (!arrastrando) {
-      // toque breve: dejar enfocar el texto (escribir)
-      nota.el.querySelector('.texto')?.focus();
-    }
-  };
-  window.addEventListener('pointermove', alMover);
-  window.addEventListener('pointerup', alSoltar);
-  window.addEventListener('pointercancel', alSoltar);
-  if (!ya) {
-    // si no hay arrastre posible, el toque queda como edición del texto
-  }
 };
 
 const agregarNota = (pantallaX, pantallaY) => {
@@ -754,6 +725,8 @@ const crearElementoPool = (id, datos) => {
     hd.title = 'Estira el pool';
     el.appendChild(hd);
     hd.addEventListener('pointerdown', (e) => {
+      // Movil: los handles solo se ven cuando el pool está seleccionado
+      if (e.pointerType === 'touch' && poolEnfocado !== id) return;
       enfocarPool(id);
       iniciarArrastreResize(e, id, key);
     });
@@ -768,6 +741,7 @@ const crearElementoPool = (id, datos) => {
   actualizarElementoPool(id, datos);
 
   const moverDesdeCabecera = (e) => {
+    if (e.pointerType === 'touch') return; // movil: el lienzo gestiona el gesto
     if (e.target.closest('.pool-nombre')) return;
     if (e.target.closest('.pool-borrar')) return;
     // Clic fuera del nombre -> deja de editar el nombre
@@ -778,6 +752,9 @@ const crearElementoPool = (id, datos) => {
   header.addEventListener('pointerdown', moverDesdeCabecera);
   cuerpo.addEventListener('pointerdown', (e) => {
     nombre.blur();
+    // En movil (táctil) el interior del pool NO arrastra el pool: permite
+    // arrastrar el fondo para moverse. El header/border sigue arrastrando.
+    if (e.pointerType === 'touch') return;
     enfocarPool(id);
     iniciarArrastrePool(e, id);
   });
@@ -949,6 +926,14 @@ const iniciarArrastrePool = (e, id) => {
   window.addEventListener('pointermove', alMover);
   window.addEventListener('pointerup', alSoltar);
   window.addEventListener('pointercancel', alSoltar);
+  registrarCancelar(() => {
+    window.removeEventListener('pointermove', alMover);
+    window.removeEventListener('pointerup', alSoltar);
+    window.removeEventListener('pointercancel', alSoltar);
+    registrarCancelar(null);
+    persistirPool(id, pool.datos);
+    contenidas.forEach((c) => persistirNota(c.id, c.nota.datos));
+  });
 };
 
 // Direcciones de resize: cada handle ajusta ejes distintos.
@@ -1041,6 +1026,7 @@ const iniciarArrastreResize = (e, id, dir) => {
     window.removeEventListener('pointermove', alMover);
     window.removeEventListener('pointerup', alSoltar);
     window.removeEventListener('pointercancel', alSoltar);
+    registrarCancelar(null);
     pool.el.classList.remove('pool-resizando');
     persistirPool(id, pool.datos);
     contenidas.forEach((c) => persistirNota(c.id, c.nota.datos));
@@ -1048,6 +1034,15 @@ const iniciarArrastreResize = (e, id, dir) => {
   window.addEventListener('pointermove', alMover);
   window.addEventListener('pointerup', alSoltar);
   window.addEventListener('pointercancel', alSoltar);
+  registrarCancelar(() => {
+    window.removeEventListener('pointermove', alMover);
+    window.removeEventListener('pointerup', alSoltar);
+    window.removeEventListener('pointercancel', alSoltar);
+    registrarCancelar(null);
+    pool.el.classList.remove('pool-resizando');
+    persistirPool(id, pool.datos);
+    contenidas.forEach((c) => persistirNota(c.id, c.nota.datos));
+  });
 };
 
 const siguienteNombrePool = () => {
@@ -1102,10 +1097,86 @@ let panning = null;
 
 const momentoCentro = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 
+// Cancelar el arrastre actualmente activo (nota/pool/redimensionar) si el
+// usuario pone el segundo dedo o cancela la pantalla
+let cancelarArrastreActivo = null;
+const registrarCancelar = (fn) => {
+  cancelarArrastreActivo = fn;
+};
+const cancelarArrastrePendiente = () => {
+  if (cancelarArrastreActivo) {
+    try {
+      cancelarArrastreActivo();
+    } catch (_) {}
+    cancelarArrastreActivo = null;
+  }
+};
+
+// Estado del gesto tactil en un dedo
+// tipo: 'pend' (pendiente de seleccionar), 'pan' (fondo) o 'drag' (arrastrando objeto seleccionado)
+let gestoTactil = null;
+
 lienzo.addEventListener('pointerdown', (e) => {
-  if (e.target.closest('.nota')) return; // la nota maneja su propio arrastre
-  if (e.target.closest('.pool')) return; // el pool gestiona su propio arrastre
-  if (e.target.closest('.conexiones')) return; // la linea maneja su propio evento
+  if (e.pointerType === 'touch') {
+    // Segundo dedo: se cancela el gesto anterior y Entra pinza de zoom
+    if (punteros.size + 1 >= 2) {
+      gestoTactil = null;
+      panning = null;
+      cancelarArrastrePendiente();
+      try {
+        lienzo.setPointerCapture(e.pointerId);
+      } catch (_) {}
+      punteros.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (punteros.size === 2) {
+        const p = [...punteros.values()];
+        pinzaDiametroInicial = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1;
+        pinzaEscalaInicial = vista.escala;
+      }
+      return;
+    }
+    // Elementos que se manejan con sus propios eventos (conexion, resize, nombre, botones)
+    const skip =
+      e.target.closest('.asa') ||
+      e.target.closest('.pool-handle') ||
+      e.target.closest('.pool-nombre') ||
+      e.target.closest('.pool-borrar') ||
+      e.target.closest('.reacciones') ||
+      e.target.closest('.editar') ||
+      e.target.closest('.borrar') ||
+      e.target.closest('.conexiones');
+    if (skip) return;
+    try {
+      lienzo.setPointerCapture(e.pointerId);
+    } catch (_) {}
+    punteros.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const notaEl = e.target.closest('.nota');
+    const poolEl = e.target.closest('.pool');
+    const notaId = notaEl ? notaEl.dataset.id : null;
+    const poolId = poolEl ? poolEl.dataset.id : null;
+    const inTexto = e.target.closest('.texto') !== null;
+    if (notaId && notaEnfocada === notaId) {
+      // Nota YA seleccionada: se arrastra (si se mueve) o se toca (foco)
+      gestoTactil = { tipo: 'pend', notaId, inTexto, startX: e.clientX, startY: e.clientY };
+      return;
+    }
+    if (poolId && poolEnfocado === poolId) {
+      // Pool YA seleccionado: se arrastra (si se mueve) o se toca
+      gestoTactil = { tipo: 'pend', poolId, startX: e.clientX, startY: e.clientY };
+      return;
+    }
+    // Elemento NO seleccionado o fondo: panear + toque candidato
+    panning = { x: e.clientX, y: e.clientY, origenX: vista.x, origenY: vista.y };
+    gestoTactil = { tipo: 'pan', notaId, poolId, inTexto, startX: e.clientX, startY: e.clientY };
+    return;
+  }
+  // -------------------------------------------------------------------------
+  // MOUSE: el fondo mueve el lienzo; nota/pool los manejan sus propios handlers
+  // -------------------------------------------------------------------------
+  if (e.target.closest('.nota')) return;
+  if (e.target.closest('.conexiones')) return;
+  if (e.target.closest('.pool-handle')) return;
+  if (e.target.closest('.pool-header')) return;
+  if (e.target.closest('.pool')) return;
   limpiarEnfoque();
   try {
     lienzo.setPointerCapture(e.pointerId);
@@ -1124,6 +1195,52 @@ lienzo.addEventListener('pointerdown', (e) => {
 lienzo.addEventListener('pointermove', (e) => {
   if (!punteros.has(e.pointerId)) return;
   punteros.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (e.pointerType === 'touch') {
+    if (gestoTactil && gestoTactil.tipo === 'pend' && punteros.size === 1) {
+      const g = gestoTactil;
+      const dist = Math.hypot(e.clientX - g.startX, e.clientY - g.startY);
+      if (dist < 9) return; // toque no debe mover la vista
+      // Activar el arrastre del objeto seleccionado
+      gestoTactil = { tipo: 'drag' };
+      if (g.notaId) {
+        const nota = notas.get(g.notaId);
+        if (nota) {
+          contadorZ += 1;
+          nota.el.style.zIndex = contadorZ;
+          const texto = nota.el.querySelector('.texto');
+          if (texto && typeof texto.blur === 'function') texto.blur();
+          hacerArrastreNota(g.notaId, nota, g.startX, g.startY, nota.datos.x || 0, nota.datos.y || 0);
+        }
+      } else if (g.poolId) {
+        iniciarArrastrePool(
+          { clientX: g.startX, clientY: g.startY, pointerType: 'touch', preventDefault() {}, stopPropagation() {} },
+          g.poolId,
+        );
+      }
+      return;
+    }
+    if (gestoTactil && gestoTactil.tipo === 'drag') return; // el arrastre corre por window
+    if (punteros.size >= 2) {
+      const p = [...punteros.values()];
+      const diametro = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1;
+      const rect = lienzo.getBoundingClientRect();
+      const m = momentoCentro(p[0], p[1]);
+      const mX = m.x - rect.left,
+        mY = m.y - rect.top;
+      const nuevaEscala = Math.min(3, Math.max(0.2, pinzaEscalaInicial * (diametro / pinzaDiametroInicial)));
+      vista.x = mX - (mX - vista.x) * (nuevaEscala / vista.escala);
+      vista.y = mY - (mY - vista.y) * (nuevaEscala / vista.escala);
+      vista.escala = nuevaEscala;
+      aplicarTransformacion();
+      return;
+    }
+    if (panning) {
+      vista.x = panning.origenX + (e.clientX - panning.x);
+      vista.y = panning.origenY + (e.clientY - panning.y);
+      aplicarTransformacion();
+    }
+    return;
+  }
   if (punteros.size >= 2) {
     const p = [...punteros.values()];
     const diametro = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1;
@@ -1146,33 +1263,54 @@ lienzo.addEventListener('pointermove', (e) => {
 const finalizarPuntero = (e) => {
   punteros.delete(e.pointerId);
   if (punteros.size < 2) pinzaDiametroInicial = 1;
+  if (e.pointerType === 'touch') {
+    const g = gestoTactil;
+    gestoTactil = null;
+    if (g) {
+      const movido = Math.hypot(e.clientX - g.startX, e.clientY - g.startY);
+      if (g.tipo === 'pend') {
+        // Toque en objeto ya seleccionado: foco si fue sobre el texto
+        if (g.notaId && g.inTexto) {
+          const nota = notas.get(g.notaId);
+          const texto = nota?.el.querySelector('.texto');
+          if (texto && typeof texto.focus === 'function') texto.focus();
+        }
+      } else if (g.tipo === 'pan' && movido < 9) {
+        // Toque/click en un elemento no seleccionado -> seleccionarlo
+        if (g.notaId) {
+          const nota = notas.get(g.notaId);
+          if (nota) {
+            contadorZ += 1;
+            nota.el.style.zIndex = contadorZ;
+            enfocarNota(g.notaId);
+            if (g.inTexto) {
+              const texto = nota.el.querySelector('.texto');
+              if (texto && typeof texto.focus === 'function') texto.focus();
+            }
+          }
+        } else if (g.poolId) {
+          enfocarPool(g.poolId);
+        } else {
+          // fondo: deseleccionar
+          limpiarEnfoque();
+        }
+      }
+    }
+  }
   if (punteros.size === 0) panning = null;
 };
 lienzo.addEventListener('pointerup', finalizarPuntero);
 lienzo.addEventListener('pointercancel', finalizarPuntero);
 
-// Zoom con la rueda (raton), manteniendo el punto bajo el cursor
+// Rueda normal: zoom (mantiene el punto bajo el cursor)
 lienzo.addEventListener(
   'wheel',
   (e) => {
     e.preventDefault();
-    if (e.shiftKey) {
-      // Shift + rueda: paneo horizontal
-      const d = e.deltaY !== 0 ? e.deltaY : e.deltaX;
-      vista.x -= d * 1.4;
-      aplicarTransformacion();
-      return;
-    }
-    if (e.altKey) {
-      // Alt + rueda: paneo vertical
-      vista.y -= e.deltaY * 1.4;
-      aplicarTransformacion();
-      return;
-    }
     const rect = lienzo.getBoundingClientRect();
     const mx = e.clientX - rect.left;
     const my = e.clientY - rect.top;
-    const factor = e.deltaY < 0 ? 1.1 : 1 / 1.1;
+    const factor = e.deltaY < 0 ? 1.11 : 1 / 1.11;
     aplicarZoomEnPunto(mx, my, factor);
   },
   { passive: false },
