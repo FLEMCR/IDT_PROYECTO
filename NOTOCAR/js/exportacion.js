@@ -224,6 +224,9 @@ const dibujarConexion = (ctx, c) => {
   ctx.restore();
 };
 
+// Icono del pulgar (mismo path que las reacciones de la app)
+const PATH_THUMB = 'M1 21h4V9H1v12zM23 10c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z';
+
 const dibujarPool = (ctx, p) => {
   const d = p.datos;
   const x = d.x || 0,
@@ -330,27 +333,41 @@ const dibujarNota = (ctx, n) => {
     const pillW = (w - 18) / 2;
     const pillY = y + h - reaccionesH + (reaccionesH - pillH) / 2;
     ctx.save();
-    ctx.font = '12px "Segoe UI", system-ui, sans-serif';
-    ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
+    ctx.font = '12px "Segoe UI", system-ui, sans-serif';
+    // icono 24x24 -> 14px a la izquierda, contador a la derecha
+    const dibujarPillVoto = (px, count, rotado) => {
+      rrect(ctx, px, pillY, pillW, pillH, 999);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.15)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      const iconBox = 14;
+      const countW = ctx.measureText(String(count)).width;
+      const iconX = px + pillW / 2 - (iconBox + 6 + countW) / 2;
+      const iconY = pillY + (pillH - iconBox) / 2;
+      const s = iconBox / 24;
+      ctx.save();
+      ctx.translate(iconX, iconY);
+      ctx.scale(s, s);
+      if (rotado) {
+        ctx.translate(12, 12);
+        ctx.rotate(Math.PI);
+        ctx.translate(-12, -12);
+      }
+      ctx.fillStyle = '#333';
+      ctx.fill(new Path2D(PATH_THUMB));
+      ctx.restore();
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#333';
+      ctx.fillText(String(count), iconX + iconBox + 6, pillY + pillH / 2 + 1);
+    };
     // favor
-    rrect(ctx, x + 8, pillY, pillW, pillH, 999);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(0, 0, 0, 0.15)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.fillStyle = '#333';
-    ctx.fillText(`👍 ${favor}`, x + 8 + pillW / 2, pillY + pillH / 2 + 1);
-    // contra
-    const contraX = x + 10 + pillW;
-    rrect(ctx, contraX, pillY, pillW, pillH, 999);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(0, 0, 0, 0.15)';
-    ctx.stroke();
-    ctx.fillStyle = '#333';
-    ctx.fillText(`👎 ${contra}`, contraX + pillW / 2, pillY + pillH / 2 + 1);
+    dibujarPillVoto(x + 8, favor, false);
+    // contra (pulgar rotado 180°)
+    const contraX = x + 8 + pillW + 4;
+    dibujarPillVoto(contraX, contra, true);
     ctx.restore();
   }
 };
@@ -403,42 +420,4 @@ export const exportarPNG = () => {
     },
     'image/png'
   );
-};
-
-/* -------------------------------------------------------------------------
- * JSON
- * ----------------------------------------------------------------------- */
-export const exportarJSON = () => {
-  if (!notas.size && !pools.size) {
-    mostrarToast('El tablero está vacío: nada que exportar.');
-    return;
-  }
-  const notasObj = {},
-    poolsObj = {},
-    conObj = {};
-  for (const [id, n] of notas) {
-    const d = { ...n.datos };
-    delete d.id;
-    notasObj[id] = d;
-  }
-  for (const [id, p] of pools) {
-    const d = { ...p.datos };
-    delete d.id;
-    poolsObj[id] = d;
-  }
-  for (const [id, c] of conexiones) {
-    conObj[id] = { de: c.de, para: c.para };
-  }
-  const datos = {
-    app: 'IDEAS IDT',
-    version: 1,
-    fecha: new Date().toISOString(),
-    notas: notasObj,
-    pools: poolsObj,
-    conexiones: conObj,
-  };
-  const blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  descargar(url, `IDEAS-IDT-tablero-${fechaISO()}.json`);
-  mostrarToast('Tablero exportado (JSON)');
 };

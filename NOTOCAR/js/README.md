@@ -14,7 +14,7 @@ Cada archivo tiene una responsabilidad única. Para encontrar algo:
 | `pools.js` | Pools: crear, redimensionar (handles), arrastrar, snap arriba/abajo, divisor de título arrastrable (`headerW`), auto-ajuste del título, `moverPoolConNotas`. |
 | `gestos.js` | Gestos en lienzo: tap (seleccionar/enfocar), drag del fondo (paneo), pinza (zoom), wheel (pan / Shift/Ctrl = zoom), finalizar puntero. |
 | `ui.js` | Barra de herramientas (Nota/Pool/Zoom +/-/Ajustar/Rejilla/Centrar/PNG/JSON) y atajos de teclado (flechas, Delete, Ctrl+N, Escape, +/-/=,0,1,G). |
-| `exportacion.js` | Exportar tablero: PNG (canvas en 3x max, fondo + rejilla + pools + conexiones + notas) y JSON (datos crudos con conexiones). Toasts de notificación. |
+| `exportacion.js` | Exportar tablero en PNG (canvas ~3x, fondo + rejilla + pools + conexiones + notas con icono de reacciones). Toasts de notificación. |
 | `modal.js` | Modal de confirmación (abrir/cerrar + callback). |
 | `firebase.js` | Inicialización de Firebase/Firestore y aplicación de datos remotos (fallback a localStorage). |
 | `main.js` | Punto de entrada: registra gestos, barra, teclas, centra y arranca Firebase. |
@@ -25,7 +25,7 @@ Cada archivo tiene una responsabilidad única. Para encontrar algo:
 - Cambiar comportamiento de paneo/zoom → editar `panzoom.js` + `gestos.js`.
 - Cambiá cómo se crean/borran/editan notas o pools → editar `notas.js` o `pools.js`.
 - Notas auto-redimensión: `ajustarAlturaNota` en `notas.js` (sigue el texto con tope 480px; min 130px).
-- Exportar tablero: `exportacion.js` (PNG canvas de alta resolución + JSON). Botones PNG/JSON en la barra.
+- Exportar tablero: `exportacion.js` (PNG canvas de alta resolución). Botón PNG en la barra.
 
 Las reglas de Firebase viven en la consola de Firebase (no están en el repo);
 `almacenamiento.js` hace la escritura local siempre como respaldo.

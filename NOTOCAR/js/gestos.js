@@ -227,8 +227,17 @@ export const aplicarGestos = () => {
         aplicarZoomEnPunto(mx, my, factor);
         return;
       }
-      // Pan normal (suave): vertical y horizontal segun deltaY / deltaX
-      moverPorRueda(e.deltaX, e.deltaY);
+      // Normalizar el delta del navegador a px: deltaMode 0 = px, 1 = lineas, 2 = paginas.
+      const normalizar = (valor) => {
+        if (e.deltaMode === 1) return valor * 40;
+        if (e.deltaMode === 2) return valor * 400;
+        return valor;
+      };
+      const dx = normalizar(e.deltaX);
+      const dy = normalizar(e.deltaY);
+      // Pan normal (suave): aplicar AMBOS ejes en cada evento -> diagonal/vertical/
+      // horizontal funcionan de forma coherente
+      moverPorRueda(dx, dy);
     },
     { passive: false },
   );

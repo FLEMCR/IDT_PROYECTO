@@ -31,10 +31,13 @@ const animarScroll = () => {
   const paso = (ahora) => {
     const dt = Math.min(0.05, (ahora - ultimo) / 1000);
     ultimo = ahora;
-    const t = 1 - Math.exp(-dt * 14); // suavizado (mas rapido con 14)
+    // Suavizado exponencial por frame: reacciona rapido (t ~0.24 a 60fps)
+    // pero tarda un poco en converger, dando una sensacion de suave.
+    const t = 1 - Math.exp(-dt * 20);
     const dx = vistaObjetivo.x - vista.x;
     const dy = vistaObjetivo.y - vista.y;
-    if (Math.abs(dx) < 0.2 && Math.abs(dy) < 0.2) {
+    // epsilon un poco mayor para detener el loop pronto y no parpadear
+    if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) {
       vista.x = vistaObjetivo.x;
       vista.y = vistaObjetivo.y;
       animando = false;

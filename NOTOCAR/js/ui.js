@@ -4,7 +4,7 @@
 
 import { estado, modal, notas, pools, lienzo } from './estado.js';
 import { centralizarEnLienzo, hacerZoomPor, ajustarVista, aplicarTransformacion } from './panzoom.js';
-import { cajaContenido, exportarPNG, exportarJSON } from './exportacion.js';
+import { cajaContenido, exportarPNG } from './exportacion.js';
 import { agregarNota } from './notas.js';
 import { agregarPool, moverPoolConNotas } from './pools.js';
 import { pedirBorradoNota, moverNota } from './notas.js';
@@ -43,7 +43,6 @@ export const configurarBarra = () => {
   document.getElementById('boton-ajustar').addEventListener('click', ajustarATodo);
   document.getElementById('boton-rejilla').addEventListener('click', toggleRejilla);
   document.getElementById('boton-png').addEventListener('click', exportarPNG);
-  document.getElementById('boton-json').addEventListener('click', exportarJSON);
   // Estado inicial del botón de rejilla
   const botonAjustar = document.getElementById('boton-rejilla');
   if (botonAjustar) botonAjustar.classList.toggle('activa', estado.rejillaVisible);
