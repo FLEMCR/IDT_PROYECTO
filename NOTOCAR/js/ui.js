@@ -4,6 +4,7 @@
 
 import { estado, modal, notas, pools, lienzo } from './estado.js';
 import { centralizarEnLienzo, hacerZoomPor, ajustarVista, aplicarTransformacion } from './panzoom.js';
+import { cajaContenido, exportarPNG, exportarJSON } from './exportacion.js';
 import { agregarNota } from './notas.js';
 import { agregarPool, moverPoolConNotas } from './pools.js';
 import { pedirBorradoNota, moverNota } from './notas.js';
@@ -12,37 +13,14 @@ import { cerrarModal } from './modal.js';
 /* -------------------------------------------------------------------------
  * Botones de la barra
  * ----------------------------------------------------------------------- */
-// Caja envolvente de todo el contenido (notas y pools)
-const cajaDeContenido = () => {
-  let minx = Infinity,
-    miny = Infinity,
-    maxx = -Infinity,
-    maxy = -Infinity;
-  notas.forEach((n) => {
-    const el = n.el;
-    if (el) {
-      const w = el.offsetWidth || 200,
-        h = el.offsetHeight || 130;
-      minx = Math.min(minx, n.datos.x || 0);
-      miny = Math.min(miny, n.datos.y || 0);
-      maxx = Math.max(maxx, (n.datos.x || 0) + w);
-      maxy = Math.max(maxy, (n.datos.y || 0) + h);
-    }
-  });
-  pools.forEach((p) => {
-    const w = p.datos.w || 520,
-      h = p.datos.h || 360;
-    minx = Math.min(minx, p.datos.x || 0);
-    miny = Math.min(miny, p.datos.y || 0);
-    maxx = Math.max(maxx, (p.datos.x || 0) + w);
-    maxy = Math.max(maxy, (p.datos.y || 0) + h);
-  });
-  return { minx, miny, maxx, maxy };
-};
-
+// Caja envolvente de todo el contenido (notas y pools): la calcula exportacion.js
 const ajustarATodo = () => {
-  const { minx, miny, maxx, maxy } = cajaDeContenido();
-  ajustarVista(minx, miny, maxx, maxy);
+  const caja = cajaContenido();
+  if (!caja) {
+    centralizarEnLienzo();
+    return;
+  }
+  ajustarVista(caja.minx, caja.miny, caja.maxx, caja.maxy);
 };
 
 export const toggleRejilla = () => {
@@ -64,6 +42,8 @@ export const configurarBarra = () => {
   document.getElementById('boton-centralizar').addEventListener('click', centralizarEnLienzo);
   document.getElementById('boton-ajustar').addEventListener('click', ajustarATodo);
   document.getElementById('boton-rejilla').addEventListener('click', toggleRejilla);
+  document.getElementById('boton-png').addEventListener('click', exportarPNG);
+  document.getElementById('boton-json').addEventListener('click', exportarJSON);
   // Estado inicial del botón de rejilla
   const botonAjustar = document.getElementById('boton-rejilla');
   if (botonAjustar) botonAjustar.classList.toggle('activa', estado.rejillaVisible);

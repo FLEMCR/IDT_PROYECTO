@@ -88,6 +88,31 @@ const pintarNota = (nota) => {
   textoEl.innerText = nota.datos.text || '';
 };
 
+/* -------------------------------------------------------------------------
+ * Auto-resize: la nota crece verticalmente para seguir el texto (con tope)
+ * ----------------------------------------------------------------------- */
+const ALTO_MIN = 130;
+const ALTO_MAX = 480;
+
+export const ajustarAlturaNota = (nota) => {
+  if (!nota || !nota.el) return;
+  const el = nota.el;
+  const textoEl = el.querySelector('.texto');
+  if (!textoEl) return;
+  const barra = el.querySelector('.barra');
+  const reacciones = el.querySelector('.reacciones');
+  const extra = (barra ? barra.offsetHeight : 30) + (reacciones ? reacciones.offsetHeight : 40) + 22;
+  el.style.height = ''; // medir en estado natural (sin heredar la altura previa)
+  let natural = textoEl.scrollHeight;
+  if (!isFinite(natural) || natural <= 0) {
+    // Respaldo defensivo: texto sin scrollHeight conocido (ex.: layout pendiente)
+    const lineas = (textoEl.innerText || '').split('\n').length || 1;
+    natural = lineas * 21 + 10;
+  }
+  const altura = Math.max(ALTO_MIN, Math.min(ALTO_MAX, Math.round(natural) + extra));
+  el.style.height = altura + 'px';
+};
+
 export const crearElementoNota = (id, datos) => {
   const el = document.createElement('div');
   el.className = 'nota';
@@ -150,6 +175,8 @@ export const crearElementoNota = (id, datos) => {
   notas.set(id, nota);
   actualizarElementoNota(id, datos);
   pintarNota(nota);
+  // Segunda pasada deferida para que el layout mida bien (fonts, paint)
+  requestAnimationFrame(() => ajustarAlturaNota(nota));
 
   el.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'touch') return; // movil: el lienzo gestiona el gesto (tap para seleccionar, arrastrar al final)
@@ -166,12 +193,14 @@ export const crearElementoNota = (id, datos) => {
   });
   texto.addEventListener('input', () => {
     nota.datos.text = texto.innerText;
+    ajustarAlturaNota(nota);
     persistirNota(id, nota.datos);
   });
   texto.addEventListener('blur', () => {
     nota.datos.text = texto.innerText;
-    persistirNota(id, nota.datos);
     pintarNota(nota);
+    ajustarAlturaNota(nota);
+    persistirNota(id, nota.datos);
   });
 
   botonBorrar.addEventListener('click', () => {
@@ -210,6 +239,7 @@ export const actualizarElementoNota = (id, datos) => {
   const textoEl = nota.el.querySelector('.texto');
   if (document.activeElement !== textoEl) {
     textoEl.innerText = nota.datos.text || '';
+    ajustarAlturaNota(nota);
   }
   pintarReacciones(nota);
 };
