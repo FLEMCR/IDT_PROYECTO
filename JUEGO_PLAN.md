@@ -17,7 +17,6 @@
 | Motor | Godot 4.8 (2D, GL Compatibility) |
 | Plataforma | PC (Win/Mac/Linux) |
 | Jugadores | solo (1 + NPCs) y multiplayer hasta 4 |
-| Estado (2026-12) | MVP sin correr vía `main_scene` (ver [`#4 Estado actual`](#4-estado-actual-mvp)) |
 
 ---
 
@@ -34,39 +33,23 @@ la trampa de usar el móvil.
 
 ## 3. Qué se quiere lograr
 
-- **Nivel 1 (jugable):** un examen en **primera persona tipo FNAF 2** (móvil
-  como vista de cámaras, manivela del sueño con círculo que se recarga con click,
-  2 exámenes: uno obligatorio y uno bonus, EVA app de presentación de idea solo en Nivel 1)
-  seguido de **vista cenital tipo Among Us** al salir del examen.
-- **Nivel 2 — cambio de nota en computadora:** cada jugador tiene una computadora
-  (ubicación aleatoria); acceder con minijuegos y cambiar la nota. 1ª/2ª captura =
-  confinado, 3ª captura = pierdes → opción "aplicar para ser guardia" en Nivel 3.
-- **Nivel 3 — skill check circular → escape:** completar **7 computadoras** con skill check
-  circular (DBD generator-style) → la puerta principal se abre → escape. Guardia de la puerta
-  + seguridad patrullan. 1ª/2ª captura = mini-ronda en puntos del mapa (compañeros pueden
-  rescatar); 3ª captura = derrota definitiva → espectador.
-- **Demo completo** al final de los sprints 3-4: entrada al instituto, guardia,
-  escape y reglas de dinero funcionando; sprints 9-10: Nivel 2 / Nivel 3.
+- **FASE 1 — Nivel 1 (El examen — FNAF 2):** examen obligatorio + bonus (10 preguntas
+  c/ú, hard admission-style, 4 tokens Claude) — manivela del sueño (circulo click-to-
+  recharge) — EVA (solo Nivel 1). 2 respuestas muy rápidas → el profesor vigila tu fila
+  desde el borde de la pantalla.
+- **Decisión tras el examen:** apruebas limpio → quedarte a ayudar (bono +80) o salir
+  seguro. Quedarte + atrapado → 0 pts + sala de castigo.
+- **FASE 2 — Nivel 2 (Infiltración nocturna):** volver al instituto tras mala nota para
+  cambiar la nota. Cada jugador tiene una computadora (random); acceder con minijuegos.
+  Cámaras, láseres y rondas — esconderse. 1ª/2ª captura = confinado, 3ª = pierdes →
+  opción "aplicar para ser guardia" en Nivel 3.
+- **FASE 3 — Nivel 3 (Escape final — estilo DBD):** al salir de sistemas tocar un láser →
+  cierre de emergencia → 7 computadoras con skill check circular → puerta principal se
+  abre → escapar. Guardia de la puerta + seguridad patrullan. 1ª/2ª captura = mini-ronda
+  en puntos del mapa (compañeros pueden rescatar); 3ª = derrota definitiva → espectador.
+- **Demo completo** al final de los sprints 3-4: entrada al instituto, guardia, escape y
+  reglas de dinero funcionando; sprints 9-10: Nivel 2 / Nivel 3.
 - Un juego rejugable por turnos/rondas con arte y sonidos.
-
-## 4. Estado actual (MVP)
-
-> **Importante:** el MVP **no corre** tal como está — ver abajo.
-
-| Archivo | Estado |
-|---|---|
-| `tests/proyecto_prueba_G/scenes/main.tscn` | **Deshabilitado** (stub de 3 líneas — sin nodos). `project.godot` apunta `run/main_scene` a su uid. |
-| `tests/proyecto_prueba_G/scenes/mvp.tscn` | **Escena real con sprites** (Background/Player/Teacher/Goal/CanvasLayer + scripts). Tracked en git. |
-| `tests/proyecto_prueba_G/scripts/*.gd` | Funcional (game/player/teacher) pero **sin economía ni nombre** (eso queda pendiente). |
-| `tests/proyecto_prueba_G/sprites/` | 4 assets pixel-art + README. Tracked en git. |
-| `tests/proyecto_prueba_G/mvp-concept.png` | Concept visual. Tracked en git. |
-| `tests/proyecto_prueba_G/project.godot` | Config 4.8 + GL Compatibility, 960x540, `run/main_scene` apunta al stub. |
-
-**Por decirlo limpio:** la escena de juego (`mvp.tscn`) está lista; la
-configuración de arranque (`main_scene` → `main.tscn`) apunta a un stub vacío.
-Arreglarlo = decidir si `main_scene` apunta a `mvp.tscn` o si `main.tscn` se
-reconstruye con los sprites. Es **decisión del equipo**, no algo que se pueda
-"arreglar" sin moverse de los archivos del usuario.
 
 ## 5. Cómo se organiza el proyecto
 
@@ -76,7 +59,7 @@ IDT_PROYECTO/
 ├── JUEGO_PLAN.md           # Este documento
 ├── .gitignore              # Ignora .godot/ (cache de Godot)
 ├── proyecto/               # Base de aprendizaje (lo usa el equipo)
-├── tests/proyecto_prueba_G/  # MVP — ver sección 4
+├── tests/proyecto_prueba_G/  # MVP
 │   ├── scenes/
 │   │   ├── main.tscn       # ⚠️ stub roto
 │   │   └── mvp.tscn        # Escena real con sprites
@@ -84,7 +67,6 @@ IDT_PROYECTO/
 │   ├── sprites/ (background, goal, player, teacher + README)
 │   ├── mvp-concept.png
 │   └── project.godot
-├── proyecto2/              # (futuro) Nivel 1
 ├── ideas/                  # arte de inspiración
 └── NOTOCAR/                 # tablero web de ideas (separado del juego)
 ```
@@ -99,7 +81,7 @@ IDT_PROYECTO/
 
 ## 6. Ideas — lo que se quiere lograr
 
-Ver el resumen completo en [README.md § Ideas y decisiones](README.md#ideas-y-decisiones-juego).
+Ver el resumen completo en [README.md § Qué es este proyecto](README.md#qué-es-este-proyecto) y [CONTEXTO.md](CONTEXTO.md).
 Punto clave: **el juego arranca en el menú y opcionalmente entra al lobby**.
 
 - **Vista:** **cenital** (top-down) principal; **primera persona FNAF** en
@@ -136,6 +118,32 @@ Punto clave: **el juego arranca en el menú y opcionalmente entra al lobby**.
   si se acaba → te duermes → fallas. Pantalla oscurece progresivamente en los bordes.
 - **Skill check circular (Nivel 3):** barra circular estilo DBD (generador) que se
   llena mientras se activa la computadora → computadora lista = 1/7.
+- **Reloj del instituto:** contador visible en esquina; timbre cada hora; rondas de
+  limpieza/sistemas nocturnas; cierre de las salidas a la hora límite de la noche.
+- **Mecánica del soplón:** posibilidad de ser ofrecido para delatar a un compañero al
+  ser atrapado; elegir a quién vender ("No esperaba que fueras tan soplón"); tu amigo
+  cambia de escondite → el enemigo patrulla cerca.
+- **IA y Wi-Fi del instituto:** usar la IA en el examen alerta a sistemas; más consultas
+  = llegan más rápido; alternativa: pedir respuestas 1 a 1 por chat privado.
+- **Sonido vs. vibración y troleos:** modo sonido = notificaciones abajo-derecha + sonido;
+  modo vibración = sin ventana + sin sonido; stickers con audio para atrapar a un amigo.
+- **Alertas trampa y distracciones:** mensajes falsos con contexto ("Puertas del
+  estacionamiento abiertas por revisión"); dejar el móvil en un escondite y pedir a un
+  compañero que lo llame; objetos tirables (borradores) o agua derramada.
+- **Gestión de móviles:** IA/linterna/chat consumen batería; cables cargadores en puntos;
+  recoger móviles de compañeros; alternar con botón o soltar; cada móvil identifica
+  por color de pantalla + cosmetics del dueño.
+- **Modo espectador "Booo":** ver sin filtro oscuro; sonido "Booo" para avisar;
+  ghost follower — fantasmas siguen al espectador (guardias no los ven).
+- **Sala de castigo (detención):** ventanas emergentes "No haré trampa" — escribir "no
+  trampa" 100 veces para salir; un compañero puede rescatarte.
+- **La chica (NPC ambiental):** si te encuentras, te mantiene cautivado con preguntas;
+  no puedes moverte hasta que la conversación termina; linterna (estilo DBD, 2-3 usos)
+  apuntada a la chica la deja aturdida — también stunuea a guardias si apuntas a ellos.
+- **Skin del guardia (player-controlled):** skin diferente + personalizable con cosmetics
+  de tienda para diferenciarlo de los estudiantes.
+- **DECISIÓN TRAS EL EXAMEN:** aprobar limpio → salir seguro (spectator) o quedarse a
+  ayudar — quedarse + escapar con el grupo = bono extra (+80); quedarse + atrapado → 0 + castigation.
 
 ---
 
@@ -144,9 +152,6 @@ Punto clave: **el juego arranca en el menú y opcionalmente entra al lobby**.
 - [`tests/proyecto_prueba_G/README.md`](tests/proyecto_prueba_G/README.md) — detalle MVP.
 - [`tests/proyecto_prueba_G/sprites/README.md`](tests/proyecto_prueba_G/sprites/README.md) — sprites.
 - Arte de inspiración: `ideas/` (referencias, no canonizadas).
-- **Nota honesta:** los archivos del MVP están en estado "read-only" para este
-  proyecto. Arreglar `main.tscn` / `.godot` / commit de sprites es decisión del
-  equipo.
 
 ## 8. Nivel 1 — apartado final
 
@@ -164,7 +169,9 @@ de juego — menú → lobby → exploración → examen → pago → lobby.
 ### Fase B — Examen en primera persona (FNAF 2)
 
 - **2 exámenes:** 1 obligatorio + 1 bonus (el bonus paga la bonificación final).
-- **10 preguntas** · **4 tokens de IA** (Claude) por defecto.
+- **10 preguntas** · **3 minutos** · **4 tokens de IA** (Claude) por defecto.
+- **Problemas muy difíciles tipo admisión** — forzar el riesgo de copiar.
+- Si resolvés 2 preguntas muy rápido → **el profesor vigila tu fila desde el borde de la pantalla**.
 - **Vista primera persona** cuando estás **sentado** en el aula.
 - En vez de cámaras, se ve **el móvil** — la pantalla del móvil es la vista.
 - **Manivela del sueño (estilo FNAF 2):**
@@ -173,15 +180,19 @@ de juego — menú → lobby → exploración → examen → pago → lobby.
   - La pantalla **se oscurece progresivamente en los bordes** (vignette): cada
     vez que el círculo baja, los bordes se vuelven más oscuros poco a poco.
 - **NPC Guillermo** justo detrás: frases graciosas y a veces gira la respuesta.
-- Si tardía: -10% por 5 s tarde.
+- Si tarde: -10% por 5 s tarde.
 - Mascota (item de tienda — default Claude) — aparece en pantalla durante el examen.
 - **EVA (solo Nivel 1):** app del móvil donde presentas tu idea — en Nivel 2/3 la
   app responde *"Ya es demasiado tarde para el ingreso de alumnos"*.
+- **Decision tras el examen:** aprobar limpio → salir seguro (spectator) O quedarse a ayudar
+  — quedarse + escapar con el grupo = bono extra (+80); quedarse + atrapado → 0 pts + sala de castigo.
 
 ### Fase C — Después del examen
 
 - Explorar un poco + salir. Pocos items en esta fase (casi nada).
 - Si **desapruebas** o te atrapan haciendo trampa → desapareces como **espectador** de los demás.
+- **Decisión (solo si aprobaste limpio):** quedarse a ayudar (bono +80 al escapar con el grupo)
+  o salir seguro como espectador. Quedarte + ser atrapado → 0 + `sala de castigo`.
 
 ### Fase D — Pago final y retorno al lobby
 
@@ -222,6 +233,8 @@ de juego — menú → lobby → exploración → examen → pago → lobby.
 | Máx. jugadores                  | 4                 |
 | Dinero inicial                  | 100               |
 | Monedas por partida             | 2-3 (6$-25$)      |
+| Batería del móvil al inicio     | 100%              |
+| Latencia mínima entre consultas | configurable      |
 
 ### Qué NO va en Nivel 1 (diferido)
 
@@ -231,6 +244,9 @@ de juego — menú → lobby → exploración → examen → pago → lobby.
 - Roles secretos (misiones Among Us) — mapa completo de roles posterior
 - IA profunda de NPCs (solo roster estático)
 - EVA expirado (vuelve en Nivel 1 únicamente)
+- Sala de castigo / castigation (solo Nivel 3)
+- Nivel 3 sala de castigo (solo Nivel 1 y 3)
+- Ghost follower / Booo / WiFi / soplón (Nivel 2+)
 
 ### Checklist Nivel 1
 

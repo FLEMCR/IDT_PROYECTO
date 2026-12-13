@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Un juego de terror escolar 2D, ambientado en la institución IDT:</b><br>
-  examenes, plagio, profesores que patrullan y la tentacion de usar el celular<br>
+  exámenes, plagio, profesores que patrullan y la tentación de usar el celular<br>
   (y la IA) para aprobar. Hecho con <b>Godot</b>.
 </p>
 
@@ -20,8 +20,8 @@
 en la institución IDT. Los jugadores deben:
 
 1. **Aprobar el examen** dentro del aula, evitando cámaras y la mirada del profesor.
-2. **Infiltrarse de noche** para alterar notas en la sala de sistemas.
-3. **Escapar** antes de que el cierre de emergencia de la institución los atraque.
+2. **Cambiar la nota** en la computadora de sistemas de noche (infiltración).
+3. **Escapar** del edificio antes del cierre de emergencia — estilo DBD — activando 7 computadoras con skill check circular.
 
 El tono es de terror escolar: la presión por aprobar, el plagio, el fraude con
 el celular/IA, las delaciones entre compañeros y las persecuciones finales.
@@ -33,373 +33,246 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 | Aspecto | Detalle |
 |---------|---------|
 | Nombre | IDT / El Sustitutorio |
-| Género | Terror escolar 2D + sigilo + supervivencia |
-| Niveles | 1: examen FNAF (exterior cenital → primera persona) · 2: cambio de nota en computadora · 3: skill check → 7 computadoras + escape |
-| Vista | Nivel 1: **cenital exterior** → **primera persona FNAF** (examen) → **cenital Among Us** · Nivel 2/3: **cenital** (cambio de nota / skill check) |
-| Jugadores | Solo (1 + NPCs) · Multijugador (hasta 4 jugadores) |
-| Plataforma | PC (Win/Mac/Linux) |
-| Motor | Godot 4.8 (2D, GL Compatibility) |
-| Estado | MVP sin arrancar vía `main_scene` (ver [Estado actual](#estado-actual--mvp)) |
-
-**Stack tecnológico (100% gratuito):**
-
-- **Motor:** Godot Engine 4.8 (2D, licencia MIT sin regalías).
-- **Multijugador:** `ENetMultiplayerPeer` / sistema Host-Cliente directo (sin servidores dedicados) — planificado para Sprint 5+.
-- **Arte:** Krita / GIMP / LibreSprite / Inkscape + nodos `Control` de Godot.
-- **Audio:** Audacity + bancos con licencia libre.
-- **Distribución / pruebas:** itch.io (gratuito).
-- **Control de versiones:** Git + GitHub.
+| Género | Terror escolar 2D + sigilo cooperativo + traiciones |
+| Fase 1 | Examen FNAF 2 (manivela del sueño) |
+| Fase 2 | Infiltración nocturna — cambio de nota en computadora |
+| Fase 3 | Escape final estilo DBD — 7 computadoras + skill check circular |
+| Vista | Nivel 1: **cenital exterior** → **primera persona FNAF** (examen) → **cenital Among Us** · Nivel 2/3: **cenital** |
+| Jugadores | Solo (1 + NPCs) · Multijugador (máx. 4) |
+| Plataforma | PC (Win/Mac/Linux) · Motor Godot 4.8 (2D) |
+| Estilo | Synthwave / pixel-art — referencia CANVA.md |
 
 ---
 
 ## Cómo se ve la partida (flujo)
 
-1. **Menú** (estilo Among Us) — elegir **solo** o **multiplayer**.
-2. **Lobby** — esperar a los compañeros (máx. 4).
-3. **Nivel 1 — Escenario exterior (cenital):** todos fuera del instituto. Hay
-   **~30 segundos** de exploración para buscar consumibles.
-4. **Al entrar al salón → primera persona** (sentados); el salón es aleatorio pero
-   **la misma para todos**.
-5. **Examen obligatorio + bonus** (1er y 2º) — manivela FNAF 2 en el móvil (SOLO Nivel 1).
-6. **Después del examen** — explorar un poco + salir.
-7. **Pago final (phone screen en la app Nope)** — el motivo ("aprobaste el examen", etc.).
-8. **Volver al lobby** (todos deben estar fuera y en el lobby para salir).
-9. **Nivel 2 — Cambio de nota en computadora** (ver § Nivel 2):
-   cada jugador tiene una computadora (ubicación aleatoria) y debe acceder
-   con minijuegos y cambiar la nota; si te atrapan — 1ª/2ª captura te encerrarán,
-   3ª captura te hace perder — y te da la opción de **aplicar para ser guardia** en Nivel 3.
-10. **Nivel 3 — Skill check circular → escapar** (ver § Nivel 3):
-    completar **7 computadoras** con skill check circular (DBD-style) → la puerta principal
-    se abre → escape. Guardia de la puerta + seguridad patrullan; 1ª/2ª captura te lleva a
-    mini-ronda (compañeros pueden rescatar); 3ª captura te hace perder definitivamente.
-11. **Desaprobar, atrapado o dormido → espectador** (ver la vista de los demás).
+1. **Menú** (Among Us) — solo o multiplayer.
+2. **Lobby** — esperar los compañeros (máx. 4).
+3. **Fase 1 — Nivel 1 (Examen FNAF):** exterior cenital → salón random → examen obligatorio + bonus → pago Nope → decisión.
+4. **Decisión:** aprobar limpio → quedarse a ayudar (bono extra) o salir. Si te quedas y te atrapan → 0 + castigation.
+5. **Fase 2 — Nivel 2 (Infiltración nocturna):** cambiar la nota en computadora; 3ª captura → pierdes → opción "aplicar para ser guardia".
+6. **Fase 3 — Nivel 3 (Escape final estilo DBD):** tocar un láser → cierre de emergencia → 7 computadoras con skill check circular → puerta principal se abre → escape.
+7. **Desaprobar, atrapado o dormido → espectador** (ver la vista de los demás).
 
 ---
 
-## Nivel 1 — diseño detallado (primera persona FNAF)
+## FASE 1 — Nivel 1 (El examen)
 
-### Escenario exterior (antes del examen)
+### Manivela del sueño (SOLO NIVEL 1)
 
-- Todos aparecen **fuera del instituto**, en **vista cenital**.
-- Hay que caminar hasta el salón de examen.
-- El salón es **aleatorio, pero la misma para todos** en la partida.
-- **Exploración de consumibles secretos** — ~30 segundos antes del examen (poco — casi nada).
-- **Si llegas tarde** → se reducen los puntos de examen (-10% por cada 5 s tarde, máx -50%).
+- **Estilo FNAF 2:** círculo en el móvil — **mantén click para recargarlo**.
+- Si el círculo se acaba → **te duermes** → fallas.
+- La pantalla **se oscurece progresivamente en los bordes** (vignette) — cada vez
+  que el círculo baja, los bordes se vuelven más oscuros poco a poco.
+- En Nivel 2/3 NO aplica.
 
-### Fase A — Examen en primera persona (FNAF)
+### El examen
 
-- **Vista primera persona** en el examen.
-- En vez de cámaras, se ve **el móvil** (la pantalla del móvil es la vista).
-- **Manivela del sueño (estilo FNAF 2) — SOLO NIVEL 1:** hay un **círculo en el móvil** —
-  **mantén el click para recargarlo**. Si el círculo se acaba → **te duermes** → **fallas**.
-  La pantalla **se oscurece progresivamente en los bordes** (vignette) — cada vez que el
-  círculo baja, los bordes se vuelven más oscuros poco a poco. En Nivel 2/3 NO aplica.
-- **2 exámenes:** 1 **obligatorio** + 1 **bonus extra**. El bonus paga la bonificación final.
-- **NPC Guillermo** justo detrás del jugador: dice **frases graciosas** y a veces
-  gira la respuesta de la pregunta actual.
-- **Cuando están sentados**, la vista se pone **primera persona (FNAF)** y se ve
-  el móvil; se pueden ver las direcciones/movimientos de todos.
-- **Cada examen:** 10 preguntas · 4 tokens de IA (Claude).
-- **Tokens de IA** = 4 de 10 (por partida). Los consumibles Claude **aumentan** los tokens.
-- **AI = Claude** siempre que usemos IA en el juego — la **mascota** (item de tienda, default Claude) es la mascot del móvil.
-- Internet es implícito — no hay indicador "conectado a internet" — las apps en
-  el móvil funcionan siempre.
-- **EVA** (solo Nivel 1) — la app del móvil donde presentas tu idea. En Nivel 2/3,
-  si la presentas, la app responde: *"Ya es demasiado tarde para el ingreso de alumnos"*.
+- 2 exámenes: 1 **obligatorio** + 1 **bonus** (bonus paga la bonificación final).
+- **10 preguntas · 3 minutos · 4 tokens de IA (Claude)** (+4 con consumible, máx 8).
+- **Problemas muy difíciles tipo admisión** — forzar el riesgo de copiar.
+- **Si resuelves 2 muy rápido → el profesor vigila tu fila desde el borde de la pantalla** (aumenta la presión).
+- **NPC Guillermo** justo detrás del jugador — frases graciosas + a veces te gira la respuesta.
 
-### Fase B — Vista cenital (Among Us)
+### EVA (solo Nivel 1)
 
-- Al salir del examen, la vista cambia a **cenital** (top-down) tipo Among Us.
-- El próximo examen vuelve a **primera persona**; luego vuelve a cenital.
-- Al **bajar la escalera** (cambio de piso), la vista se adapta.
+- **EVA** — app del móvil donde presentas tu idea.
+- Nivel 2/3 — si presentas tu idea, la app responde: *"Ya es demasiado tarde para el ingreso de alumnos"*.
+
+### Escenario exterior
+
+- Todos aparecen **fuera del instituto** en **vista cenital**.
+- **~30 segundos** de exploración para buscar consumibles secretos (poco — casi nada).
+- **Penalización por llegar tarde:** -10% por cada 5 s de retraso, tope -50%.
 
 ---
 
-## Nivel 2 — cambio de nota en computadora
+## Decisión tras el examen
 
-**Objetivo:** cambiar la **nota del examen** en una computadora. Cada jugador tiene
-una **computadora** en una ubicación **aleatoria** (el jugador sabe su ubicación).
-Debe **acceder con minijuegos** y cambiar la nota.
-
-- **Entrada (creativas):** el edificio está cerrado — hay que entrar por ruta
-  alternativa:
-  - **Saltar un muro** — habilidad **"Salto de muro"** (tienda) + consumible (cuerda).
-  - **Ventana rota / techo** — habilidad **"Escalada"** (tienda) o consumible (escalera).
-  - **Puerta rota / ventilación** — habilidad **"Acceso forzoso"** o consumible **"Clavado"** + linterna.
-  - **Artefacto/robot de auto-salto** — consumible **"Pico de techo"** (lanzador/visera).
-- **Guardia + stun:** el guardia patrulla (si se mantiene en Nivel 1, también aparece).
-  Consumibles **"Incapacitador"** (flash/flecha) incapacitan al guardia por 5-10 s.
-- **Personas dentro:** profesores/conserjes patrullan con rutas aleatorias.
-- **Visión reducida:** al ocultarse, la pantalla se oscurece dejando círculo central difuminado.
-- **EVA expirado** — si presentas tu idea: *"Ya es demasiado tarde para el ingreso de alumnos"*.
-- **Monedas:** salones aleatorios en piso 2+, **valor aleatorio 6$-25$**, moderados (2-3 por partida).
-- **Misiones económicas del SAE** — se obtienen en planta 1, se completan en el trayecto del Nivel 2 o 3.
-- **Catch mechanics (estilo DBD):** 1ª captura → confinado; 2ª captura → confinado; 3ª captura → **pierdes** → te da la opción de **aplicar para ser guardia** en Nivel 3.
-
-### Valores por defecto Nivel 2
-
-| Parámetro | Valor por defecto |
-| --------- | --------------- |
-| Monedas por partida | 2-3 (6$-25$, aleatorio) |
-| Stun / usos por partida | 2-3 |
-| Misiones económicas del SAE | 3-4 |
-| 3ª captura | pierdes → aplicar para guardia |
-
-## Nivel 3 — skill check circular → escape
-
-**Objetivo:** completar **7 computadoras** en el mapa. Cuando se completen las 7,
-**la puerta principal se abre** y se puede **escapar** del edificio.
-
-- **Skill check circular tipo Dead by Daylight** — cada computadora requiere activarlo
-  con skill check circular: una barra se llena mientras se activa. Cuando se llena →
-  computadora lista → **1/7**. Estructura similar a los generadores de DBD, pero con
-  computadoras en la institución.
-- **Manivela del sueño NO aplica** (solo Nivel 1).
-- **EVA expirado** — mismo mensaje que Nivel 2.
-- **Enemigos:**
-  - **Guardia de la puerta** — patrullando, persiguiendo, buscando.
-  - **Otros guardias de seguridad** — rutas aleatorias por el edificio.
-  - **Guardia de redención** (si fuiste capturado y aceptaste para ser guardia en Nivel 2) —
-    su plaza es **capturar a los jugadores**.
-- **Cámaras:** visibles como mapa; habilidad **"Desactivar"** (tienda) para anular una.
-- **Catch mechanics + mini-rondas:** 1ª captura → llevado a **mini-ronda** en ciertos puntos
-  del mapa (cualquier piso) recibiendo atención de cualquier guardia del mapa — compañeros
-  pueden rescatar. 2ª captura → mini-ronda. 3ª captura → **pierdes definitivamente** y quedas
-  como espectador.
-- **Redención — guardias:** tras perder en Nivel 2, te da la opción de **aplicar para ser
-  guardia**; si eres aceptado → eres guardia en Nivel 3 (plaza: capturar a los jugadores).
-  Si al final ganan los guardias, ganan dinero por su pago — **menor** que ganar como
-  estudiante — pero es la redención para los que pierden en el segundo nivel.
-- **Misiones del SAE pendientes:** se completan aquí.
-- **Escape:** nivel termina al alcanzar el objetivo final (la puerta principal abierta). El
-  jugador recibe el **bonus de dinero** por las misiones del SAE completadas.
-
-### Valores por defecto Nivel 3
-
-| Parámetro | Valor por defecto |
-| --------- | --------------- |
-| Computadoras a completar | 7 |
-| Monedas por partida | 2-3 (6$-25$, aleatorio) |
-| Stun / usos por partida | 2-3 |
-| Misiones del SAE pendientes | 1-3 |
-| 3ª captura | derrota definitiva → espectador |
+- **Si apruebas limpio:**
+  - **Salir seguro** (pasar a spectator).
+  - **Quedarse a ayudar** al grupo — escapar con el grupo te da **bono extra** (+80).
+- **Si te quedas y te atrapan → te ponen 0 y vas a castigo** (escritos "no trampa" 100 veces).
+- Si desapruebas → espectador.
 
 ---
 
-## El edificio y sus pisos
+## FASE 2 — Nivel 2 (Infiltración nocturna)
 
-- **2 pisos de estacionamiento + 11 hacia arriba** — 13 pisos totales. No todos se usan; son como pasillos para correr por ahí.
-- Cada piso: **pasillos, acceso a baños, posibles apariciones de consumibles**.
-- **9 salones + 1 salón de administración** (con cámaras, etc.).
-- **Planta 1 (primer piso)**: sin salones. Contiene:
-  - Área donde se encuentran **misiones** — se llama **SAE**.
-  - Otro habitación para **preguntas**.
-  - Área con **mesas para descansar** y relajarse.
-- Los **eventos** ocurren en diversos pisos; se puede acceder a los salones para buscar **monedas**.
+**Contexto:** volviste al instituto de noche tras sacar la **mala nota**. Debes
+**cambiar la nota** en una computadora.
 
----
-
-## Exámenes
-
-- **2 exámenes por partida:** 1 **obligatorio** + 1 **bonus extra**.
-- El **bonus** da la **bonificación final** (más dinero).
-- Cada examen ocurre en **primera persona** (FNAF).
-- Al pasar el obligatorio → se conserva la vista/estado para pasar al segundo.
+- **Cada jugador tiene una computadora** (ubicación aleatoria). La ubicación es
+  conocida por el jugador y visible como mapa.
+- **Acceso con minijuegos.**
+- **Entradas creativas** (el edificio está cerrado — saltar muro, ventana rota/techo,
+  puerta rota/ventilación, artefacto de auto-salto) — consumibles + capacidades de tienda.
+- **Cámaras, láseres y rondas** de profesores/guardias — esconderse.
+- **Catch mechanics (estilo DBD):** 1ª captura → confinado; 2ª → confinado;
+  **3ª captura → pierdes** → opción **"aplicar para ser guardia"** en el siguiente nivel.
+- **EVA expirado** — misma frase.
+- **Monedas** — salones aleatorios en piso 2+, valor 6$-25$, 2-3 por partida.
 
 ---
 
-## Economía y pago
+## FASE 3 — Nivel 3 (Escape final — estilo DBD)
 
-- **Al inicio:** un monto alto (por defecto **100**) en los inicios de la partida.
-- **Por ronda/mano:** **+50** de dinero.
-- **Si al final no tienes dinero**, la deuda se muestra **en rojo**.
-- **Monedas** en salones aleatorios (pisos 2+, nunca en piso 1) — **cantidad moderada**,
-  **2-3** por partida; valor aleatorio por moneda (**ej. 6$, 13$, 25$**).
-  - Las monedas se usan en **máquinas expendedoras** → consumibles **Y en tienda** → cosméticos.
-  - **Moderado:** si se consiguen muy rápido o muy fáciles → menos rejugabilidad. Los
-    precios de las cosas son moderados (no bajos ni exagerados) — similar a Dead by Daylight.
-  - Multiplayer: enviar monedas a compañeros desde la app **Nope**.
-- **Pago final (phone screen en la app Nope)**: recibís el depósito **TRABAJO**
-  (parodia de Yape/Plín) con el motivo ("aprobaste el examen", "aprobaste el segundo examen", etc.).
-- **Exámenes:** máximo 2 — 1 obligatorio + 1 bonus extra. El bonus da la bonificación final.
+**Objetivo:** completar **7 computadoras** — cuando se completen las 7, la **puerta principal se abre**.
+
+- **Al salir de sistemas, tocar un láser → se activa el cierre de emergencia.**
+- **Skill check circular estilo Dead by Daylight** — barra circular que se llena
+  mientras activas la computadora. Al llenarse → computadora lista → 1/7.
+- **Láseres activos, enemigos patrullando las salidas** — persecución final.
+- **Guardia de la puerta + otros guardias de seguridad** (patrullen, persiguen, buscan).
+- **Mano de redención** — si perdiste en Nivel 2, estás a opción de aplicar para
+  ser **guardia** en este nivel (plaza: capturar a los jugadores).
+- **Catch mechanics + mini-rondas:** 1ª/2ª captura → mini-ronda en ciertos puntos del mapa
+  (cualquier piso) — compañeros pueden rescatar. **3ª captura → derrota definitiva → espectador.**
+- **Skin del guardia:** skin diferente (player-controlled) + personalizable con cosmetics de tienda.
+  Estudiantes pueden saber quién es el guardia.
+- **Los guardias no pueden ver a los espectadores fantasmas.**
+- **Manivela del sueño NO aplica.**
 
 ---
 
-## Modo solo — NPCs / 5 personajes + colores
+## Reloj del instituto
+
+- **Contador visible** en una esquina de la pantalla.
+- **Timbre cada hora** — disimular ruido.
+- **Rondas nocturnas** de limpieza/sistemas.
+- **Hora límite de la noche** — salidas principales se cierran.
+- **Nivel 3:** el cierre de emergencia activa los láseres y cierra las salidas principales.
+
+---
+
+## Esccondites y agitación
+
+- **Visión reducida:** al ocultarse en casilleros/muebles, la pantalla se oscurece dejando
+  un **círculo difuminado**.
+- **Minijuego de respiración/equilibrio** cuando un enemigo pasa cerca.
+- **Agitación:** si llegaste corriendo, entras agitado → cuesta más mantener la calma.
+
+---
+
+## IA inteligente de enemigos
+
+- **Falsa distracción** — simulan pasar de largo y regresan rápido a abrir el escondite.
+- **Respuesta a falsas alarmas (láser)** — activar un láser a propósito → revisan los escondites.
+- **Rastreo del Wi-Fi** — más consultas/envios de IA = llegan más rápido.
+
+---
+
+## Mecánica del soplón
+
+- Al ser atrapado, **probabilidad** de que te ofrezcan delatar a un compañero.
+- **Eliges a quién vender** — el enemigo te suelta y va a cazarlo.
+- *"No esperaba que fueras tan soplón"* — estilo Among Us.
+- **Si tu amigo cambia de escondite** — el enemigo patrulla muy de cerca esa zona.
+
+---
+
+## IA y Wi-Fi del instituto
+
+- **Usar la IA del celular en el examen alerta a los de sistemas** por el uso de red.
+- **Mientras más consultas o envías respuestas, más rápido llegan a buscarte.**
+- **Pedir respuestas 1 a 1 a un compañero por chat privado** — alternativa sigilosa.
+
+---
+
+## Sonido vs. vibración y troleos
+
+- **Modo sonido:** mensajes emergentes abajo a la derecha + sonido cuando recibes.
+- **Modo vibración:** sin ventanas emergentes (toca abrir el móvil manual), pero no hace ruido.
+- **Stickers con audio** — manda a un amigo stickers que suena su móvil y lo atrapen.
+
+---
+
+## Alertas trampa y distracciones
+
+- **Mensajes falsos con contexto** — "Puertas del estacionamiento abiertas por revisión".
+- **Señuelo físico** — dejar el móvil en un escondite y pedir a un compañero que lo llame.
+- **Objetos tirables** (borradores) o **agua derramada** — hacer resbalar a enemigos.
+- **Eventos aleatorios:** apagones, objetos tirables, líquidos para resbalar, reubicación.
+
+---
+
+## Gestión de móviles y batería
+
+- **Usar IA, linterna o chats** consume batería; **cables cargadores** en puntos del mapa recargan.
+- **Recoger móviles de compañeros** — activarlos/apagarlos con botón o soltarlos (otro jugador puede tomar).
+- **Cada móvil se identifica** por el **color de pantalla** del dueño + **cosmetics** de su dueño.
+- Sin batería → no recibes pago.
+
+---
+
+## Sala de castigo (detención)
+
+- Ventanas emergentes aleatorias *"No haré trampa"*.
+- Si llenan la pantalla, debes escribir *"no trampa"* **100 veces** para salir, a menos que un compañero lo rescate.
+
+---
+
+## Modo espectador "Booo" + ghost follower
+
+- **Modo espectador ("Booo"):** ver sin el filtro oscuro de escondites.
+- **Sonido "Booo":** emitir para avisar a un amigo cuándo es seguro salir.
+- **Si un enemigo está cerca** — el "Booo" lo hace investigar esa zona.
+- **Ghost follower:** los fantasmas/mitas de los espectadores **siguen al espectador** — la mascot (fantasma) sigue al jugador que está spectating. Los guardias **no ven** a los fantasmas — sino sería injusto.
+
+---
+
+## Roles secretos por partida
+
+- **El Becado** — aprobar el examen sin utilizar la IA una sola vez.
+- **El Hacktivista** — robar un pendrive de la sala de sistemas.
+- **(Abierto a expansión de roles)**
+- Cumplir tu rol secreto otorga bonificaciones extra al final.
+
+---
+
+## Economía, pago y cosméticos
+
+- **Al escapar:** pago de medio tiempo para comprar **gorras, fundas, tonos, skins**.
+- **Regla crítica:** recibir pago requiere **tener tu móvil consigo y con batería >0%**.
+- **Rescate cooperativo:** si uno escapa llevando el móvil de un compañero atrapado, el dueño original recibe el pago y quien rescató obtiene un **bono extra**.
+- **App Nope** (parodia de Yape/Plín) — depósito TRABAJO con motivo + envío de monedas a compañeros.
+- **Monedas moderadas** (2-3/partida, valor 6$-25$, salones aleatorios piso 2+) — compras en expendedoras **y en tienda**. Precios moderados → rejugabilidad.
+
+---
+
+## Roster — 5 personajes + colores + La chica
 
 **4 jugadores (slots 1-4) + 1 NPC Guillermo obligatorio (slot 5) = 5 personajes.**
 
-Cada personaje tiene un **color individual** que ayuda con la mecánica de
-**saber quién es el móvil / el mensaje / el avatar / la posición** (la pantalla del
-móvil, los mensajes y el HUD usan el color del personaje):
-
 | Slot | Color | Personaje (solo = bot) | Función |
 |------|-------|------------------------|---------|
-| **1** | 🟠 naranja | Player 1 (humano en solo) | Slot 1 — inicia la partida |
-| **2** | 🩷 rosa | Makyo (+ bot) | Slot 2 — bot o multiplayer |
-| **3** | 🟦 azul | Xiomara (+ bot) | Slot 3 — bot o multiplayer |
-| **4** | 🟩 verde | Erick (+ bot) | Slot 4 — bot o multiplayer |
-| **5** | 🟪 morado | **Guillermo** (obligatorio NPC) | Slot 5 — siempre presente |
+| **1** | 🟠 naranja | Player 1 (humano en solo) | Slot 1 |
+| **2** | 🩷 rosa | Makyo (bot) | Slot 2 |
+| **3** | 🟦 azul | Xiomara (bot) | Slot 3 |
+| **4** | 🟩 verde | Erick (bot) | Slot 4 |
+| **5** | 🟪 morado | **Guillermo** (obligatorio NPC) | Slot 5 |
 
-- **Solo mode:** el humano es Player 1 (🟠 naranja); Makyo/Xiomara/Erick ocupan slots 2/3/4.
-- **Multiplayer:** los 4 slots humanos se asignan automáticamente en orden (1-4).
-- La **mascota** NO es un personaje — es un item de tienda (ver § Tienda).
+Cada personaje tiene un **color individual** — identificación por teléfono/mensaje/avatar/HUD.
 
-> **En Nivel 1 no importa la IA de estos NPCs ni sus notas** — solo le importa la nota del jugador.
+### La chica (NPC ambiental)
 
----
-
-## Menú y lobby
-
-Estilo **Among Us**:
-- Esperar a los compañeros antes de empezar.
-- Elegir **solo** (1 + NPCs) o **multiplayer** (invitar gente).
-- Máximo 4 jugadores — el multiplayer arranca con 4. Modo solo = 1 jugador + NPCs.
+- NPC que aparece por el edificio. Si te encuentras, **te mantiene cautivado con sus preguntas**
+  — hasta que termines de conversar con ella no puedes moverte.
+- **Si un compañero con **linterna** (estilo Dead by Daylight) le apunta** → ella se queda
+  aturdida por la luz.
+- **La linterna también puede apuntar directamente a enemigos (guardias)** — ayuda a stunearlos.
+- **La linterna tiene solo un par de usos** (2-3 usos, configurable).
 
 ---
 
 ## Tienda y personalización
 
-- **Tienda** (comprar con dinero): accesorios, ropa, **habilidades pasivas** y **mascota**.
-- **Mascota:** item de tienda — **default = Claude** (🟨 amarillo); puede ser otra cosa (perro, gato, etc.). Se compra con dinero/monedas.
-- **Ropa por defecto = descuidada:** el look "normal" es descuidado; vas obligado a usarla.
-- **Mascota/fantasma de espectador (item de tienda):** visible al lado; te indica cuándo alguien te está mirando. **Default = Claude** (🟨 amarillo); otras opciones: perro, gato, etc. — decorable con accesorios.
-
----
-
-## Mecánicas principales
-
-### Movimiento, ruido y disfraces
-- **Sigilo vs. velocidad:** caminar o agachado minimiza ruido; correr genera ondas sonoras y alerta a enemigos cercanos.
-- **Plataformas:** usar altura, obstáculos y saltos para evadir láseres u ganar ventaja.
-- **Disfraz (inspirado en *Hitman*):** una bata de profesor o uniforme de conserje permite pasar frente a un enemigo **una sola vez** antes de que sospeche.
-- **Manivela del sueño (Nivel 1):** círculo en el móvil; mantén click para recargar; si se acaba → duermes → falla. La pantalla oscurece progresivamente en los bordes (vignette).
-- **Stun/Incapacitador (Nivel 2+):** consumible que incapacita al guardia por 5-10 s.
-- **Cable de carga:** los puntos de carga del mapa recargan el móvil (Nivel 2+).
-- **Skill check circular (Nivel 3):** barra circular tipo Dead by Daylight que se llena
-  mientras se activa la computadora. Completarla → computadora lista (1/7). 7/7 → puerta principal → escape.
-- **Mini-rondas (Nivel 3):** al ser atrapado, llevar a ciertos puntos del mapa (cualquier
-  piso) donde ocurre una mini-ronda por cualquier guardia del mapa — compañeros pueden
-  rescatar al jugador. 3ª captura → derrota definitiva → espectador.
-- **Redención — guardias (post-Nivel 2):** si perdiste en Nivel 2 (3ª captura) → opción
-  de **aplicar para ser guardia** en Nivel 3. Si eres aceptado → eres guardia en Nivel 3
-  (plaza: capturar a los jugadores). Si ganan los guardias, cobran por esa labor — menor
-  que ganar como estudiante — pero es la redención para los que pierden en Nivel 2.
-
-### Escondites y agitación
-- **Visión reducida:** al ocultarse, la pantalla se oscurece dejando solo un círculo central difuminado.
-- **Respiración y agitación:** si un enemigo pasa cerca, una mecánica de equilibrio. Si corriste antes, entras agitado — más inestabilidad.
-
-### Inteligencia artificial de enemigos
-- **Falsa distracción:** simulan pasar de largo y regresan a abrir el escondite.
-- **Respuesta a falsas alarmas:** si un láser alerta a un guardia, este acudirá pero **revisará exhaustivamente los escondites**.
-- **Rastreo de red:** el personal monitorea la red; el uso excesivo de herramientas en red alerta su posición.
-
-### Delación ("El Soplón")
-- **Negociación al ser capturado:** al ser atrapado, se te ofrecen libertad a cambio de información.
-- **Búsqueda dinámica:** si el jugador delatado permanece en su sitio, es encontrado; si cambia de ubicación, el enemigo patrulla agresivamente.
-
-### Reloj y eventos aleatorios
-- **Contador de tiempo** (mañana → noche).
-- **Timbres y rondas:** timbre cada hora en punto (día de examen); de noche el reloj activa rondas de limpieza/revisión y establece la hora límite.
-- **Eventos aleatorios:** apagones repentinos (linterna del móvil), objetos tirables, líquidos para resbalar, reubicación aleatoria de objetivos.
-
----
-
-## El sistema del celular (y la IA)
-
-> Nombres de aplicaciones ficticias propios ("Instachat", "EstudIA") para evitar conflictos de marca.
-
-- **Internet es implícito** — no necesitamos un indicador; las apps en el móvil funcionan siempre.
-- **IA = Claude** — siempre que usemos IA en el juego, se basa en Claude (o equivalente).
-- **Apps del móvil:**
-  - **Claude** (asistente de IA) — para resolver preguntas en el examen; consume batería.
-  - **EVA** (solo Nivel 1) — presentas tu idea. Nivel 2/3: *"Ya es demasiado tarde para el ingreso de alumnos"*.
-  - **Nope** — app de pago (parodia de Yape/Plín). Depósito final TRABAJO + envío a compañeros.
-  - **Mensajería privada (1 a 1).**
-- **Tokens de IA** — 4 de 10 preguntas (por defecto). Con un consumible Claude → +4 tokens (máx 8).
-- **Asistente de IA:** resolver preguntas difíciles durante el examen. El uso consume batería (2% por pregunta).
-- **Mensajería privada (1 a 1):** sin chat grupal; todo contacto usuario a usuario.
-- **Sonido vs. vibración:** modo sonido = notificaciones emergentes; modo vibración = ocultas (obliga a abrir el teléfono).
-- **Stickers con audio:** un sticker de alto volumen delata el escondite.
-- **Mensajes trampa con contexto:** notificaciones falsas verosímiles.
-- **Señuelo físico:** dejar el móvil en el escenario y pedir a un compañero que lo llame.
-- **Batería:** linterna, IA y envío de mensajes consumen batería; los cables cargadores en puntos del mapa recargan.
-- **Identificación visual:** cada teléfono se distingue por un **color de pantalla/interfaz único por slot** (naranja/rosa/azul/verde/morado de Guillermo). El **color del mensaje** coincide con el **color del remitente**. El **color del avatar/HUD** también sigue el color del personaje.
-
----
-
-## Roles secretos, castigo y espectador
-
-> (Estos son los roles secretos del **juego**, no los roles del equipo de proyecto.)
-
-- **Roles secretos por partida** (misiones secundarias ocultas):
-  - *El Becado:* aprobar el examen **sin utilizar la IA** una sola vez.
-  - *El Hacktivista:* robar un pendrive de la sala de sistemas.
-  - *(Abierto a expansión de roles).*
-- **Sala de castigo:** al ser atrapado, ventanas emergentes aleatorias con *"No haré trampa"*. Si llenan la pantalla, debe escribir *"no trampa"* 100 veces para salir, a menos que un compañero lo rescate.
-- **Modo espectador ("Booo"):** ver sin el filtro oscuro de los escondites; emiten un sonido *"Booo"* para advertir.
-- **Economía, regla de cobro y cosméticos:**
-  - Al superar la partida se recibe el pago del trabajo de medio tiempo.
-  - **Regla crítica del celular:** para recibir el pago, el jugador debe **tener su propio móvil consigo y con batería >0%**.
-  - **Rescate cooperativo:** si uno escapa llevando el móvil de un compañero atrapado, el dueño original recibe su pago y quien rescató obtiene un bono extra.
-  - **Tienda de cosméticos:** gorras, mochilas, fundas, colores de interfaz, tonos de llamada.
-
----
-
-## Misiones y items
-
-**Misiones secundarias** (tipo Among Us, ocultas por partida):
-
-- Revelar exámenes ocultos.
-- Encontrar un objeto en un salón.
-- Evitar un NPC sin ser visto.
-- Completar antes de que la manivela se apague.
-
-### Misiones económicas del SAE (primer piso)
-
-- **Obtener** en SAE (planta 1, primera habitación) — la lista está ahí.
-- **Completar** durante el trayecto del Nivel 2 (o Nivel 3 si es posible).
-- Ejemplos: recolectar $25 en monedas, comprar un consumible en expendedora,
-  llegar a $150 de dinero, escapar sin ser detectado. Cada misión paga un bono.
-
-**Items:**
-
-- **Monedas** — encontradas en salones (pisos 2+); usadas en máquinas expendedoras.
-- **Consumibles** (aparición en pisos + venta en máquinas): correr más rápido,
-  IA sin WiFi por un tiempo, incapacitador, linterna.
-- **Accesorios** para decorar la mascota.
-- **App de pago = Nope** — envío de monedas a compañeros (multiplayer).
-
----
-
-## Inspiraciones
-
-- **Among Us** — lobby, misiones, roles secretos, modo solo con NPCs.
-- **FNAF** — vista primera persona, pantallas, mecánicas de supervivencia.
-- **Dead by Daylight** — tensión, sigilo, persecución.
-- **Puppetmaster / manivela** — la mecánica de la manivela del sueño.
-- **Hitman** — disfraz, sigilo, evitar ser descubierto.
-- **Historia de Terror Escolar** — presión por aprobar, exámenes.
-
----
-
-## Estado actual — MVP
-
-> ⚠️ **El MVP no arranca todavía.** El `run/main_scene` en
-> `tests/proyecto_prueba_G/project.godot` apunta a `scenes/main.tscn` — que es
-> **un stub vacío** de 3 líneas.
->
-> La **escena real con sprites** está en `scenes/mvp.tscn` (tracked en git).
-> `tests/proyecto_prueba_G/sprites/` tiene los 4 assets pixel-art (background,
-> player, teacher, goal) — tracked en git. Los scripts
-> (`game.gd`/`player.gd`/`teacher.gd`) funcionan pero **sin economía ni
-> nombre** — pendiente.
->
-> **Decisión del equipo:** apuntar `main_scene` a `mvp.tscn` o reconstruir
-> `main.tscn` con los sprites. Requiere OK del equipo antes de tocar.
-
-**Controles MVP:** `WASD`/flechas · `ESPACIO` (mantener) = usar el móvil · `R` = reiniciar.
+- **Tienda** comprada con dinero/monedas: gorras, mochilas, fundas, colores de interfaz,
+  tonos de llamada, **habilidades pasivas** y **mascota**.
+- **Mascota:** default **Claude** (🟨 amarillo); otras opciones — perro, gato, etc.
+- **Ropa por defecto = descuidada** — vas obligado a usarla.
+- **Habilidades pasivas:** Salto de muro, Escalada, Acceso forzoso, Tranquilidad,
+  Resistencia, Correr más, Engaño, Desactivar.
 
 ---
 
@@ -411,11 +284,9 @@ Estilo **Among Us**:
 2. Abrí Godot → Import → elegí `proyecto/`
 3. Pressioná **F5** o el botón ▶
 
-Ahí se ve: un **fondo de color**, un **círculo personaje** y el movimiento con `W A S D` o las flechas.
-
 ### 2) Probar el MVP (`tests/proyecto_prueba_G/`)
 
-> Ver [Estado actual — MVP](#estado-actual--mvp). Funciona con Godot 4.8.
+> Funciona con Godot 4.8.
 
 ---
 
@@ -434,14 +305,8 @@ Ahí se ve: un **fondo de color**, un **círculo personaje** y el movimiento con
 | **6** | Monedas + máquinas expendedoras + SAE | MVP v0.4 |
 | **7** | Tienda + app de pago Nope | MVP v0.5 |
 | **8** | Pulido, balance, sonidos, locura | MVP v1.0 |
-| **9** | **Nivel 2 — cambio de nota en computadora** | MVP v1.1 |
+| **9** | **Nivel 2 — cambio de nota** | MVP v1.1 |
 | **10** | **Nivel 3 — skill check → 7 computadoras + escape** | MVP v1.2 |
-
-### Hoja de ruta
-
-1. **Fase 1 — Nivel 1 (FNAF + 2 exámenes + Guillermo):** menú/lobby → examen FNAF → vista cenital → edificio.
-2. **Fase 2 — Sistemas centrales:** multiplayer, móvil/batería, monedas + máquinas expendedoras, SAE, Nope, lobby.
-3. **Fase 3 — Contenido y pulido:** Nivel 2 (cambio de nota), Nivel 3 (skill check → 7 computadoras + escape), tienda, espectador, balanceo.
 
 ---
 

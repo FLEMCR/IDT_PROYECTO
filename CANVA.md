@@ -109,6 +109,11 @@ misiones se pueden ver en la primera habitación del primer piso — SAE.
 | 13 | Guillermo | NPC del examen (frases graciosas) |
 | 14 | Examen (bonus) | Segundo examen — bonificación final |
 | 15 | SAE | Área de misiones en planta 1 |
+| 16 | Reloj del instituto | Contador visible en esquina; timbre cada hora |
+| 17 | Linterna | 2-3 usos por partida; stunuea guardias y a la chica NPC |
+| 18 | Sticker con audio | Hace sonar el móvil del amigo (potencialmente lo atrapas) |
+| 19 | Cable cargador | Recarga batería en puntos del mapa |
+| 20 | Booo espectador | Avisar a amigo de momento seguro (ghost follower también) |
 
 ---
 
@@ -198,6 +203,12 @@ misiones se pueden ver en la primera habitación del primer piso — SAE.
 | 03 | **Móvil como vista** (primera persona FNAF); al salir → vista cenital Among Us |
 | 04 | **Nivel 3 — Skill check circular** — completar 7 computadoras → puerta principal → escape |
 | 05 | **Regla de cobro** — para recibir el pago final: tener el celular consigo, >0% de batería |
+| 06 | **Reloj del instituto** — contador visible en esquina; timbre cada hora; cierre de salidas a hora límite |
+| 07 | **Ghost follower + Booo** — los fantasmas siguen al espectador (guardias no los ven); el Booo avisa a amigo de momento seguro |
+| 08 | **Mecánica del soplón** — al ser atrapado puedes vender a un compañero; elegir a quién ("No esperaba que fueras tan soplón") |
+| 09 | **Linterna DBD** — 2-3 usos; stunuea a la chica NPC y a guardias directos |
+| 10 | **Sala de castigo** — ventanas emergentes "No haré trampa"; escribir "no trampa" 100 veces para salir (o ser rescatado) |
+| 11 | **Decisión post-examen** — apruebas limpio → quedarte a ayudar (bono +80) o salir seguro; quedarte + atrapado → 0 + castigo |
 
 ---
 
@@ -231,7 +242,5 @@ misiones se pueden ver en la primera habitación del primer piso — SAE.
 - Posibles nombres: la etiqueta final la decide el grupo
 - El deck final (por slides en Canva / PowerPoint) se importa a Canva desde
   estos 11 slides y se ajusta en cada agente de diseño
-- MVP no arranca todavía (stub `main.tscn` — asignado `main_scene`); decisión
-  del equipo pendiente
 - NPC IA no es obligatorio en Nivel 1 — solo la nota del jugador
 - Contenidos específicos se actualizan a medida que los slides se construyen
