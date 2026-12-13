@@ -4,13 +4,13 @@ Pixel-art arcade synthwave, estilo Among Us / Inmortal Trust — Guillermo = sty
 Director de arte: es un juego de 4 jugadores donde el profesor es una IA; los jugadores usan
 assets pixel-art 16-bit con contraste de neons sobre fondos oscuros.
 
-**Total: 76 PNGs** —
+**Total: 102 PNGs** —
 - ✅ characters (24) — 3 skins + 3 outfit variants + roster + mascotas (perro/gato) + la-chica (x2)
 - ✅ characters walk sheets (16) — 4-frame horizontal strips para animar en Godot (+ 1 bob sheet para el ghost)
-- ✅ items (19) — 16 básicos + linterna + escalera + no-trampa
-- ✅ maps (6) — exterior-cenital · sala-examen · sala-computadora · sala-sistemas · puerta-principal · edificio-cenital
+- ✅ items (42) — 19 base + 18 clothing/accesorios + 5 furniture/EVA + 3 mapas adicionales
+- ✅ maps (9) — exterior-cenital + exterior-tarde (dusk, Nivel 1) · edificio-noche (Nivel 2/3) · sala-examen · sala-computadora · sala-sistemas · puerta-principal · edificio-cenital · sala-sae (planta 1, misiones SAE)
 - ✅ hud (13) — barra-tension · bateria · reloj · progreso-plagio · sospecha · alerta · monedas · tokens + celular-{orange,pink,blue,green,purple}
-- ✅ screens (3) — menu · lobby · tienda
+- ✅ screens (3) — menu · lobby (REGEN — interior de tienda) · tienda (REGEN — con secciones ROPA/ACCESORIOS/JUEGO/COMPUTADORA)
 
 ---
 
@@ -123,3 +123,16 @@ assets pixel-art 16-bit con contraste de neons sobre fondos oscuros.
 - **No** mezclar assets N2/3 (sala-sistemas, puerta-principal, edificio) con N1 finos.
 - Juegos de persecución/alarma (FNAF-style) — se añadirían como versioned filenames
   (p.ej. `teacher-1-alarma.png`) cuando el equipo lo pida.
+
+## Ropa / accesorios (ropa — 18 icons)
+
+- polos: polo-rojo · polo-blanco · polo-navy
+- camisas: camisa-blanca · camisa-cuadros
+- casacas: casaca-cuero · casaca-hoodie
+- pantalones: pantalones-drill · pantalones-jeans · pantalones-cargo
+- sweater: sweater-knit
+- sombrero: sombrero (fedora brown)
+- zapatos: zapatos-formales · zapatillas-blancas · zapatillas-rojas · botas-negras
+- accesorios: cinta (belt) · corbata
+- furniture: mesa-escritorio · planta-maceta · casillero · computadora
+- EVA: eva-icon.png (white geometric EVA on electric-purple tile)
