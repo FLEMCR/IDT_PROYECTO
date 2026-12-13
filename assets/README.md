@@ -76,6 +76,15 @@ sistemas, 7 computadoras, la puerta principal, puerta-altar... No los usamos en 
 
 ## Estado (actual)
 
+- ✅ characters (12) — player-default + skin-light/dark · makyo · xiomara · erick · guillermo · teacher-1 · teacher-2 · guard · mascota-claude · la-chica
+- ✅ items (14) — celular · carnet · plagio · examen · lapicero · borrador · bebida-energetica · monedas · consumible-claude · consumible-correr · gorra · mochila · funda-movil · tono-llamada
+- ✅ maps (3) — exterior-cenital · sala-examen (30 estudiantes) · sala-computadora (30 estudiantes + laptop)
+- ✅ hud (12/13) — barra-tension · bateria · reloj · progreso-plagio · sospecha · alerta · monedas · tokens · celular-orange · celular-pink · celular-blue · celular-green
+- ✅ screens (3) — menu · lobby · tienda
+- ❌ hud (1) — celular-purple (Guillermo)
+- ❌ mascota variants — perro / gato (solo Claude default)
+- ❌ Nivel 2/3 — sala-sistemas · edificio-cenital · puerta-principal · camara · laser
+
 - ✅ characters (11) — player-default + skin-light/dark · makyo · xiomara · erick · guillermo · teacher-1 · teacher-2 · guard · mascota-claude
 - ✅ items (10) — celular · carnet · plagio · examen · lapicero · borrador · bebida-energetica · monedas · consumible-claude · consumible-correr
 - ⚠️ maps (3) — exterior-cenital ✅ · sala-examen ⚠️ (36 seats, spec = 30) · sala-computadora ⚠️ (idem)
