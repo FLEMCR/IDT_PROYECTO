@@ -1,0 +1,969 @@
+/* ===== IDEAS IDT · estilos ===== */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #15171c;
+  color: #eee;
+  overflow: hidden;
+}
+
+/* Layout en columna: barra arriba, lienzo al medio, pie abajo.
+   Asi el lienzo ocupa el espacio restante aunque la barra crezca en movil. */
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Barra de herramientas (PC: una fila, botones a la derecha) */
+#barra-herramientas {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto;
+  align-items: center;
+  column-gap: 16px;
+  padding: 8px 14px;
+  background: #1f222b;
+  border-bottom: 1px solid #2c2f3a;
+  flex-wrap: nowrap;
+}
+
+.marca {
+  align-self: center;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* Grupo de botones a la derecha, en UNA fila (PC) */
+.herramientas-grupo {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.fila {
+  display: contents;
+}
+.herramientas-grupo button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #2c2f3a;
+  color: #eee;
+  border: 1px solid #3a3e4d;
+  border-radius: 9px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  min-height: 40px; /* buen area de toque en movil */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+}
+.herramientas-grupo button:active {
+  transform: translateY(1px);
+}
+.herramientas-grupo button.activa {
+  background: #3d4a6b;
+  border-color: #5b6b8f;
+  color: #cfe0ff;
+}
+.herramientas-grupo button:hover {
+  background: #383d4d;
+}
+.herramientas-grupo button svg {
+  display: block;
+}
+
+/* Cargador de arranque: cubre todo hasta que el tablero esta listo */
+#cargador {
+  position: fixed;
+  inset: 0;
+  background: #15171c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: opacity 0.4s ease;
+}
+#cargador.oculto {
+  opacity: 0;
+  pointer-events: none;
+}
+.cargador-texto {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 0.35em;
+  color: #e8eaf0;
+  text-transform: uppercase;
+  animation: pulso-cargador 1.5s ease-in-out infinite;
+  padding-left: 0.35em; /* corrige la letter-spacing visual */
+}
+@keyframes pulso-cargador {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+
+/* Movil: una sola fila compacta de iconos por grupo (sin texto) */
+/* Movil: marca arriba + dos filas de iconos a la hora de tocar */
+@media (max-width: 760px) {
+  #barra-herramientas {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    gap: 8px;
+    padding: 8px 10px;
+    align-items: center;
+  }
+  .marca {
+    font-size: 15px;
+    letter-spacing: 0.3px;
+    justify-self: center;
+  }
+  .herramientas-grupo {
+    grid-row: 2;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .herramientas-grupo button {
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .herramientas-grupo button span {
+    display: none; /* iconos solamente en movil */
+  }
+  .herramientas-grupo button svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+/* Tablet (PC medio): un mismo fila compacta con botones mas pequenos */
+@media (min-width: 761px) and (max-width: 1100px) {
+  #barra-herramientas {
+    column-gap: 12px;
+    padding: 8px 12px;
+  }
+  .marca {
+    font-size: 16px;
+  }
+  .herramientas-grupo {
+    gap: 7px;
+  }
+  .herramientas-grupo button {
+    padding: 7px 9px;
+    font-size: 13px;
+    min-height: 38px;
+  }
+}
+
+/* Lienzo */
+#lienzo {
+  position: relative;
+  flex: 1 1 auto;
+  overflow: hidden;
+  background-color: #15171c;
+  /* Cuadricula infinita estilo draw.io: cada cuadrado principal (40px) lleva una
+     rejilla fina de 4x4 cuadraditos (10px). Se configura en app.js */
+  background-image: linear-gradient(#2e3240 1px, transparent 1px), linear-gradient(90deg, #2e3240 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 0 0;
+  cursor: grab;
+  touch-action: none; /* el navegador no maneja pan/zoom: lo hacemos en JS */
+  overscroll-behavior: none;
+  user-select: none;
+}
+body.conectando #lienzo {
+  cursor: crosshair;
+}
+#lienzo:active {
+  cursor: grabbing;
+}
+body.conectando #lienzo:active {
+  cursor: crosshair;
+}
+
+/* El mundo no tiene tamaño fijo: las notas se posicionan en coordenadas del mundo */
+#mundo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* Capa SVG de conexiones (debajo de las notas) */
+.conexiones {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+.conexion-hit {
+  stroke: transparent;
+  stroke-width: 16;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.conexion-linea {
+  stroke: #89a7ff;
+  stroke-width: 2.5;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.9;
+}
+.conexiones .conexion-hit:hover + .conexion-linea {
+  stroke: #cfe0ff;
+  stroke-width: 3.5;
+  opacity: 1;
+}
+.conexion-temporal {
+  stroke: #cfe0ff;
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  opacity: 0.9;
+  animation: deslizar-linea 1.2s linear infinite;
+}
+.conexion-tip {
+  pointer-events: none;
+}
+@keyframes deslizar-linea {
+  from {
+    stroke-dashoffset: 12;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Notas */
+.nota {
+  position: absolute;
+  width: 200px;
+  min-height: 130px;
+  background: #ffe27a;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  color: #1a1a1a;
+  z-index: 4;
+  transition: box-shadow 0.15s ease;
+}
+.nota.nota-transicion {
+  transition:
+    left 0.22s ease,
+    top 0.22s ease;
+}
+.nota:hover {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+.nota.nota-destino {
+  outline: 3px solid #93c4ff;
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 6px rgba(147, 196, 255, 0.25),
+    0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+.nota {
+  cursor: text;
+  touch-action: none;
+}
+
+.nota.nota-enfocada {
+  outline: 2px solid #7fb2ff;
+  outline-offset: 1px;
+}
+
+.pool.pool-enfocado {
+  outline: 2.5px solid #cfe0ff;
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
+/* Circulo de conexion (esquina superior izquierda) */
+.asa {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #2c2f3a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: crosshair;
+  padding: 0;
+  color: #2c2f3a;
+  transition:
+    transform 0.12s ease,
+    background 0.12s ease;
+  z-index: 5;
+  touch-action: none;
+}
+.asa::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  border-radius: 50%;
+}
+.asa:hover {
+  transform: scale(1.2);
+  background: #eaf2ff;
+  color: #2456d6;
+}
+.asa:active {
+  transform: scale(1.05);
+}
+
+.barra {
+  display: flex;
+  justify-content: flex-end;
+  padding: 4px 6px;
+  cursor: move;
+  border-radius: 8px 8px 0 0;
+  background: rgba(0, 0, 0, 0.08);
+  touch-action: none;
+}
+.barra .editar {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  color: #7a5b00;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: 6px;
+}
+.nota-enlace .barra .editar {
+  display: inline-flex;
+}
+.barra .borrar {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  color: #7a5b00;
+  font-size: 14px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: 6px;
+}
+.barra .borrar:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.texto {
+  flex: 1;
+  padding: 6px 10px 10px;
+  outline: none;
+  cursor: text;
+  font-size: 15px;
+  line-height: 1.4;
+  overflow: auto;
+  /* con el dedo no se hace scroll: el gesto lo controla el arrastre de la nota */
+  touch-action: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.texto:focus {
+  background: rgba(255, 255, 255, 0.35);
+}
+.nota-enlace .texto {
+  cursor: pointer;
+  color: #123a63;
+}
+.nota-enlace .texto .enlace-url {
+  color: #1d4fa3;
+  text-decoration: underline;
+  word-break: break-all;
+  font-weight: 600;
+}
+
+/* Barra de reacciones (a favor / en contra) */
+.reacciones {
+  display: flex;
+  gap: 6px;
+  padding: 6px 8px 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  justify-content: space-between;
+}
+.reacciones button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  padding: 3px 9px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #333;
+  min-height: 28px;
+  line-height: 1;
+  flex: 1;
+  justify-content: center;
+}
+.reacciones button:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+.reacciones button svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+.reacciones .contador {
+  font-variant-numeric: tabular-nums;
+  min-width: 10px;
+  text-align: center;
+}
+.reacciones .favor.activo-favor {
+  background: #d6f5dd;
+  border-color: #5cc97a;
+  color: #1c7a3a;
+}
+.reacciones .contra.activo-contra {
+  background: #fde0e0;
+  border-color: #e07a7a;
+  color: #a33030;
+}
+
+/* Pie */
+#pistas {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #8b919e;
+  background: #1f222b;
+  border-top: 1px solid #2c2f3a;
+  padding: 6px 10px;
+  text-align: center;
+}
+
+/* Pantallas pequeñas: solo iconos, botones cuadrados, texto mas compacto.
+   Y targets de toque mas grandes (44px+) para moviles */
+@media (max-width: 560px) {
+  .herramientas button span {
+    display: none;
+  }
+  .herramientas button {
+    padding: 10px;
+    min-width: 46px;
+    min-height: 46px;
+    justify-content: center;
+  }
+  .marca {
+    font-size: 15px;
+  }
+  #pistas {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .nota {
+    width: 210px;
+    min-height: 136px;
+  }
+  .nota .texto {
+    font-size: 16px;
+    padding: 10px 12px 12px;
+  }
+  .barra {
+    padding: 6px 8px;
+  }
+  .barra .borrar,
+  .barra .editar {
+    min-width: 36px;
+    min-height: 36px;
+  }
+  .reacciones {
+    padding: 8px 8px 10px;
+  }
+  .reacciones button {
+    min-height: 38px;
+    font-size: 13px;
+  }
+  .asa {
+    width: 26px;
+    height: 26px;
+    top: -12px;
+    left: -12px;
+  }
+  .asa::before {
+    top: -14px;
+    left: -14px;
+    right: -14px;
+    bottom: -14px;
+  }
+  .pool-handle {
+    width: 26px;
+    height: 26px;
+  }
+  .pool-handle-n,
+  .pool-handle-s {
+    width: 44px;
+    height: 16px;
+  }
+  .pool-handle-w,
+  .pool-handle-e {
+    width: 16px;
+    height: 44px;
+  }
+  .pool-header {
+    flex: 0 0 auto;
+    width: 110px;
+    padding: 8px 8px;
+    gap: 10px;
+  }
+  .pool-nombre {
+    font-size: 15px;
+    min-width: 56px;
+    min-height: 38px;
+    padding: 6px 8px;
+  }
+  .pool-borrar {
+    min-width: 34px;
+    min-height: 34px;
+  }
+}
+
+/* Escritorios pequeños: la barra se envuelve */
+@media (max-width: 900px) {
+  #barra-herramientas {
+    justify-content: space-between;
+  }
+}
+
+/* ===== Pools: solo el borde es visible (interior transparente) ===== */
+.pool {
+  position: absolute;
+  background: transparent;
+  border: 2px solid #f0f1f5;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: row;
+  color: #ffffff;
+  z-index: 1;
+  overflow: visible;
+  box-sizing: border-box;
+  cursor: move;
+  touch-action: none;
+}
+.pool.pool-arrastrando {
+  z-index: 3;
+  border-color: #cfe0ff;
+  box-shadow: 0 0 0 1px rgba(207, 224, 255, 0.35);
+}
+.pool.pool-transicion {
+  transition:
+    left 0.22s ease,
+    top 0.22s ease,
+    width 0.22s ease,
+    height 0.22s ease;
+}
+.pool-header {
+  flex: 0 0 auto;
+  width: 128px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 10px;
+  cursor: move;
+  touch-action: none;
+  min-height: 0;
+  overflow: hidden;
+}
+/* Separador ajustable entre el titulo y el body del pool */
+.pool-divisor {
+  flex: 0 0 12px;
+  position: relative;
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 4;
+  outline: none;
+  min-height: 0;
+}
+/* Área de toque invisible ampliada (mejor en moviles) */
+.pool-divisor::after {
+  content: '';
+  position: absolute;
+  inset: -6px -8px;
+}
+.pool-divisor::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: rgba(240, 241, 245, 0.35);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.pool-divisor:hover::before,
+.pool.pool-ajustando .pool-divisor::before,
+.pool-divisor:focus-visible::before {
+  background: #cfe0ff;
+  box-shadow: 0 0 10px rgba(207, 224, 255, 0.5);
+}
+.pool-divisor:focus-visible {
+  outline: 2px dashed rgba(207, 224, 255, 0.7);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+/* Mientras se arrastra el divisor, el cursor se mantiene */
+.pool.pool-ajustando {
+  cursor: col-resize;
+}
+.pool.pool-ajustando,
+.pool.pool-ajustando * {
+  cursor: col-resize !important;
+}
+
+.pool-nombre {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  min-width: 40px;
+  max-width: 100%;
+  outline: none;
+  border-radius: 6px;
+  padding: 4px 6px;
+  text-align: center;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  cursor: text;
+  transition: background 0.12s ease;
+}
+.pool-nombre:focus {
+  background: rgba(255, 255, 255, 0.12);
+}
+.pool-borrar {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  min-width: 28px;
+  min-height: 28px;
+  justify-content: center;
+  opacity: 0.85;
+  transition:
+    opacity 0.12s ease,
+    background 0.12s ease,
+    color 0.12s ease;
+}
+.pool-borrar:hover {
+  background: rgba(255, 96, 96, 0.22);
+  color: #ffd2d2;
+  opacity: 1;
+}
+.pool-cuerpo {
+  flex: 1 1 auto;
+  cursor: move;
+  touch-action: none;
+  min-width: 0;
+}
+.pool-snap {
+  position: absolute;
+  background: rgba(147, 196, 255, 0.16);
+  border: 2px dashed #93c4ff;
+  border-radius: 12px;
+  pointer-events: none;
+  z-index: 2;
+}
+.pool-snap[hidden] {
+  display: none;
+}
+
+/* ===== Modal de confirmacion ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 400;
+}
+.modal.oculto {
+  display: none;
+}
+.modal-fondo {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 10, 14, 0.6);
+  backdrop-filter: blur(2px);
+}
+.modal-caja {
+  position: relative;
+  background: #1f222b;
+  border: 1px solid #3a3e4d;
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 300px;
+  max-width: 360px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+.modal-titulo {
+  font-size: 17px;
+  margin: 0 0 6px;
+  color: #eee;
+  font-weight: 700;
+}
+.modal-detalle {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #9aa0ad;
+  margin: 0 0 16px;
+}
+.modal-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.boton-secundario {
+  background: #2c2f3a;
+  color: #eee;
+  border: 1px solid #3a3e4d;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.boton-secundario:hover {
+  background: #383d4d;
+}
+.boton-peligro {
+  background: #c0392b;
+  color: #fff;
+  border: 1px solid #a03428;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.boton-peligro:hover {
+  background: #d45242;
+}
+
+/* links: la nota de enlace muestra la URL subrayada */
+.nota-enlace .texto {
+  color: #16325e;
+}
+
+@media (max-width: 560px) {
+  .modal-caja {
+    min-width: calc(100vw - 40px);
+    max-width: none;
+  }
+}
+.conexion-tip-temporal {
+  pointer-events: none;
+}
+
+/* ===== Handles de estiramiento del pool =====
+   Solo se ven/activan cuando el pool está seleccionado (click) */
+.pool-handle {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.pool.pool-enfocado .pool-handle {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pool-handle {
+  position: absolute;
+  background: #ffffff;
+  border: 1.5px solid rgba(20, 22, 28, 0.55);
+  z-index: 3;
+  touch-action: none;
+  transition:
+    opacity 0.18s ease,
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+.pool-handle::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+}
+.pool-handle:hover {
+  background: #cfe0ff;
+  border-color: #93c4ff;
+  box-shadow: 0 2px 6px rgba(147, 196, 255, 0.4);
+}
+.pool-handle-tl {
+  top: -10px;
+  left: -10px;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  border-radius: 5px;
+}
+.pool-handle-tr {
+  top: -10px;
+  right: -10px;
+  width: 18px;
+  height: 18px;
+  cursor: nesw-resize;
+  border-radius: 5px;
+}
+.pool-handle-bl {
+  bottom: -10px;
+  left: -10px;
+  width: 18px;
+  height: 18px;
+  cursor: nesw-resize;
+  border-radius: 5px;
+}
+.pool-handle-br {
+  bottom: -10px;
+  right: -10px;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  border-radius: 5px;
+}
+.pool-handle-n {
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 12px;
+  cursor: ns-resize;
+  border-radius: 6px;
+}
+.pool-handle-s {
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 12px;
+  cursor: ns-resize;
+  border-radius: 6px;
+}
+.pool-handle-w {
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 34px;
+  cursor: ew-resize;
+  border-radius: 6px;
+}
+.pool-handle-e {
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 34px;
+  cursor: ew-resize;
+  border-radius: 6px;
+}
+
+/* ===== Fade al borrar (nota / pool) ===== */
+.nota-borrando {
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  pointer-events: none;
+}
+.pool-borrando {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+
+/* Arrastre de resize: el pool sube sobre las notas para que los tiradores
+   sean accesibles incluso si una nota está en el borde */
+.pool.pool-resizando {
+  z-index: 20;
+}
+
+/* Toast de exportacion/notificaciones (contextual, no ocupa el lienzo) */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translate(-50%, 12px);
+  background: #1f222b;
+  color: #eee;
+  border: 1px solid #3a3e4d;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  z-index: 900;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  max-width: min(90vw, 480px);
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+#toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
