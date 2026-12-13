@@ -3,7 +3,7 @@
 > Plantilla: **synthwave / pixel-art** — fondo oscuro con gradiente magenta/púrpura, cielo de puntos
 > en gradiente, neon pixel text, escenas pixel-art de ciudad/aventura (sol pixel-art, nubes, farolas,
 > pavimentos, autos). Cada slide es un fondo visual con "TV pixel-art" y texto arcade.
-> — Esta guía organiza los **11 slides** del deck; cada uno lleva un título, un layout visual
+> — Esta guía organiza los **17 slides** del deck; cada uno lleva un título, un layout visual
 > recomendado y contenido exacto para escribir.
 >
 > Nota de nombre de portada: la plantilla usa «GAME» como portada — es el branding por defecto
@@ -99,7 +99,7 @@ misiones se pueden ver en la primera habitación del primer piso — SAE.
 | 03 | Batería | Consumible de vida; < 0% → pierdes pago |
 | 04 | Máquina expendedora | Vender consumibles en el edificio |
 | 05 | Consumible (correr más) | +velocidad de movimiento |
-| 06 | Consumible (IA sin WiFi) | Asistente de IA sin conexión por un tiempo |
+| 06 | Consumible (Claude) | Asistente de IA (+2 tokens, máx 6) |
 | 07 | Cámara | Visión del rango de patrulla del profesor |
 | 08 | Escondite | Visión reducida (círculo oscuro) |
 | 09 | Profesor vigilante | Persecución al jugador (si te detectan) |
@@ -110,7 +110,7 @@ misiones se pueden ver en la primera habitación del primer piso — SAE.
 | 14 | Examen (bonus) | Segundo examen — bonificación final |
 | 15 | SAE | Área de misiones en planta 1 |
 | 16 | Reloj del instituto | Contador visible en esquina; timbre cada hora |
-| 17 | Linterna | 2-3 usos por partida; stunuea guardias y a la chica NPC |
+| 17 | Linterna | 2-3 usos por partida; stunéa guardias y a la chica NPC |
 | 18 | Sticker con audio | Hace sonar el móvil del amigo (potencialmente lo atrapas) |
 | 19 | Cable cargador | Recarga batería en puntos del mapa |
 | 20 | Booo espectador | Avisar a amigo de momento seguro (ghost follower también) |
@@ -199,20 +199,128 @@ misiones se pueden ver en la primera habitación del primer piso — SAE.
 | # | Regla |
 |---|-------|
 | 01 | **Manivela del sueño (Nivel 1)** — círculo en el móvil; mantén click para recargar; si se acaba → falla |
-| 02 | **2 exámenes** — 1 obligatorio + 1 bonus (bonus paga la bonificación final) |
+| 02 | **2 exámenes** — 1 obligatorio + 1 bonus — nota mín 13/20 para aprobar — 4 tokens Claude (máx 6 con consumible) |
 | 03 | **Móvil como vista** (primera persona FNAF); al salir → vista cenital Among Us |
 | 04 | **Nivel 3 — Skill check circular** — completar 7 computadoras → puerta principal → escape |
 | 05 | **Regla de cobro** — para recibir el pago final: tener el celular consigo, >0% de batería |
 | 06 | **Reloj del instituto** — contador visible en esquina; timbre cada hora; cierre de salidas a hora límite |
 | 07 | **Ghost follower + Booo** — los fantasmas siguen al espectador (guardias no los ven); el Booo avisa a amigo de momento seguro |
 | 08 | **Mecánica del soplón** — al ser atrapado puedes vender a un compañero; elegir a quién ("No esperaba que fueras tan soplón") |
-| 09 | **Linterna DBD** — 2-3 usos; stunuea a la chica NPC y a guardias directos |
+| 09 | **Linterna DBD** — 2-3 usos; stunéa a la chica NPC y a guardias directos |
 | 10 | **Sala de castigo** — ventanas emergentes "No haré trampa"; escribir "no trampa" 100 veces para salir (o ser rescatado) |
 | 11 | **Decisión post-examen** — apruebas limpio → quedarte a ayudar (bono +80) o salir seguro; quedarte + atrapado → 0 + castigo |
 
 ---
 
-## 10 — OUR CONTACT
+## 10 — NIVEL 1 DESCRIPCIÓN
+
+**Título:** NIVEL 1 · DESCRIPCIÓN
+**Subtítulo:** El examen FNAF 2 (exterior → aula → pago)
+**Visual:** sky gradient pixel con sol, aula con profesor y alumno (vista cenital exterior + primera persona dentro)
+**Texto:**
+
+> **Objetivo:** aprobar el examen obligatorio (nota ≥ 13/20). Si lo apruebas limpio puedes quedarte a ayudar o salir seguro (espectador). El examen bonus paga la bonificación final.
+
+**Notas — fases:**
+- **Fase A** — escenario exterior cenital (~30 s exploración para consumibles).
+- **Fase B** — examen en primera persona (móvil como vista, manivela del sueño, 10 preguntas · 3 min · 4 tokens Claude).
+- **Fase C** — decisión post-examen (quedarse + escapar con el grupo = +80; salir seguro = espectador limpio).
+- Si fallas → espectador o vía Nivel 2 (cambio de nota).
+
+---
+
+## 11 — NIVEL 1 REGLAS
+
+**Título:** NIVEL 1 · REGLAS
+**Visual:** cola de fichas de examen (papel periódico, enciclopedia abierta, móvil con barra de tokens)
+**Texto:**
+
+| # | Regla |
+|---|-------|
+| 01 | **Manivela del sueño (SOLO Nivel 1)** — círculo en el móvil; mantén click para recargar; fin → te duermes → fallas |
+| 02 | **2 exámenes** — 1 obligatorio + 1 bonus; 10 preguntas · 3 min · 4 tokens Claude (+2 con consumible = máx 6) |
+| 03 | **Nota mínima para aprobar: 13/20** (65%). Con menos → desapruebas → espectador o Nivel 2 |
+| 04 | **2 respuestas muy rápidas** → el profesor vigila tu fila desde el borde de la pantalla |
+| 05 | **EVA solo Nivel 1** — presentar idea; Nivel 2/3 responde: "Ya es demasiado tarde para el ingreso de alumnos" |
+| 06 | **Exploración ~30 s** — penalización por llegar tarde (-10%/5s, máx -50%) |
+| 07 | **Regla de cobro** — para recibir el pago final: tener el celular consigo, >0% de batería |
+
+---
+
+## 12 — NIVEL 2 DESCRIPCIÓN
+
+**Título:** NIVEL 2 · DESCRIPCIÓN
+**Subtítulo:** Infiltración nocturna — cambiare nota
+**Visual:** ciudad nocturna con ventanas iluminadas, edificio de escuela con puerta cerrada, balda de ventanas rota / ventilación + linterna
+**Texto:**
+
+> **Objetivo:** volver al instituto de noche (tras la mala nota) y cambiar la calificación en la computadora.
+
+**Notas — fases:**
+- **Fase A** — entradas creativas: salto de muro, ventana rota/techo, ventilación, artefacto de auto-salto.
+- **Fase B** — infiltración: cámaras, láseres y rondas; esconderse; acceder con minijuegos.
+- **Fase C** — 3ª captura → pierde → opción "aplicar para ser guardia" en Nivel 3. EVA expirado.
+- Monedas en salones aleatorios (piso 2+), 2-3 por partida (6$-25$).
+
+---
+
+## 13 — NIVEL 2 REGLAS
+
+**Título:** NIVEL 2 · REGLAS
+**Visual:** pantalla de computadora pixel-art con minijuego de cambio de nota + fronteras de cámaras y láseres
+**Texto:**
+
+| # | Regla |
+|---|-------|
+| 01 | **Cada jugador tiene una computadora** (ubicación aleatoria, privada) |
+| 02 | **Minijuegos** para acceder — NO flujo directo |
+| 03 | **1ª/2ª captura → confinado** (mini-modo; compañeros pueden rescatar) |
+| 04 | **3ª captura → pierde** → opción "aplicar para ser guardia" en Nivel 3 |
+| 05 | **Cámaras** visibles como mapa — caminar/agacharse para evitar ser visto |
+| 06 | **Láseres** — saltar/evadir o desactivar con habilidad |
+| 07 | **Stun incapacitador** — incapacita al guardia 5-10 s (2-3 usos) |
+| 08 | **EVA expirado** — misma frase que Nivel 1/3 |
+
+---
+
+## 14 — NIVEL 3 DESCRIPCIÓN
+
+**Título:** NIVEL 3 · DESCRIPCIÓN
+**Subtítulo:** Escape final estilo Dead by Daylight
+**Visual:** oscuridad + láseres rojos en el fondo, computadora central, puertas cerradas (puerta principal abierta al final)
+**Texto:**
+
+> **Objetivo:** al salir de sistemas, tocar un láser → cierre de emergencia → completar **7 computadoras** con skill check circular → la puerta principal se abre → escapar.
+
+**Notas — fases:**
+- **Fase A** — enemigos: guardia de la puerta + guardias de seguridad (patrullan, persiguen, buscan).
+- **Fase B** — skill check circular estilo DBD; ~6 s por computadora → 1/7.
+- **Fase C** — 1ª/2ª captura → mini-ronda (compañeros pueden rescatar); 3ª → derrota definitiva → espectador.
+- **Skin del guardia** — personalizable con cosmetics; estudiantes pueden saber quién es el guardia.
+- **Los guardias no ven espectadores fantasmas.**
+
+---
+
+## 15 — NIVEL 3 REGLAS
+
+**Título:** NIVEL 3 · REGLAS
+**Visual:** reloj circular estilo DBD + puerta principal cerrada/abierta (frontera de escape)
+**Texto:**
+
+| # | Regla |
+|---|-------|
+| 01 | **7 computadoras** — completar las 7 abre la puerta principal |
+| 02 | **Skill check circular DBD-style** — barra llena en ~6 s → computadora lista |
+| 03 | **Cerrar de emergencia** — al salir de sistemas, tocar láser → láseres activos + salidas cierran |
+| 04 | **1ª/2ª captura → mini-ronda** — compañeros pueden rescatar |
+| 05 | **3ª captura → derrota definitiva** → espectador |
+| 06 | **Manivela del sueño NO aplica** (solo Nivel 1) |
+| 07 | **Skin del guardia PERSONALIZABLE** — estudiantes distinguen quién es el guardia |
+| 08 | **Linterna DBD** — 2-3 usos; stunéa chica NPC + guardias directos |
+
+---
+
+## 16 — OUR CONTACT
 
 **Título:** OUR CONTACT
 **Visual:** fondo con edificio/tienda, farol, cielo de puntos
@@ -224,7 +332,7 @@ misiones se pueden ver en la primera habitación del primer piso — SAE.
 
 ---
 
-## 11 — THANK YOU
+## 17 — THANK YOU
 
 **Título:** THANK YOU
 **Visual:** fondo con edificios varios, sol al atardecer, nubes rosa
@@ -241,6 +349,6 @@ misiones se pueden ver en la primera habitación del primer piso — SAE.
 
 - Posibles nombres: la etiqueta final la decide el grupo
 - El deck final (por slides en Canva / PowerPoint) se importa a Canva desde
-  estos 11 slides y se ajusta en cada agente de diseño
+  estos 17 slides (3 niveles × 2 diapositivas + el deck completo) y se ajusta en cada agente de diseño
 - NPC IA no es obligatorio en Nivel 1 — solo la nota del jugador
 - Contenidos específicos se actualizan a medida que los slides se construyen

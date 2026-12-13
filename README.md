@@ -69,7 +69,8 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 ### El examen
 
 - 2 exámenes: 1 **obligatorio** + 1 **bonus** (bonus paga la bonificación final).
-- **10 preguntas · 3 minutos · 4 tokens de IA (Claude)** (+4 con consumible, máx 8).
+- **10 preguntas · 3 minutos · 4 tokens de IA (Claude)** (+2 con consumible Claude, máx 6).
+- **Nota mínima para aprobar: 13/20** (65%). Con menos → desapruebas → espectador o Nivel 2.
 - **Problemas muy difíciles tipo admisión** — forzar el riesgo de copiar.
 - **Si resuelves 2 muy rápido → el profesor vigila tu fila desde el borde de la pantalla** (aumenta la presión).
 - **NPC Guillermo** justo detrás del jugador — frases graciosas + a veces te gira la respuesta.
@@ -89,11 +90,11 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 
 ## Decisión tras el examen
 
-- **Si apruebas limpio:**
-  - **Salir seguro** (pasar a spectator).
+- **Si apruebas limpio** (nota ≥ 13/20 en el examen obligatorio):
+  - **Salir seguro** (pasar a espectar).
   - **Quedarse a ayudar** al grupo — escapar con el grupo te da **bono extra** (+80).
 - **Si te quedas y te atrapan → te ponen 0 y vas a castigo** (escritos "no trampa" 100 veces).
-- Si desapruebas → espectador.
+- Si **desapruebas** (nota < 13/20) → espectador. Única vía de recuperar nota: **Nivel 2** → cambio de calificación.
 
 ---
 
@@ -158,7 +159,7 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 
 - **Falsa distracción** — simulan pasar de largo y regresan rápido a abrir el escondite.
 - **Respuesta a falsas alarmas (láser)** — activar un láser a propósito → revisan los escondites.
-- **Rastreo del Wi-Fi** — más consultas/envios de IA = llegan más rápido.
+- **Oído resonante** — escuchan ruidos de celulares y puertas; cuanta más fuerte sea el sonido, más rápido llegan.
 
 ---
 
@@ -171,11 +172,12 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 
 ---
 
-## IA y Wi-Fi del instituto
+## IA del instituto — tokens, no conectividad
 
-- **Usar la IA del celular en el examen alerta a los de sistemas** por el uso de red.
-- **Mientras más consultas o envías respuestas, más rápido llegan a buscarte.**
-- **Pedir respuestas 1 a 1 a un compañero por chat privado** — alternativa sigilosa.
+- **El problema con la IA son los tokens** — recibirás **4 tokens** (más **2** con el consumible Claude, máx 6).
+- **Estar conectado a internet NO es un problema** — sin depender de la red se llega tarde de todos modos.
+- **Pedir respuestas 1 a 1 a un compañero por chat privado** — alternativa sigilosa a los tokens de IA.
+- **Si ya gastaste tus tokens** — el examen sigue siendo difícil; no hay atajo.
 
 ---
 

@@ -34,9 +34,10 @@ la trampa de usar el móvil.
 ## 3. Qué se quiere lograr
 
 - **FASE 1 — Nivel 1 (El examen — FNAF 2):** examen obligatorio + bonus (10 preguntas
-  c/ú, hard admission-style, 4 tokens Claude) — manivela del sueño (circulo click-to-
-  recharge) — EVA (solo Nivel 1). 2 respuestas muy rápidas → el profesor vigila tu fila
-  desde el borde de la pantalla.
+  c/ú, hard admission-style, 4 tokens Claude, +2 con consumible = máx 6) — manivela
+  del sueño (círculo click-to-recharge) — EVA (solo Nivel 1). Nota mínima para aprobar:
+  **13/20**. 2 respuestas muy rápidas → el profesor vigila tu fila desde el borde
+  de la pantalla.
 - **Decisión tras el examen:** apruebas limpio → quedarte a ayudar (bono +80) o salir
   seguro. Quedarte + atrapado → 0 pts + sala de castigo.
 - **FASE 2 — Nivel 2 (Infiltración nocturna):** volver al instituto tras mala nota para
@@ -98,7 +99,7 @@ Punto clave: **el juego arranca en el menú y opcionalmente entra al lobby**.
 - **Tienda + habilidades pasivas:** accesorios, ropa (descuidada por defecto),
   habilidades pasivas — todo comprable.
 - **Espectador** con mascota visible que indica quién te mira.
-- **Consumibles pocos y ocultos** (correr más, IA sin WiFi por un tiempo).
+- **Consumibles pocos y ocultos** (correr más, Claude +2 tokens).
 - **Modo solo:** Guillermo (siempre — obligatorio) + Makyo + Xiomara + Erick.
   En Nivel 1 no importa la IA de estos NPCs — solo la nota del jugador.
 - **5 personajes = 4 jugadores (slots 1-4) + 1 NPC Guillermo (slot 5, obligatorio)** —
@@ -123,8 +124,8 @@ Punto clave: **el juego arranca en el menú y opcionalmente entra al lobby**.
 - **Mecánica del soplón:** posibilidad de ser ofrecido para delatar a un compañero al
   ser atrapado; elegir a quién vender ("No esperaba que fueras tan soplón"); tu amigo
   cambia de escondite → el enemigo patrulla cerca.
-- **IA y Wi-Fi del instituto:** usar la IA en el examen alerta a sistemas; más consultas
-  = llegan más rápido; alternativa: pedir respuestas 1 a 1 por chat privado.
+- **IA y chat privado:** Claude — solo dispones de tokens (4, +2 con consumible = máx 6);
+  sin conexión Wi-Fi no es un problema. Alternativa: pedir respuestas 1 a 1 por chat privado.
 - **Sonido vs. vibración y troleos:** modo sonido = notificaciones abajo-derecha + sonido;
   modo vibración = sin ventana + sin sonido; stickers con audio para atrapar a un amigo.
 - **Alertas trampa y distracciones:** mensajes falsos con contexto ("Puertas del
@@ -163,13 +164,14 @@ de juego — menú → lobby → exploración → examen → pago → lobby.
 - Todos aparecen **fuera del instituto**, en **vista cenital**.
 - Hay que caminar hasta el **salón de examen** (aleatorio, misma para todos).
 - Exploración de consumibles secretos — **~30 segundos** antes del examen
-  (poco — casi nada; lo más común es el consumible Claude +4 tokens IA).
+  (poco — casi nada; lo más común es el consumible Claude +2 tokens IA).
 - Si llegas tarde → se reducen los puntos (**-10% por 5 s tarde, máx -50%**).
 
 ### Fase B — Examen en primera persona (FNAF 2)
 
 - **2 exámenes:** 1 obligatorio + 1 bonus (el bonus paga la bonificación final).
-- **10 preguntas** · **3 minutos** · **4 tokens de IA** (Claude) por defecto.
+- **10 preguntas** · **3 minutos** · **4 tokens de IA** (Claude) por defecto (+2 con consumible = máx 6).
+- **Nota mínima para aprobar: 13/20** (65%). Con menos → desapruebas.
 - **Problemas muy difíciles tipo admisión** — forzar el riesgo de copiar.
 - Si resolvés 2 preguntas muy rápido → **el profesor vigila tu fila desde el borde de la pantalla**.
 - **Vista primera persona** cuando estás **sentado** en el aula.
@@ -227,7 +229,8 @@ de juego — menú → lobby → exploración → examen → pago → lobby.
 | Penalización por llegar tarde   | -10% por 5 s (máx -50%) |
 | Tiempo por examen               | 3 minutos         |
 | Preguntas por examen            | 10                |
-| Tokens de IA                    | 4 (máx. 8 con Claude consumible) |
+| Tokens de IA                    | 4 (máx. 6 con Claude consumible) |
+| Nota mínima para aprobar          | 13/20                  |
 | Batería por pregunta            | 2%                |
 | Consumibles máx. por partida    | 2                 |
 | Máx. jugadores                  | 4                 |
@@ -246,7 +249,7 @@ de juego — menú → lobby → exploración → examen → pago → lobby.
 - EVA expirado (vuelve en Nivel 1 únicamente)
 - Sala de castigo / castigation (solo Nivel 3)
 - Nivel 3 sala de castigo (solo Nivel 1 y 3)
-- Ghost follower / Booo / WiFi / soplón (Nivel 2+)
+- Ghost follower / Booo / soplón (Nivel 2+)
 
 ### Checklist Nivel 1
 
@@ -256,7 +259,7 @@ de juego — menú → lobby → exploración → examen → pago → lobby.
 - [ ] Penalización por llegar tarde (-10% / 5 s, máx -50%)
 - [ ] Primera persona al sentarse (móvil como vista)
 - [ ] Manivela del sueño (círculo que se recarga con click; vignette)
-- [ ] Examen obligatorio + bonus (10 preguntas + 4 tokens de IA/Claude)
+- [ ] Examen obligatorio + bonus (10 preguntas + 4 tokens de IA/Claude, máx 6; nota mín 13/20)
 - [ ] Guillermo — frases graciosas + respuesta a veces
 - [ ] Penalización de examen por retraso
 - [ ] EVA — solo Nivel 1 (app de idea; expira en Nivel 2/3)

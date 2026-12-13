@@ -76,11 +76,12 @@ Tecnología_ — nombre ficticio).
   - Si el círculo se acaba → **te duermes** → fallas.
   - La pantalla **se oscurece progresivamente en los bordes** (vignette).
 - **2 exámenes:** 1 obligatorio + 1 bonus (bonus paga la bonificación final).
-- **Cada examen: 10 preguntas · 3 minutos · 4 tokens de IA (Claude)** (con consumible Claude: +4, máx 8).
+- **Cada examen: 10 preguntas · 3 minutos · 4 tokens de IA (Claude)** (con consumible Claude: +2, máx 6).
+- **Nota mínima para aprobar: 13/20** (65%). Con menos → desapruebas → espectador o Nivel 2.
 - **Problemas muy difíciles tipo admisión** — forzar el riesgo de copiar.
 - **Si resuelves 2 muy rápido → el profesor vigila tu fila desde el borde de la pantalla.**
 - **NPC Guillermo** justo detrás del jugador: dice **frases graciosas** y a veces **gira la respuesta**.
-- **AI = Claude** siempre que usemos IA en el juego.
+- **AI = Claude** siempre que usemos IA en el juego — el límite es los tokens, no la conexión.
 
 ### 5.3 EVA — app de idea (solo Nivel 1)
 
@@ -96,9 +97,10 @@ Tecnología_ — nombre ficticio).
 | Penalización por llegar tarde      | **-10% por 5 s**   | Tope **-50%** en los puntos del examen |
 | Tiempo por examen                 | **3 minutos**     | Configurable                        |
 | Preguntas por examen             | **10**            | 4 tokens de IA inicialmente         |
-| Tokens de IA (Claude)             | **4**             | Con consumible Claude: +4 (máx 8)   |
+| Tokens de IA (Claude)             | **4**             | Con consumible Claude: +2 (máx 6)   |
+| Nota mínima para aprobar         | **13/20**          | Bonus examen → bonificación final   |
 | Batería por pregunta de IA        | **2%**            | Configurable                        |
-| Consumibles máximo por partida    | **2**             | Claude (+4 tokens) y / o IA sin WiFi (30 s) |
+| Consumibles máximo por partida    | **2**             | Claude (+2 tokens) y / o Correr más |
 | Máx. jugadores                  | **4**             | Solo = 1 + NPCs                     |
 | Dinero inicial                   | **100**           | +50 por ronda/mano                  |
 | Monedas en Nivel 1               | **0-1**           | Casi nada (la exploración exterior trae consumibles, no monedas masivas) |
@@ -107,11 +109,11 @@ Tecnología_ — nombre ficticio).
 
 ## 6. Decisión tras el examen (nuevo — tras Fase 1)
 
-- **Si apruebas limpio:**
+- **Si apruebas limpio** (nota ≥ 13/20 en el examen obligatorio):
   - Opción A — **salir seguro** (pasar a espectar).
-  - Opción B — **quedarse a ayudar** al grupo. Saldando con el grupo = **bono extra de dinero**.
-- **Si te quedas y te atrapan → te ponen 0 y vas a castigo** (la sala de castigo ver § 18).
-- Si desapruebas → espectador.
+  - Opción B — **quedarse a ayudar** al grupo. Saldando con el grupo = **bono extra de dinero** (+80).
+- **Si te quedas y te atrapan → te ponen 0 y vas a castigo** (la sala de castigo § 18).
+- Si **desapruebas** (nota < 13/20) → espectador. Única vía de recuperar nota: **Nivel 2** (cambio de calificación).
 
 ---
 
@@ -260,8 +262,8 @@ Tecnología_ — nombre ficticio).
 - **Falsa distracción:** simulan pasar de largo y regresan rápido a abrir el escondite.
 - **Respuesta a falsas alarmas (láser):** si activas un láser a propósito para
   distraer, el guardia revisará **los escondites** a fondo.
-- **Rastreo del Wi-Fi:** los enemigos pueden rastrear Wi-Fi si abusas de la IA
-  o escuchan ruidos de celulares y puertas — más consultas = llegan más rápido.
+- **Oído resonante:** escuchan ruidos de celulares y puertas — cuanto más fuerte
+  o lejano esté el sonido, más lento llegan. Falsa conexión Wi-Fi no es un factor.
 
 ---
 
@@ -275,12 +277,16 @@ Tecnología_ — nombre ficticio).
 
 ---
 
-## 14. IA y Wi-Fi del instituto
+## 14. IA del instituto — tokens, no conectividad
 
-- **Usar la IA del celular en el examen alerta a los de sistemas** por el uso de red.
-- **Mientras más consultas o envías respuestas, más rápido llegan a buscarte.**
-- **Puedes pedir respuestas 1 a 1 a un compañero por chat privado** en vez de usar IA —
-  alternativa válida y más sigilosa.
+- **El problema con la IA es solo los tokens** — recibirás **4 tokens** (más **2** con el
+  consumible Claude, máx 6), uno por pregunta — como máximo 4 preguntas con IA,
+  6 con el consumible.
+- **Estar conectado a internet NO es un problema** — la alerta de sistemas NO depende
+  de la red. Si tienes Wi-Fi o señal, el examen sigue siendo igual de difícil.
+- **Pedir respuestas 1 a 1 a un compañero por chat privado** — alternativa sigilosa
+  a gastar tokens (sin depender de red ni de la IA).
+- **Si ya gastaste tus tokens** — el examen sigue siendo difícil; no hay atajo.
 
 ---
 
@@ -416,7 +422,7 @@ quién es el móvil / el mensaje / el avatar / la posición:
 
 ### Apps del móvil
 
-- **Claude** — asistente de IA; consume batería (4 tokens / partida; consumible: +4, máx 8).
+- **Claude** — asistente de IA; consume batería (4 tokens / partida; consumible: +2, máx 6).
 - **EVA** (solo Nivel 1) — presentar tu idea. Nivel 2/3: *"Ya es demasiado tarde para el ingreso de alumnos"*.
 - **Nope** — app de pago (parodia de Yape/Plín). Depósito TRABAJO + envío a compañeros.
 - **Mensajería privada (1 a 1):** sin chat grupal.
@@ -490,7 +496,8 @@ quién es el móvil / el mensaje / el avatar / la posición:
 | Penalización por llegar tarde      | -10% por 5 s (máx -50%) |
 | Tiempo por examen                  | 3 min             |
 | Preguntas por examen               | 10                |
-| Tokens de IA (Claude)              | 4 (máx 8 con consumible) |
+| Tokens de IA (Claude)              | 4 (máx 6 con consumible) |
+| Nota mínima para aprobar            | 13/20              |
 | Batería por pregunta de IA         | 2%                |
 | Consumibles máx. por partida       | 2                 |
 | Máx. jugadores                    | 4                 |
