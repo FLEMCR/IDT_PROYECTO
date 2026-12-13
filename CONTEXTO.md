@@ -10,8 +10,8 @@
 ## 1. Qué es
 
 **El Sustitutorio** — un juego de terror escolar 2D (sigilo + supervivencia +
-terror escolar) en la institución **IDT** (*Institución de Desarrollo y
-Tecnología* — nombre ficticio).
+terror escolar) en la institución **IDT** (_Institución de Desarrollo y
+Tecnología_ — nombre ficticio).
 
 - **Platino:** PC (Win/Mac/Linux)
 - **Motor:** Godot 4.8 (2D, GL Compatibility)
@@ -23,14 +23,14 @@ Tecnología* — nombre ficticio).
 
 ## 2. Visión general
 
-| Aspecto | Detalle |
-|---------|---------|
-| Nombre | IDT / El Sustitutorio |
-| Género | Terror escolar 2D + sigilo + supervivencia |
-| Vista | Nivel 1 en **primera persona FNAF** → **vista cenital** (Among Us) → vista **lateral** en ciertas situaciones |
-| Jugadores | Solo (1 + NPCs) · Multiplayer hasta 4 |
-| Plataforma | PC (Win/Mac/Linux) |
-| Stack | Godot 4.8 · Git/GitHub · Krita/GIMP · Audacity · itch.io |
+| Aspecto    | Detalle                                                                                                       |
+| ---------- | ------------------------------------------------------------------------------------------------------------- |
+| Nombre     | IDT / El Sustitutorio                                                                                         |
+| Género     | Terror escolar 2D + sigilo + supervivencia                                                                    |
+| Vista      | Nivel 1 en **primera persona FNAF** → **vista cenital** (Among Us) → vista **lateral** en ciertas situaciones |
+| Jugadores  | Solo (1 + NPCs) · Multiplayer hasta 4                                                                         |
+| Plataforma | PC (Win/Mac/Linux)                                                                                            |
+| Stack      | Godot 4.8 · Git/GitHub · Krita/GIMP · Audacity · itch.io                                                      |
 
 **Stack tecnológico (100% gratuito):**
 
@@ -112,12 +112,12 @@ Tecnología* — nombre ficticio).
 
 Al jugar **solo** (1 jugador + NPCs), aparecen:
 
-| NPC | Personalidad |
-|-----|--------------|
+| NPC                     | Personalidad                                                       |
+| ----------------------- | ------------------------------------------------------------------ |
 | **Guillermo** (siempre) | En el examen dice frases graciosas y a veces te gira la respuesta. |
-| **Makyo** | Se nota que no sabe. |
-| **Xiomara** | Alterada / agitada. |
-| **Erick** | Durmiendo. |
+| **Makyo**               | Se nota que no sabe.                                               |
+| **Xiomara**             | Alterada / agitada.                                                |
+| **Erick**               | Durmiendo.                                                         |
 
 > **En Nivel 1 no importa la IA de estos NPCs ni sus notas** — solo le importa la nota del jugador.
 
@@ -146,24 +146,29 @@ Items típicos de tienda: gorras, mochilas, fundas de móvil, colores de interfa
 ## 11. Mecánicas principales
 
 ### Movimiento, ruido y disfraces
+
 - **Sigilo vs. velocidad:** caminar o agachado minimiza ruido; correr genera ondas sonoras y alerta a enemigos cercanos.
 - **Plataformas:** altura, obstáculos y saltos para evadir láseres u ganar ventaja.
 - **Disfraz (Hitman):** bata de profesor o uniforme de conserje permite pasar frente a un enemigo **una sola vez**.
 
 ### Escondites y agitación
+
 - **Visión reducida:** al ocultarse, la pantalla se oscurece dejando solo un círculo central difuminado.
 - **Respiración y agitación:** si un enemigo pasa cerca, mecánica de equilibrio. Si corriste antes, entras agitado — más inestabilidad.
 
 ### Inteligencia artificial de enemigos
+
 - **Falsa distracción:** simulan pasar de largo y regresan a abrir el escondite.
 - **Respuesta a falsas alarmas:** si un láser alerta a un guardia, este acudirá pero **revisará exhaustivamente los escondites**.
 - **Rastreo de red:** el personal monitorea la red; el uso excesivo de herramientas en red alerta su posición.
 
 ### Delación ("El Soplón")
+
 - **Negociación al ser capturado:** al ser atrapado, se te ofrecen libertad a cambio de información.
 - **Búsqueda dinámica:** si el jugador delatado permanece en su sitio, es encontrado; si cambia de ubicación, el enemigo patrulla agresivamente.
 
 ### Reloj y eventos aleatorios
+
 - **Contador de tiempo** (mañana → noche).
 - **Timbres y rondas:** timbre cada hora en punto (día de examen); de noche activa rondas de limpieza/revisión.
 - **Eventos aleatorios:** apagones repentinos (linterna del móvil), objetos tirables, líquidos para resbalar, reubicación aleatoria de objetivos.
@@ -189,11 +194,11 @@ Items típicos de tienda: gorras, mochilas, fundas de móvil, colores de interfa
 ## 13. Roles, castigo y espectador
 
 - **Roles secretos por partida** (misiones secundarias ocultas):
-  - *El Becado:* aprobar el examen **sin utilizar la IA** una sola vez.
-  - *El Hacktivista:* robar un pendrive de la sala de sistemas.
-  - *(Abierto a expansión de roles).*
-- **Sala de castigo:** al ser atrapado, ventanas emergentes aleatorias con *"No haré trampa"*. Si llenan la pantalla, debe escribir *"no trampa"* 100 veces para salir, a menos que un compañero lo rescate.
-- **Modo espectador ("Booo"):** ver sin el filtro oscuro de los escondites; emiten un sonido *"Booo"* para advertir.
+  - _El Becado:_ aprobar el examen **sin utilizar la IA** una sola vez.
+  - _El Hacktivista:_ robar un pendrive de la sala de sistemas.
+  - _(Abierto a expansión de roles)._
+- **Sala de castigo:** al ser atrapado, ventanas emergentes aleatorias con _"No haré trampa"_. Si llenan la pantalla, debe escribir _"no trampa"_ 100 veces para salir, a menos que un compañero lo rescate.
+- **Modo espectador ("Booo"):** ver sin el filtro oscuro de los escondites; emiten un sonido _"Booo"_ para advertir.
 - **Economía, regla de cobro y cosméticos:**
   - Al superar la partida se recibe el pago del trabajo de medio tiempo.
   - **Regla crítica del celular:** para recibir el pago, el jugador debe **tener su propio móvil consigo y con batería >0%**.
@@ -231,73 +236,18 @@ Items típicos de tienda: gorras, mochilas, fundas de móvil, colores de interfa
 
 ---
 
-## 16. Stato actual del MVP
-
-> ⚠️ **El MVP no arranca todavía.** El `run/main_scene` en
-> `tests/proyecto_prueba_G/project.godot` apunta a `scenes/main.tscn` — que es
-> **un stub vacío** de 3 líneas.
->
-> La **escena real con sprites** está en `scenes/mvp.tscn` (tracked en git).
-> `tests/proyecto_prueba_G/sprites/` tiene los 4 assets pixel-art (background,
-> player, teacher, goal) — tracked en git. Los scripts
-> (`game.gd`/`player.gd`/`teacher.gd`) funcionan pero **sin economía ni
-> nombre** — pendiente.
->
-> **Decisión del equipo:** apuntar `main_scene` a `mvp.tscn` o reconstruir
-> `main.tscn` con los sprites. Requiere OK del equipo antes de tocar.
-
-**Controles MVP:** `WASD`/flechas · `ESPACIO` (mantener) = usar el móvil · `R` = reiniciar. Meta: llegar al cuadrado **verde** sin que el profesor **rojo** te toque.
-
----
-
-## 17. Scrum y hoja de ruta
-
-**Sprint = 1 semana.** Planning (lunes) → Daily (15–20 min) → Review + Retro (viernes).
-**Done** = funciona en Godot, se ve en pantalla y no rompió nada.
-
-| Sprint | Objetivo | Entregable |
-| ------ | -------- | ---------- |
-| **1** | Base + MVP corriente — ya hechos | Ambos proyectos en Godot 4.8 |
-| **2** | Nivel 1 FNAF (móvil + manivela) | Prototipo FNAF |
-| **3** | 2 exámenes (obligatorio + bonus) + Guillermo | Prototipo exámenes |
-| **4** | Vista cenital tras el examen + salón básico | MVP v0.2 |
-| **5** | Multijugador Host/Cliente (`ENetMultiplayerPeer`) | MVP v0.3 |
-| **6** | Monedas + máquinas expendedoras + SAE | MVP v0.4 |
-| **7** | Tienda + app de pago "Ape" | MVP v0.5 |
-| **8** | Pulido, balance, sonidos, locura | MVP v1.0 |
-
-### Hoja de ruta
-
-1. **Fase 1 — Nivel 1 (FNAF + 2 exámenes + Guillermo):** menú/lobby → examen FNAF → vista cenital → edificio.
-2. **Fase 2 — Sistemas centrales:** multiplayer, móvil/batería, monedas + máquinas expendedoras, SAE, lobby.
-3. **Fase 3 — Contenido y pulido:** salón de administración, misiones Among Us, tienda, espectador, balanceo.
-
----
-
 ## 18. Roles del equipo — quién hace qué
 
 > ⚠️ **Pendiente:** rellenar los nombres de cada compañero antes de empezar.
 
-| Rol | Quién (nombre) | Responsabilidad |
-|-----|----------------|-----------------|
-| Diseño / Narrativa | ____ | Historia, estructura de niveles, diálogos, personajes (Guillermo, Makyo, Xiomara, Erick) |
-| Código / Godot | ____ | Nivel 1 (FNAF + manivela), vista cenital, escenas, economía, monedas |
-| Arte | ____ | Sprites pixel-art (background, player, teacher, goal), UI/menu, icons |
-| Audio | ____ | Sonido del examen, ambiente, música, recordatorio de celular |
-| Diseño UI / Menú | ____ | Menú Among Us, lobby, tienda, HUD (dinero + deuda) |
-| Docs / Marketing | ____ | README, CONTEXTO, CANVA, redes, screenshots, itch.io |
-
----
-
-## 19. Convenciones de trabajo
-
-- **Branch principal:** `main` (protegida — cambios solo por PR o con OK).
-- **Branches de feature** por sprint/tarea: `feature/nivel-1`, `feature/menu`, ...
-- **Sprints semanales** — planning lunes, daily 15-20 min, review + retro viernes.
-- **PR review por pares** — nada se mergea sin 1 persona mirándote.
-- **MVP = read-only** hasta que el equipo decida cambiarlo (no tocar `tests/proyecto_prueba_G/` sin OK).
-- **Nada de assets pesados** sin antes optimizarlos (`.gitignore` cubre `.godot/`).
-- **No se toca el tablero web** (`NOTOCAR/`) ni las decisiones de diseño sin preguntar al equipo.
+| Rol                | Quién (nombre) | Responsabilidad                                                                          |
+| ------------------ | -------------- | ---------------------------------------------------------------------------------------- |
+| Diseño / Narrativa | \_\_\_\_       | Historia, estructura de niveles, diálogos, personajes (Guillermo, Makyo, Xiomara, Erick) |
+| Código / Godot     | \_\_\_\_       | Nivel 1 (FNAF + manivela), vista cenital, escenas, economía, monedas                     |
+| Arte               | \_\_\_\_       | Sprites pixel-art (background, player, teacher, goal), UI/menu, icons                    |
+| Audio              | \_\_\_\_       | Sonido del examen, ambiente, música, recordatorio de celular                             |
+| Diseño UI / Menú   | \_\_\_\_       | Menú Among Us, lobby, tienda, HUD (dinero + deuda)                                       |
+| Docs / Marketing   | \_\_\_\_       | README, CONTEXTO, CANVA, redes, screenshots, itch.io                                     |
 
 ---
 
@@ -311,9 +261,3 @@ Items típicos de tienda: gorras, mochilas, fundas de móvil, colores de interfa
 - Máximo de jugadores = **4** (confirmado 2026-12).
 
 ---
-
-## ¿Cómo usar este documento con la IA?
-
-1. Copia este bloque (o todo este documento) y pásalo a la IA antes de empezar el sprint.
-2. La IA ya entiende el proyecto, el estado, las convenciones y los roles → ayuda a avanzar código, escenas, arte, documentos y misiones.
-3. Si te preguntan "¿cómo va el proyecto?", la respuesta corta es este bloque.
