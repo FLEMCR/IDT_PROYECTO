@@ -149,15 +149,17 @@ misiones se pueden ver en la primera habitación del primer piso — SAE.
 | 03 | **Xiomara** (slot 3) | 🟦 azul | Alterada / agitada |
 | 04 | **Erick** (slot 4) | 🟩 verde | Durmiendo |
 | 05 | **Guillermo** (slot 5, obligatorio NPC) | 🟪 morado | En el examen — siempre; frases graciosas + respuesta a veces |
-| — | **Claude** (mascota del móvil) | 🟨 amarillo | Mascota decorativa — siempre presente |
 
 > **Nota:** 4 jugadores (slots 1-4) + 1 NPC Guillermo obligatorio (slot 5) = **5 personajes**.
 > Cada personaje tiene un **color individual** que ayuda con la mecánica de
 > **saber quién es el móvil / el mensaje / el avatar / la barra** (la interfaz y la
-> pantalla del móvil se usan para identificar a cada uno). Claude es la mascot
-> decorativa del móvil (AI) — se queda en 🟨 amarillo y no compite con los slots.
-> En Nivel 1 la IA de estos NPCs no importa — solo le importa la **nota del
-> jugador**. Guillermo es el único que aparece en el examen (y siempre).
+> pantalla del móvil se usan para identificar a cada uno). En Nivel 1 la IA de estos
+> NPCs no importa — solo le importa la **nota del jugador**. Guillermo es el único
+> que aparece en el examen (y siempre).
+>
+> **Mascota:** la mascota **NO es un personaje** — es un **item de tienda** que se
+> compra con dinero/monedas. Default = Claude (🟨 amarillo); puede ser otra cosa
+> (perro, gato, etc.).
 
 ---
 
@@ -176,7 +178,7 @@ misiones se pueden ver en la primera habitación del primer piso — SAE.
 - Plataforma: PC (Win/Mac/Linux)
 - Motor: Godot 4.8
 - Jugadores: solo (1+NPC) · multiplayer, máx 4
-- Mascota: **Claude** · Tokens IA: 4 de 10
+- Mascota: item de tienda (Claude por defecto) · Tokens IA: 4 de 10
 - Tono: escolar / silencioso / tenso
 
 ---

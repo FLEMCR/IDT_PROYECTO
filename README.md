@@ -99,7 +99,7 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
   el móvil; se pueden ver las direcciones/movimientos de todos.
 - **Cada examen:** 10 preguntas · 4 tokens de IA (Claude).
 - **Tokens de IA** = 4 de 10 (por partida). Los consumibles Claude **aumentan** los tokens.
-- **AI = Claude** siempre que usemos IA en el juego — la mascota es **Claude**.
+- **AI = Claude** siempre que usemos IA en el juego — la **mascota** (item de tienda, default Claude) es la mascot del móvil.
 - Internet es implícito — no hay indicador "conectado a internet" — las apps en
   el móvil funcionan siempre.
 - **EVA** (solo Nivel 1) — la app del móvil donde presentas tu idea. En Nivel 2/3,
@@ -246,11 +246,10 @@ móvil, los mensajes y el HUD usan el color del personaje):
 | **3** | 🟦 azul | Xiomara (+ bot) | Slot 3 — bot o multiplayer |
 | **4** | 🟩 verde | Erick (+ bot) | Slot 4 — bot o multiplayer |
 | **5** | 🟪 morado | **Guillermo** (obligatorio NPC) | Slot 5 — siempre presente |
-| — | 🟨 amarillo | **Claude** (mascota del móvil) | Mascota decorativa, no compite con slots |
 
 - **Solo mode:** el humano es Player 1 (🟠 naranja); Makyo/Xiomara/Erick ocupan slots 2/3/4.
 - **Multiplayer:** los 4 slots humanos se asignan automáticamente en orden (1-4).
-- **Mascota Claude:** 🟨 amarillo — mascot decorativa; no compite con los slots.
+- La **mascota** NO es un personaje — es un item de tienda (ver § Tienda).
 
 > **En Nivel 1 no importa la IA de estos NPCs ni sus notas** — solo le importa la nota del jugador.
 
@@ -267,9 +266,10 @@ Estilo **Among Us**:
 
 ## Tienda y personalización
 
-- **Tienda** (comprar con dinero): accesorios, ropa, **habilidades pasivas**.
+- **Tienda** (comprar con dinero): accesorios, ropa, **habilidades pasivas** y **mascota**.
+- **Mascota:** item de tienda — **default = Claude** (🟨 amarillo); puede ser otra cosa (perro, gato, etc.). Se compra con dinero/monedas.
 - **Ropa por defecto = descuidada:** el look "normal" es descuidado; vas obligado a usarla.
-- **Mascota/fantasma de espectador = Claude:** al lado, visible (🟨 amarillo); te indica cuándo alguien te está mirando. Decorable con accesorios en tienda.
+- **Mascota/fantasma de espectador (item de tienda):** visible al lado; te indica cuándo alguien te está mirando. **Default = Claude** (🟨 amarillo); otras opciones: perro, gato, etc. — decorable con accesorios.
 
 ---
 
@@ -308,7 +308,7 @@ Estilo **Among Us**:
 > Nombres de aplicaciones ficticias propios ("Instachat", "EstudIA") para evitar conflictos de marca.
 
 - **Internet es implícito** — no necesitamos un indicador; las apps en el móvil funcionan siempre.
-- **IA = Claude** — siempre que usemos IA en el juego, se basa en Claude (o equivalente); la mascota en pantalla es **Claude**.
+- **IA = Claude** — siempre que usemos IA en el juego, se basa en Claude (o equivalente).
 - **Apps del móvil:**
   - **Claude** (asistente de IA) — para resolver preguntas en el examen; consume batería.
   - **EVA** (solo Nivel 1) — presentas tu idea. Nivel 2/3: *"Ya es demasiado tarde para el ingreso de alumnos"*.

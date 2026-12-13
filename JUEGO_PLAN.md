@@ -120,8 +120,7 @@ Punto clave: **el juego arranca en el menú y opcionalmente entra al lobby**.
   En Nivel 1 no importa la IA de estos NPCs — solo la nota del jugador.
 - **5 personajes = 4 jugadores (slots 1-4) + 1 NPC Guillermo (slot 5, obligatorio)** —
   cada slot tiene un color único: slot 1 🟠 naranja, slot 2 🩷 rosa, slot 3 🟦 azul,
-  slot 4 🟩 verde, slot 5 (Guillermo) 🟪 morado. Claude (mascota) = 🟨 amarillo decorativo.
-  Los colores ayudan con la mecánica: saber quién es el móvil, el mensaje, el avatar.
+  slot 4 🟩 verde, slot 5 (Guillermo) 🟪 morado. Los colores ayudan con la mecánica: saber quién es el móvil, el mensaje, el avatar.
 - **Monedas** en salones aleatorios (piso 2+, valor aleatorio 6$-25$) → máquinas expendedoras → consumibles.
 - **App de pago = Nope** (parodia de Yape/Plín) para dar monedas a compañeros (multiplayer) y depósito final TRABAJO.
 - **9 salones + 1 salón de administración** (con cámaras).
@@ -172,7 +171,7 @@ de juego — menú → lobby → exploración → examen → pago → lobby.
     vez que el círculo baja, los bordes se vuelven más oscuros poco a poco.
 - **NPC Guillermo** justo detrás: frases graciosas y a veces gira la respuesta.
 - Si tardía: -10% por 5 s tarde.
-- Mascota = **Claude** (🟨 amarillo) — durante el examen la mascot del móvil aparece en pantalla.
+- Mascota (item de tienda — default Claude) — aparece en pantalla durante el examen.
 - **EVA (solo Nivel 1):** app del móvil donde presentas tu idea — en Nivel 2/3 la
   app responde *"Ya es demasiado tarde para el ingreso de alumnos"*.
 
@@ -245,7 +244,7 @@ de juego — menú → lobby → exploración → examen → pago → lobby.
 - [ ] Phone screen "TRABAJO" + motivo (app Nope)
 - [ ] Volver al lobby — todos fuera y en el lobby para salir
 - [ ] Espectador si desapruebas / atrapan
-- [ ] 4 NPCs: Guillermo / Makyo / Xiomara / Erick (Claude = mascot 🟨 amarillo) · slots 1-5 con colores únicos
+- [ ] 4 NPCs: Guillermo / Makyo / Xiomara / Erick · slots 1-5 con colores únicos · mascot (item de tienda, default Claude)
 - [ ] Max 4 jugadores
 - [ ] README de Nivel 1 + concept
 

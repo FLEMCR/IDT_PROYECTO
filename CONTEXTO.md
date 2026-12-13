@@ -83,7 +83,7 @@ Tecnología_ — nombre ficticio).
   - Si se llega al borde de quedarte dormido → fallas.
 - **NPC Guillermo** justo detrás del jugador: dice **frases graciosas** y a veces
   te gira la respuesta de la pregunta actual.
-- **Mascota = Claude** — aparece en pantalla durante el examen (decoración/status del móvil).
+- **Mascota** (item de tienda, default = Claude) — aparece en pantalla durante el examen (decoración/status del móvil).
 - **Batería:** 2% por pregunta cuando se usa IA — batería baja → imposible recibir pago.
 
 ### 4.3 Después del examen
@@ -323,11 +323,10 @@ del móvil, mensajes y HUD usan el color del personaje):
 | **3** | 🟦 azul | Xiomara (bot) | Alterada / agitada |
 | **4** | 🟩 verde | Erick (bot) | Durmiendo |
 | **5** | 🟪 morado | **Guillermo** (obligatorio NPC) | En el examen — siempre; frases graciosas + respuesta a veces |
-| — | 🟨 amarillo | **Claude** (mascota del móvil) | Mascota decorativa — siempre presente |
 
 - **Solo mode:** el humano es Player 1 (🟠 naranja); Makyo/Xiomara/Erick ocupan slots 2/3/4.
 - **Multiplayer:** los 4 slots humanos se asignan automáticamente en orden (1-4).
-- **Claude (mascota):** 🟨 amarillo — no compite con los slots.
+- La **mascota** NO es un personaje — es un item de tienda (default = Claude, otras opciones como perro/gato).
 
 > **En Nivel 1 no importa la IA de estos NPCs ni sus notas** — solo le importa la nota del jugador.
 >  **Guillermo siempre aparece en el examen.**
@@ -349,8 +348,8 @@ Estilo **Among Us**:
 
 - **Tienda** (comprar con dinero): accesorios, ropa, **habilidades pasivas**.
 - **Ropa por defecto = descuidada:** el look "normal" es descuidado; vas obligado a usarla.
-- **Mascota (Claude):** la mascota de espectador es **Claude** (🟨 amarillo) —
-  un robot/avatar de Claude que indica cuándo alguien te está mirando.
+- **Mascota (item de tienda):** la mascota de espectador es default **Claude** (🟨 amarillo) —
+  un robot/avatar que indica cuándo alguien te está mirando. Otras opciones: perro, gato, etc.
 - **Habilidades pasivas (comprables):**
   - **Salto de muro** — permite saltar muros (Nivel 2+).
   - **Escalada** — saltar por ventanas/techos (Nivel 2+).
@@ -414,7 +413,7 @@ Estilo **Among Us**:
 > Nombres de aplicaciones ficticias propias para evitar conflictos de marca.
 
 - **Internet es implícito:** no es necesario un indicador — estar conectado es automático.
-- **IA = Claude** — la mascota es **Claude** (🟨 amarillo, avatar de robot). Las apps usan Claude.
+- **IA = Claude** — las apps usan Claude. La **mascota** (item de tienda) es default Claude — otras opciones: perro, gato, etc.
 - **Apps del móvil:**
   - **Claude** (asistente de IA) — resolver preguntas en el examen; consumir batería.
   - **EVA** (solo Nivel 1) — presentar tu idea. Nivel 2/3: *"Ya es demasiado tarde para el ingreso de alumnos"*.
