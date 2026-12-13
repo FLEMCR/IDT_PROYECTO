@@ -169,7 +169,7 @@ misiones se pueden ver en la primera habitación del primer piso — SAE.
 - Género: terror escolar 2D + sigilo
 - Plataforma: PC (Win/Mac/Linux)
 - Motor: Godot 4.8
-- Jugadores: solo (1+NPC) · multiplayer desde 4, máx 6
+- Jugadores: solo (1+NPC) · multiplayer, máx 4
 - Tono: escolar / silencioso / tenso
 
 ---

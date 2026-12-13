@@ -16,7 +16,7 @@
 | Género | Sigilo + supervivencia + terror escolar 2D |
 | Motor | Godot 4.8 (2D, GL Compatibility) |
 | Plataforma | PC (Win/Mac/Linux) |
-| Jugadores | 1-6 (solo / cooperativo) |
+| Jugadores | solo (1 + NPCs) y multiplayer hasta 4 |
 | Estado (2026-12) | MVP sin correr vía `main_scene` (ver [`#4 Estado actual`](#4-estado-actual-mvp)) |
 
 ---
@@ -49,10 +49,10 @@ la trampa de usar el móvil.
 | Archivo | Estado |
 |---|---|
 | `tests/proyecto_prueba_G/scenes/main.tscn` | **Deshabilitado** (stub de 3 líneas — sin nodos). `project.godot` apunta `run/main_scene` a su uid. |
-| `tests/proyecto_prueba_G/scenes/mvp.tscn` | **Escena real con sprites** (Background/Player/Teacher/Goal/CanvasLayer + scripts). **Sin rastrear en git** (untracked). |
+| `tests/proyecto_prueba_G/scenes/mvp.tscn` | **Escena real con sprites** (Background/Player/Teacher/Goal/CanvasLayer + scripts). Tracked en git. |
 | `tests/proyecto_prueba_G/scripts/*.gd` | Funcional (game/player/teacher) pero **sin economía ni nombre** (eso queda pendiente). |
-| `tests/proyecto_prueba_G/sprites/` | 4 assets pixel-art + README. **Sin rastrear en git**. |
-| `tests/proyecto_prueba_G/mvp-concept.png` | Concept visual. **Sin rastrear en git**. |
+| `tests/proyecto_prueba_G/sprites/` | 4 assets pixel-art + README. Tracked en git. |
+| `tests/proyecto_prueba_G/mvp-concept.png` | Concept visual. Tracked en git. |
 | `tests/proyecto_prueba_G/project.godot` | Config 4.8 + GL Compatibility, 960x540, `run/main_scene` apunta al stub. |
 
 **Por decirlo limpio:** la escena de juego (`mvp.tscn`) está lista; la
@@ -105,7 +105,7 @@ Punto clave: **el juego arranca en el menú y opcionalmente entra al lobby**.
   el guardia te sigue y te intenta sacar.
 - **Salón / balcón:** salvación.
 - **Misiones secundarias** Among Us con recompensas de dinero.
-- **Lobby** estilo Among Us: decides solo vs invitar gente (máx. 6 jugadores).
+- **Lobby** estilo Among Us: decides solo vs invitar gente (máx. 4 jugadores).
 - **Tienda + habilidades pasivas:** accesorios, ropa (descuidada por defecto),
   habilidades pasivas — todo comprable.
 - **Espectador** con mascota visible que indica quién te mira.
@@ -177,7 +177,7 @@ de juego jugable — la que sin dinero, con las mecánicas base del concepto.
 - Las monedas se usan en **máquinas expendedoras** para conseguir consumibles.
 - Podría implementarse que las monedas se vayan a una **app de pago tipo
   "Ape"** (Yape/Plin) y poder **darlas a compañeros**.
-- **Desde 4 jugadores** (multiplayer); modo solo = 1 jugador + NPCs.
+- **Multiplayer hasta 4 jugadores**; modo solo = 1 jugador + NPCs.
 
 ### Modo solo: NPC roster
 
@@ -225,8 +225,7 @@ Al jugar solo, aparecen:
   manivela física, o un tick de energía de la pantalla, o algo más?)
 - ¿Los 2 pisos de estacionamiento + 11 hacia arriba = 13 pisos totales?
   ¿cuántos pisos se usan para jugar?
-- ¿El "desde 4 jugadores" baja el máximo de jugadores (6 → 4) o solo marca
-  la versión inicial del multiplayer?
+- ~~¿El "desde 4 jugadores" baja el máximo~~ — **confirmado: máximo 4 jugadores** (2026-12)
 - ¿La **app de pago tipo "Ape"** es un nombre de marca o solo flavor? (Yape /
   Plin? ¿Global/local?)
 - ¿Las **monedas** aparecen solo en salones o en pisos generales?

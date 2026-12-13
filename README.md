@@ -14,30 +14,6 @@
 
 ---
 
-## Índice
-
-- [Qué es este proyecto](#qué-es-este-proyecto)
-- [Visión general](#visión-general)
-- [Cómo se ve la partida (flujo)](#cómo-se-ve-la-partida-flujo)
-- [Nivel 1 — diseño detallado (primera persona FNAF)](#nivel-1--diseño-detallado-primera-persona-fnaf)
-- [El edificio y sus pisos](#el-edificio-y-sus-pisos)
-- [Exámenes](#exámenes)
-- [Economía](#economía)
-- [Modo solo — NPCs](#modo-solo--npcs)
-- [Menú y lobby](#menú-y-lobby)
-- [Tienda y personalización](#tienda-y-personalización)
-- [Mecánicas principales](#mecánicas-principales)
-- [El sistema del celular](#el-sistema-del-celular)
-- [Roles, castigo y espectador](#roles-castigo-y-espectador)
-- [Misiones y items](#misiones-y-items)
-- [Inspiraciones](#inspiraciones)
-- [Estado actual — MVP](#estado-actual--mvp)
-- [Cómo empezar](#cómo-empezar)
-- [Sprints y hoja de ruta](#sprints-y-hoja-de-ruta)
-- [Carpetas del repositorio](#carpetas-del-repositorio)
-
----
-
 ## Qué es este proyecto
 
 **El Sustitutorio** es un juego 2D de terror escolar + sigilo + supervivencia
@@ -59,7 +35,7 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 | Nombre | IDT / El Sustitutorio |
 | Género | Terror escolar 2D + sigilo + supervivencia |
 | Vista | Nivel 1 en **primera persona FNAF** → **vista cenital** (Among Us) → vista **lateral** en ciertas situaciones |
-| Jugadores | Solo (1 + NPCs) · Multijugador (desde 4, máximo 6) |
+| Jugadores | Solo (1 + NPCs) · Multijugador (hasta 4 jugadores) |
 | Plataforma | PC (Win/Mac/Linux) |
 | Motor | Godot 4.8 (2D, GL Compatibility) |
 | Estado | MVP sin arrancar vía `main_scene` (ver [Estado actual](#estado-actual--mvp)) |
@@ -162,7 +138,7 @@ Al jugar **solo** (1 jugador + NPCs), aparecen:
 Estilo **Among Us**:
 - Esperar a los compañeros antes de empezar.
 - Elegir **solo** (1 + NPCs) o **multiplayer** (invitar gente).
-- Máximo 6 jugadores (diseño por definir). El multiplayer arranca desde 4 jugadores.
+- Máximo 4 jugadores — el multiplayer arranca con 4. Modo solo = 1 jugador + NPCs.
 
 ---
 
@@ -268,9 +244,9 @@ Estilo **Among Us**:
 > `tests/proyecto_prueba_G/project.godot` apunta a `scenes/main.tscn` — que es
 > **un stub vacío** de 3 líneas.
 >
-> La **escena real con sprites** está en `scenes/mvp.tscn` (untracked).
+> La **escena real con sprites** está en `scenes/mvp.tscn` (tracked en git).
 > `tests/proyecto_prueba_G/sprites/` tiene los 4 assets pixel-art (background,
-> player, teacher, goal) — **sin rastrear en git**. Los scripts
+> player, teacher, goal) — tracked en git. Los scripts
 > (`game.gd`/`player.gd`/`teacher.gd`) funcionan pero **sin economía ni
 > nombre** — eso queda pendiente.
 >
@@ -318,21 +294,6 @@ Ahí se ve: un **fondo de color**, un **círculo personaje** y el movimiento con
 1. **Fase 1 — Nivel 1 (FNAF + 2 exámenes + Guillermo):** menú/lobby → examen FNAF → vista cenital → edificio.
 2. **Fase 2 — Sistemas centrales:** multiplayer, móvil/batería, monedas + máquinas expendedoras, SAE, lobby.
 3. **Fase 3 — Contenido y pulido:** salón de administración, misiones Among Us, tienda, espectador, balanceo.
-
----
-
-## Carpetas del repositorio
-
-```
-IDT_PROYECTO/
-├── README.md                # Este documento (visión completa del juego)
-├── proyecto/                # Base de aprendizaje Godot 4.8
-├── ideas/                   # Arte de inspiración
-└── tests/                   # (vacío — el MVP vive en la rama arena/...)
-```
-
-> La documentación de trabajo (CONTEXTO.md, CANVA.md, JUEGO_PLAN.md, .gitignore)
-> y el MVP viven en la rama **`arena/6c347136-idt-proyecto`**.
 
 ---
 
