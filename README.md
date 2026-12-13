@@ -53,34 +53,53 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 
 ## Cómo se ve la partida (flujo)
 
-1. **Menú** (estilo Among Us) — elegir **solo** (1 + NPCs) o **multiplayer** (invitar gente).
-2. **Lobby** — esperar a los compañeros (solo).
-3. **Nivel 1 — Examen en primera persona (FNAF)** — se ve **el móvil** como vista.
-   Mecánica de la **manivela del sueño**: si no le das a la pantalla, se oscurece
-   de arriba a abajo como los ojos cerrándose; si se apaga totalmente → **fallas**.
-4. **Al salir del examen → vista cenital** (Among Us) — exploración del edificio.
-5. **El próximo examen** vuelva en primera persona; luego vuelve a cenital.
-6. **Bajar la escalera** — la vista se adapta a la nueva situación.
+1. **Menú** (estilo Among Us) — elegir **solo** o **multiplayer**.
+2. **Lobby** — esperar a los compañeros (máx. 4).
+3. **Nivel 1 — Escenario exterior (cenital):** todos fuera del instituto. Hay
+   **~30 segundos** de exploración para buscar monedas y consumibles secretos.
+4. **Al entrar al salón → primera persona** (sentados); el salón es aleatorio pero
+   **la misma para todos**.
+5. **Examen obligatorio + bonus** (1er y 2º).
+6. **Después del examen** — explorar un poco + salir.
+7. **Pago (phone screen)** — ver en el móvil que te pagan del "trabajo".
+8. **Volver al lobby** (todos deben estar fuera y en el lobby para salir).
+   En el lobby se puede comprar en la tienda.
+9. **Desaprobar o atrapado → espectador** (ver la vista de los demás).
 
 ---
 
 ## Nivel 1 — diseño detallado (primera persona FNAF)
 
+### Escenario exterior (antes del examen)
+
+- Todos aparecen **fuera del instituto**, en **vista cenital**.
+- Hay que caminar hasta el salón de examen.
+- El salón es **aleatorio, pero la misma para todos** en la partida.
+- **Exploración de monedas/consumibles secretos** — ~30 segundos antes del examen.
+- **Si llegas tarde** → se reducen los puntos de examen (-10% por cada 5 s tarde, máx -50%).
+
 ### Fase A — Examen en primera persona (FNAF)
 
-- **Vista primera persona tipo FNAF** en el examen.
-- En vez de ver cámaras, se ve **el móvil**: la pantalla del móvil es la vista. Es lo que te deja ver (y es lo que te delata).
-- **Mecánica de la manivela del sueño** (tipo "puppet crank"): el sueño que te da el examen.
-  - Si no le das a la pantalla / la manivela no avanza, la **pantalla se oscurece de arriba a abajo**, como los ojos cerrándose.
-  - Si se apaga totalmente → te quedas dormido y **fallas**.
+- **Vista primera persona** en el examen.
+- En vez de cámaras, se ve **el móvil** (la pantalla del móvil es la vista).
+- **Manivela del sueño** (tipo "puppet crank"): si no le das a la pantalla, se
+  oscurece de arriba a abajo como los ojos cerrándose; si se apaga totalmente → **fallas**.
 - **2 exámenes:** 1 **obligatorio** + 1 **bonus extra**. El bonus paga la bonificación final.
-- **NPC Guillermo** justo detrás del jugador (en el examen): dice **frases graciosas** y a veces **gira la respuesta de la pregunta en la que estás** como ayuda.
+- **NPC Guillermo** justo detrás del jugador: dice **frases graciosas** y a veces
+  gira la respuesta de la pregunta actual.
+- **Cuando están sentados**, la vista se pone **primera persona (FNAF)** y se ve
+  el móvil; se pueden ver las direcciones/movimientos de todos.
+- **Cada examen:** 10 preguntas · 4 tokens de IA (Claude).
+- **Tokens de IA** = 4 de 10 (por partida). Los consumibles Claude **aumentan** los tokens.
+- **AI = Claude** siempre que usemos IA en el juego — la mascota es **Claude**.
+- Internet es implícito — no hay indicador "conectado a internet" — las apps en
+  el móvil funcionan siempre.
 
 ### Fase B — Vista cenital (Among Us)
 
-- Al salir del examen, la vista cambia a **cenital** (top-down) tipo Among Us: la imagen principal del juego.
-- El **próximo examen también en primera persona**; luego se vuelve a cenital.
-- Al **bajar la escalera** (cambio de piso), la vista se adapta a la nueva situación.
+- Al salir del examen, la vista cambia a **cenital** (top-down) tipo Among Us.
+- El próximo examen vuelve a **primera persona**; luego vuelve a cenital.
+- Al **bajar la escalera** (cambio de piso), la vista se adapta.
 
 ---
 
@@ -106,14 +125,15 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 
 ---
 
-## Economía
+## Economía y pago
 
-- **Al inicio:** un monto alto de dinero para empezar la partida.
-- **Por ronda/mano:** +50 de dinero.
+- **Al inicio:** un monto alto (por defecto **100**) en los inicios de la partida.
+- **Por ronda/mano:** **+50** de dinero.
 - **Si al final no tienes dinero**, la deuda se muestra **en rojo**.
-- **Monedas** colocadas por ahí (encuentro por partida).
+- **Monedas** colocadas por ahí (cantidad **2** por partida; valor **5-25** por moneda, aleatorio).
   - Las monedas se usan en **máquinas expendedoras** → consumibles.
   - Opción (multiplayer): las monedas se envían a una **app de pago tipo "Ape"** (Yape/Plin) y se pueden **dar a compañeros**.
+- **Pago final (phone screen)**: en el móvil verás la pantalla de "TRABAJO" con el motivo ("aprobaste el examen", "aprobaste el segundo examen", etc.).
 - **Exámenes:** máximo 2 — 1 obligatorio + 1 bonus extra. El bonus da la bonificación final.
 
 ---
@@ -146,7 +166,7 @@ Estilo **Among Us**:
 
 - **Tienda** (comprar con dinero): accesorios, ropa, **habilidades pasivas**.
 - **Ropa por defecto = descuidada:** el look "normal" es descuidado; vas obligado a usarla.
-- **Mascota/fantasma de espectador:** al lado, visible; te indica cuándo alguien te está mirando. Decorable con accesorios en tienda.
+- **Mascota/fantasma de espectador = Claude:** al lado, visible; te indica cuándo alguien te está mirando. Decorable con accesorios en tienda.
 
 ---
 
@@ -177,18 +197,20 @@ Estilo **Among Us**:
 
 ---
 
-## El sistema del celular
+## El sistema del celular (y la IA)
 
 > Nombres de aplicaciones ficticias propios ("Instachat", "EstudIA") para evitar conflictos de marca.
 
-- **Asistente de IA:** resolver preguntas difíciles durante el examen, pero al usar la red alerta al personal de sistemas.
+- **Internet es implícito** — no necesitamos un indicador; las apps en el móvil funcionan siempre.
+- **IA = Claude** — siempre que usemos IA en el juego, se basa en Claude (o equivalente); la mascota en pantalla es **Claude**.
+- **Tokens de IA** — 4 de 10 preguntas (por defecto). Con un consumible Claude → +4 tokens.
+- **Asistente de IA:** resolver preguntas difíciles durante el examen. El uso consume batería (2% por pregunta).
 - **Mensajería privada (1 a 1):** sin chat grupal; todo contacto usuario a usuario.
 - **Sonido vs. vibración:** modo sonido = notificaciones emergentes; modo vibración = ocultas (obliga a abrir el teléfono).
 - **Stickers con audio:** un sticker de alto volumen delata el escondite.
 - **Mensajes trampa con contexto:** notificaciones falsas verosímiles.
 - **Señuelo físico:** dejar el móvil en el escenario y pedir a un compañero que lo llame.
 - **Batería:** linterna, IA y envío de mensajes consumen batería; los cables cargadores en puntos del mapa recargan.
-- **Recolección y intercambio:** alternar móviles con **botón rápido** y soltarlos en el escenario.
 - **Identificación visual:** cada teléfono se distingue por un **color de pantalla/interfaz único** por jugador.
 
 ---
@@ -248,12 +270,12 @@ Estilo **Among Us**:
 > `tests/proyecto_prueba_G/sprites/` tiene los 4 assets pixel-art (background,
 > player, teacher, goal) — tracked en git. Los scripts
 > (`game.gd`/`player.gd`/`teacher.gd`) funcionan pero **sin economía ni
-> nombre** — eso queda pendiente.
+> nombre** — pendiente.
 >
 > **Decisión del equipo:** apuntar `main_scene` a `mvp.tscn` o reconstruir
 > `main.tscn` con los sprites. Requiere OK del equipo antes de tocar.
 
-**Controles MVP:** `WASD`/flechas para moverse · `ESPACIO` (mantener) para "usar el celular" · `R` para reiniciar. Meta: llegar al cuadrado **verde** sin que el profesor **rojo** te toque.
+**Controles MVP:** `WASD`/flechas · `ESPACIO` (mantener) = usar el móvil · `R` = reiniciar.
 
 ---
 

@@ -148,10 +148,11 @@ misiones se pueden ver en la primera habitación del primer piso — SAE.
 | 02 | **Xiomara** | 🩷 rosa | Alterada / agitada |
 | 03 | **Guillermo** | 🟠 naranja | En el examen — frases graciosas + respuesta a veces |
 | 04 | **Erick** | 🩷 rosa | Durmiendo |
+| 05 | **Claude** | 🔵 azul | Mascota del móvil — siempre presente |
 
-> **Nota:** En Nivel 1 la IA de estos NPCs no importa — el primer nivel solo
-> le importa la **nota del jugador**. Guillermo es el único que aparece en el
-> examen (y siempre).
+> **Nota:** Claude es la mascota del móvil (IA). En Nivel 1 la IA de estos
+> NPCs no importa — solo le importa la **nota del jugador**. Guillermo es el
+> único que aparece en el examen (y siempre).
 
 ---
 
@@ -170,6 +171,7 @@ misiones se pueden ver en la primera habitación del primer piso — SAE.
 - Plataforma: PC (Win/Mac/Linux)
 - Motor: Godot 4.8
 - Jugadores: solo (1+NPC) · multiplayer, máx 4
+- Mascota: **Claude** · Tokens IA: 4 de 10
 - Tono: escolar / silencioso / tenso
 
 ---

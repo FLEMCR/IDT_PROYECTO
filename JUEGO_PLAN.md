@@ -132,102 +132,97 @@ Punto clave: **el juego arranca en el menú y opcionalmente entra al lobby**.
 ## 8. Nivel 1 — apartado final
 
 Propuesta (2026-12): el primer nivel de **El Sustitutorio** es la primera fase
-de juego jugable — la que sin dinero, con las mecánicas base del concepto.
+de juego — menú → lobby → exploración → examen → pago → lobby.
 
-### Fase A — Examen en primera persona (FNAF)
+### Fase A — Escenario exterior (cenital)
 
-- **Vista primera persona tipo FNAF** en el examen.
-- En vez de cámaras, se ve **el móvil**: la pantalla del móvil como vista —
-  es lo que te deja ver (y lo que te delata).
-- **Mecánica de la manivela del sueño** (tipo "puppet crank"): el sueño que te
-  da el examen. Si no le das a la pantalla / no crank la manivela, la pantalla
-  **se oscurece de arriba a abajo, como los ojos cerrándose**. Si se apaga
-  totalmente → te quedas dormido y **fallaste**.
-- **2 exámenes:** 1 **obligatorio** + 1 **bonus extra** (el de bonus paga la
-  bonificación final).
-- **NPC Guillermo** justo detrás del jugador (en el examen): dice **frases
-  graciosas** y a veces **te da la respuesta de la pregunta en la que estás**
-  como ayuda.
+- Todos aparecen **fuera del instituto**, en **vista cenital**.
+- Hay que caminar hasta el **salón de examen** (random, misma para todos).
+- Exploración de monedas/consumibles secretos — **~30 segundos** antes del examen.
+- Si llegas tarde → se reducen los puntos (**-10% por 5 s tarde, máx -50%**).
 
-### Fase B — Vista cenital (Among Us)
+### Fase B — Examen (primera persona)
 
-- Al salir del examen, la vista cambia a **cenital** (top-down) tipo Among Us:
-  la imagen principal del juego.
-- El **próximo examen también en primera persona**; luego se vuelve a cenital.
-- Al **bajar la escalera** (cambio de piso) la vista se adapta a la nueva situación.
+- **2 exámenes:** 1 obligatorio + 1 bonus (el bonus paga la bonificación final).
+- **10 preguntas** · **4 tokens de IA** (Claude) por defecto.
+- **Vista primera persona** cuando estás **sentado** en el aula.
+- En vez de cámaras, se ve **el móvil** — la pantalla del móvil es la vista.
+- **Manivela del sueño:** sin darle a la pantalla, se oscurece de arriba a abajo
+  → se apaga totalmente → fallas.
+- **NPC Guillermo** justo detrás: frases graciosas y a veces gira la respuesta.
+- Si tardía: -10% por 5 s tarde.
+- Mascota = **Claude** — durante el examen la mascot del móvil aparece en pantalla.
 
-### Edificio (mapas / pisos)
+### Fase C — Después del examen
 
-- **2 pisos de estacionamiento + 11 hacia arriba** (13 pisos totales). No todos
-  se usan — son como un pasillo para correr por ahí.
-- Cada piso tiene **pasillos, acceso a baños y posibles apariciones de
-  consumibles**.
+- Explorar un poco + salir. Pocos items en esta fase (casi nada).
+- Si **desapruebas** o te atrapan haciendo trampa → desapareces como **espectador** de los demás.
+
+### Fase D — Pago final y retorno al lobby
+
+- **Phone screen** con "TRABAJO" — motivo (aprobado/aprobado bonus/etc.).
+- Tras aceptar → **todos vuelven al lobby**. Para irse — todos deben estar fuera y en el lobby.
+- En el lobby se puede comprar en la tienda.
+
+### Edificio
+
+- 2 pisos de estacionamiento + 11 hacia arriba (13). No todos los pisos se usan.
+- Cada piso: pasillos, acceso a baños, posibles apariciones de consumibles.
 - **9 salones + 1 salón de administración** (con cámaras, etc.).
-- **Planta 1 (primer piso):** sin salones. Contiene:
-  - Área donde se encuentran **misiones** — se llama **SAE**.
-  - Otro habitación para **preguntas**.
-  - Área con **mesas para descansar** (y relajarse).
-- Los **eventos** ocurren en diversos pisos; se puede acceder a los salones
-  para buscar monedas.
-- Posible aparición de **consumibles** por ahí.
+- **Planta 1:** sin salones — área SAE (misiones) + habitación para preguntas + área con mesas.
+- **Eventos** ocurren en diversos pisos; se puede acceder a salones para buscar monedas.
 
-### Economía de monedas
+### Economía
 
-- Se colocan **monedas** por ahí (encuentro por partida).
-- Las monedas se usan en **máquinas expendedoras** para conseguir consumibles.
-- Podría implementarse que las monedas se vayan a una **app de pago tipo
-  "Ape"** (Yape/Plin) y poder **darlas a compañeros**.
-- **Multiplayer hasta 4 jugadores**; modo solo = 1 jugador + NPCs.
+- Dinero inicial: **100** (configurable) · +50 por ronda.
+- Deuda en rojo (si lo no alcanza).
+- Monedas: **2/partida** (5-25 por moneda, aleatorio) — máquinas expendedoras → consumibles.
+- Opción: apps de pago tipo "Ape" (Yape/Plin) para enviar monedas a compañeros.
 
-### Modo solo: NPC roster
+### Valores por defecto del Nivel 1
 
-Al jugar solo, aparecen:
-- **Guillermo** (siempre)
-- **Makyo** (se nota que no sabe)
-- **Xiomara** (alterada)
-- **Erick** (durmiendo)
-
-> **En el Nivel 1 no importa la IA de estos NPCs** — el primer nivel no le
-> imprime importancia a sus notas (ni a nadie más); solo le importa la **nota
-> del jugador**.
+| Parámetro                       | Valor por defecto |
+| ------------------------------- | ----------------- |
+| Tiempo de exploración           | 30 s              |
+| Penalización por llegar tarde   | -10% por 5 s (máx -50%) |
+| Tiempo por examen               | 3 minutos         |
+| Preguntas por examen            | 10                |
+| Tokens de IA                    | 4 (máx. 8 con Claude consumible) |
+| Batería por pregunta            | 2%                |
+| Monedas por partida             | 2 (5-25 cada una) |
+| Consumibles máx. por partida    | 2                 |
+| Máx. jugadores                  | 4                 |
+| Dinero inicial                  | 100               |
 
 ### Qué NO va en Nivel 1 (diferido)
 
-- Multijugador/lobby (tras las mecánicas del examen — Sprint 5-6)
+- Multijugador/lobby (Sprint 5-6)
 - Tienda, accesorios, ropa y habilidades pasivas
-- Roles secretos
-- Mascota/espectador
-- IA profunda de los NPCs (solo necesitan el roster estático)
-- Consumibles escondidos en los pisos (serán apariciones, no mecánica)
-
-### Checklist Nivel 1
-
-- [ ] Escena `nivel_1.tscn` — vista primera persona FNAF + móvil
-- [ ] Mecánica de manivela del sueño (darle a la manivela / la pantalla).
-  Pantalla oscurece de arriba hacia abajo → se apaga totalmente → falla
-- [ ] Examen 1 obligatorio + Examen 2 bonus (bonus paga la bonificación final)
-- [ ] NPC Guillermo en el examen (frases graciosas + a veces la respuesta)
-- [ ] Vista cenital tras salir del examen (Among Us style)
-- [ ] Cambio a primera persona para el próximo examen
-- [ ] Vista lateral en ciertas situaciones (aspiracional)
-- [ ] Edificio de niveles: 2 parking + 11 hacia arriba, muchos sin usar
-- [ ] Planta 1: área SAE (misiones) + habitación de preguntas + área de descanso
-- [ ] 9 salones + 1 salón de administración (con cámaras)
-- [ ] Monedas por partida + máquinas expendedoras
-- [ ] App de pago tipo "Ape" (dar monedas a compañeros)
-- [ ] Roster de solo: Guillermo + Makyo + Xiomara + Erick
-- [ ] Nivel 1 sin IA de NPCs — solo la nota del jugador
-- [ ] README de Nivel 1 + screenshot / concept de nivel 1
+- Roles secretos, mascota Claude en la tienda
+- Consumibles escondidos en todos los pisos (solo 2 máx. por partida)
+- IA profunda de NPCs (solo roster estático)
 
 ### Pendiente / por definir
 
-- ¿Qué es exactamente la **mecánica de la manivela**? (¿es darle a una
-  manivela física, o un tick de energía de la pantalla, o algo más?)
-- ¿Los 2 pisos de estacionamiento + 11 hacia arriba = 13 pisos totales?
-  ¿cuántos pisos se usan para jugar?
-- ~~¿El "desde 4 jugadores" baja el máximo~~ — **confirmado: máximo 4 jugadores** (2026-12)
-- ¿La **app de pago tipo "Ape"** es un nombre de marca o solo flavor? (Yape /
-  Plin? ¿Global/local?)
-- ¿Las **monedas** aparecen solo en salones o en pisos generales?
-- ¿El **guardia + ID** del primer nivel anterior sobrevive a este rediseño,
-  o queda cerrado?
+- Mecánica exacta de la manivela (¿por tick o continuous?).
+- Guardia + ID del primer diseño — pendiente de confirmar.
+- En qué pisos aparecen las monedas (default: salón aleatorio + pasillos).
+- App "Ape" — Yape/Plin o solo flavor.
+
+### Checklist Nivel 1
+
+- [ ] Escenario exterior (cenital, fuera del instituto)
+- [ ] Salón de examen random pero idéntico para todos
+- [ ] Exploración pre-examen (~30 s) — monedas + consumibles
+- [ ] Penalización por llegar tarde (-10% / 5 s, máx -50%)
+- [ ] Primera persona al sentarse (móvil como vista)
+- [ ] Manivela del sueño (pantalla se oscurece → falla)
+- [ ] Examen obligatorio + bonus (10 preguntas + 4 tokens de IA/Claude)
+- [ ] Guillermo — frases graciosas + respuesta a veces
+- [ ] Penalización de examen por retraso
+- [ ] Phone screen "TRABAJO" + motivo
+- [ ] Volver al lobby — todos fuera y en el lobby para salir
+- [ ] Espectador si desapruebas / atrapan
+- [ ] 4 NPCs: Guillermo / Makyo / Xiomara / Erick (Claude = mascot)
+- [ ] Max 4 jugadores
+- [ ] README de Nivel 1 + concept
