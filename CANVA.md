@@ -103,7 +103,7 @@ misiones se pueden ver en la primera habitación del primer piso — SAE.
 | 09 | Profesor vigilante | Persecución al jugador (si te detectan) |
 | 10 | Escalera | Cambio de piso (vista se adapta) |
 | 11 | Salón | Ubicación de exámenes y monedas |
-| 12 | App Ape | Enviar monedas a compañeros |
+| 12 | App Nope | Enviar monedas a compañeros (reparsa de Yape/Plín) |
 | 13 | Guillermo | NPC del examen (frases graciosas) |
 | 14 | Examen (bonus) | Segundo examen — bonificación final |
 | 15 | SAE | Área de misiones en planta 1 |
@@ -139,20 +139,25 @@ misiones se pueden ver en la primera habitación del primer piso — SAE.
 ## 7 — PERSONAJES
 
 **Título:** PERSONAJES
-**Visual:** fondo oscuro con nubes, cuatro filas con punto de color + nombre
+**Visual:** fondo oscuro con nubes, cinco filas con punto de color + nombre
 **Texto:**
 
-| # | NPC | Dot | Personalidad |
-|---|-----|-----|--------------|
-| 01 | **Makyo** | 🟠 naranja | Se nota que no sabe |
-| 02 | **Xiomara** | 🩷 rosa | Alterada / agitada |
-| 03 | **Guillermo** | 🟠 naranja | En el examen — frases graciosas + respuesta a veces |
-| 04 | **Erick** | 🩷 rosa | Durmiendo |
-| 05 | **Claude** | 🔵 azul | Mascota del móvil — siempre presente |
+| # | Personaje | Dot | Personalidad |
+|---|-----------|-----|--------------|
+| 01 | **Player 1** | 🟠 naranja | Slot 1 — el jugador humano (solo o multiplayer) |
+| 02 | **Makyo** (slot 2) | 🩷 rosa | Se nota que no sabe |
+| 03 | **Xiomara** (slot 3) | 🟦 azul | Alterada / agitada |
+| 04 | **Erick** (slot 4) | 🟩 verde | Durmiendo |
+| 05 | **Guillermo** (slot 5, obligatorio NPC) | 🟪 morado | En el examen — siempre; frases graciosas + respuesta a veces |
+| — | **Claude** (mascota del móvil) | 🟨 amarillo | Mascota decorativa — siempre presente |
 
-> **Nota:** Claude es la mascota del móvil (IA). En Nivel 1 la IA de estos
-> NPCs no importa — solo le importa la **nota del jugador**. Guillermo es el
-> único que aparece en el examen (y siempre).
+> **Nota:** 4 jugadores (slots 1-4) + 1 NPC Guillermo obligatorio (slot 5) = **5 personajes**.
+> Cada personaje tiene un **color individual** que ayuda con la mecánica de
+> **saber quién es el móvil / el mensaje / el avatar / la barra** (la interfaz y la
+> pantalla del móvil se usan para identificar a cada uno). Claude es la mascot
+> decorativa del móvil (AI) — se queda en 🟨 amarillo y no compite con los slots.
+> En Nivel 1 la IA de estos NPCs no importa — solo le importa la **nota del
+> jugador**. Guillermo es el único que aparece en el examen (y siempre).
 
 ---
 
@@ -199,7 +204,6 @@ misiones se pueden ver en la primera habitación del primer piso — SAE.
 
 - **Sala de proyecto:** https://github.com/FLEMCR/IDT_PROYECTO
 - **Tablero de ideas:** https://ideas-idt-proyecto.netlify.app/
-- **Roles:** Diseño / Code / Arte / Audio / UI / Docs (nombres en CONTEXTO.md)
 - **¿Tienes idea?** Sujétala en las ideas, o escríbele al equipo (no publicar información privada).
 
 ---

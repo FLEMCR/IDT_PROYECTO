@@ -34,12 +34,18 @@ la trampa de usar el móvil.
 
 ## 3. Qué se quiere lograr
 
-- **Nivel 1 (jugable):** un examen en **primera persona tipo FNAF** (móvil
-  como vista de cámaras, mecánica de manivela del sueño, 2 exámenes: uno
-  obligatorio y uno bonus) seguido de **vista cenital tipo Among Us** al
-  salir del examen. Luego: misiones secundarias, lobby, tienda y roles.
+- **Nivel 1 (jugable):** un examen en **primera persona tipo FNAF 2** (móvil
+  como vista de cámaras, manivela del sueño con círculo que se recarga con click,
+  2 exámenes: uno obligatorio y uno bonus, EVA app de presentación de idea solo en Nivel 1)
+  seguido de **vista cenital tipo Among Us** al salir del examen.
+- **Nivel 2 — infiltración del edificio:** entrar por la noche (salto de muro, ventana,
+  acceso forzoso), guardia + stun, habitantes con rutas aleatorias, monedas en salones
+  aleatorios (piso 2+), EVA expirado, misiones económicas del SAE (obtenérselas en planta 1,
+  completarlas en el trayecto).
+- **Nivel 3 — administración + escape:** alcanzar la sala de administración, cámaras +
+  habitantes, misiones del SAE pendientes, escape antes del cierre.
 - **Demo completo** al final de los sprints 3-4: entrada al instituto, guardia,
-  escape y reglas de dinero funcionando.
+  escape y reglas de dinero funcionando; sprints 9-10: Nivel 2 / Nivel 3.
 - Un juego rejugable por turnos/rondas con arte y sonidos.
 
 ## 4. Estado actual (MVP)
@@ -102,7 +108,7 @@ Punto clave: **el juego arranca en el menú y opcionalmente entra al lobby**.
 - **Economía:** iniciar con un monto alto, +50 por ronda, deuda en rojo.
 - **Exámenes:** máximo 2 para sacar otro curso → bonus al final.
 - **Guardia al entrar:** pide ID por móvil; si no presentas y corres adentro,
-  el guardia te sigue y te intenta sacar.
+  el guardia te sigue y te intenta sacar. Si se mantiene en Nivel 1, también actúa en Nivel 2.
 - **Salón / balcón:** salvación.
 - **Misiones secundarias** Among Us con recompensas de dinero.
 - **Lobby** estilo Among Us: decides solo vs invitar gente (máx. 4 jugadores).
@@ -110,13 +116,24 @@ Punto clave: **el juego arranca en el menú y opcionalmente entra al lobby**.
   habilidades pasivas — todo comprable.
 - **Espectador** con mascota visible que indica quién te mira.
 - **Consumibles pocos y ocultos** (correr más, IA sin WiFi por un tiempo).
-- **Modo solo:** Guillermo (siempre) + Makyo + Xiomara + Erick.
+- **Modo solo:** Guillermo (siempre — obligatorio) + Makyo + Xiomara + Erick.
   En Nivel 1 no importa la IA de estos NPCs — solo la nota del jugador.
-- **Monedas** en los pisos → máquinas expendedoras → consumibles.
-- **App de pago tipo "Ape"** para dar monedas a compañeros (multiplayer).
+- **5 personajes = 4 jugadores (slots 1-4) + 1 NPC Guillermo (slot 5, obligatorio)** —
+  cada slot tiene un color único: slot 1 🟠 naranja, slot 2 🩷 rosa, slot 3 🟦 azul,
+  slot 4 🟩 verde, slot 5 (Guillermo) 🟪 morado. Claude (mascota) = 🟨 amarillo decorativo.
+  Los colores ayudan con la mecánica: saber quién es el móvil, el mensaje, el avatar.
+- **Monedas** en salones aleatorios (piso 2+, valor aleatorio 6$-25$) → máquinas expendedoras → consumibles.
+- **App de pago = Nope** (parodia de Yape/Plín) para dar monedas a compañeros (multiplayer) y depósito final TRABAJO.
 - **9 salones + 1 salón de administración** (con cámaras).
-- **Planta 1:** área SAE (misiones) + habitacion de preguntas + área de
+- **Planta 1:** área SAE (misiones — económicas) + habitación de preguntas + área de
   descanso (mesas).
+- **Misiones económicas del SAE:** se obtienen en primer piso (planta 1) y se completan
+  durante el trayecto del Nivel 2 o del Nivel 3 (si es posible).
+- **EVA** (solo Nivel 1): app del móvil donde presentas tu idea — en Nivel 2/3 la app
+  responde *"Ya es demasiado tarde para el ingreso de alumnos"*.
+- **Nivel 2 + stun:** consumible incapacitador para incapacitar al guardia por 5-10 s.
+- **Manivela del sueño:** círculo en el móvil — mantén click para recargarlo;
+  si se acaba → te duermes → fallas. Pantalla oscurece progresivamente en los bordes.
 
 ---
 
@@ -137,21 +154,27 @@ de juego — menú → lobby → exploración → examen → pago → lobby.
 ### Fase A — Escenario exterior (cenital)
 
 - Todos aparecen **fuera del instituto**, en **vista cenital**.
-- Hay que caminar hasta el **salón de examen** (random, misma para todos).
-- Exploración de monedas/consumibles secretos — **~30 segundos** antes del examen.
+- Hay que caminar hasta el **salón de examen** (aleatorio, misma para todos).
+- Exploración de consumibles secretos — **~30 segundos** antes del examen
+  (poco — casi nada; lo más común es el consumible Claude +4 tokens IA).
 - Si llegas tarde → se reducen los puntos (**-10% por 5 s tarde, máx -50%**).
 
-### Fase B — Examen (primera persona)
+### Fase B — Examen en primera persona (FNAF 2)
 
 - **2 exámenes:** 1 obligatorio + 1 bonus (el bonus paga la bonificación final).
 - **10 preguntas** · **4 tokens de IA** (Claude) por defecto.
 - **Vista primera persona** cuando estás **sentado** en el aula.
 - En vez de cámaras, se ve **el móvil** — la pantalla del móvil es la vista.
-- **Manivela del sueño:** sin darle a la pantalla, se oscurece de arriba a abajo
-  → se apaga totalmente → fallas.
+- **Manivela del sueño (estilo FNAF 2):**
+  - Hay un **círculo en la parte del móvil** — manteniendo el click se recarga.
+  - Si el círculo se acaba → **te duermes** → fallas.
+  - La pantalla **se oscurece progresivamente en los bordes** (vignette): cada
+    vez que el círculo baja, los bordes se vuelven más oscuros poco a poco.
 - **NPC Guillermo** justo detrás: frases graciosas y a veces gira la respuesta.
 - Si tardía: -10% por 5 s tarde.
-- Mascota = **Claude** — durante el examen la mascot del móvil aparece en pantalla.
+- Mascota = **Claude** (🟨 amarillo) — durante el examen la mascot del móvil aparece en pantalla.
+- **EVA (solo Nivel 1):** app del móvil donde presentas tu idea — en Nivel 2/3 la
+  app responde *"Ya es demasiado tarde para el ingreso de alumnos"*.
 
 ### Fase C — Después del examen
 
@@ -160,7 +183,8 @@ de juego — menú → lobby → exploración → examen → pago → lobby.
 
 ### Fase D — Pago final y retorno al lobby
 
-- **Phone screen** con "TRABAJO" — motivo (aprobado/aprobado bonus/etc.).
+- **Phone screen** en la app **Nope** (parodia de Yape/Plín) con "TRABAJO" — motivo
+  (aprobado/aprobado bonus/etc.).
 - Tras aceptar → **todos vuelven al lobby**. Para irse — todos deben estar fuera y en el lobby.
 - En el lobby se puede comprar en la tienda.
 
@@ -169,15 +193,18 @@ de juego — menú → lobby → exploración → examen → pago → lobby.
 - 2 pisos de estacionamiento + 11 hacia arriba (13). No todos los pisos se usan.
 - Cada piso: pasillos, acceso a baños, posibles apariciones de consumibles.
 - **9 salones + 1 salón de administración** (con cámaras, etc.).
-- **Planta 1:** sin salones — área SAE (misiones) + habitación para preguntas + área con mesas.
-- **Eventos** ocurren en diversos pisos; se puede acceder a salones para buscar monedas.
+- **Planta 1:** sin salones — área SAE (misiones económicas) + habitación para preguntas + área con mesas.
+- **Salones en pisos 2+** (no en piso 1). Las **máquinas expendedoras** viven en salones/pasillos (pisos 2+).
 
 ### Economía
 
 - Dinero inicial: **100** (configurable) · +50 por ronda.
 - Deuda en rojo (si lo no alcanza).
-- Monedas: **2/partida** (5-25 por moneda, aleatorio) — máquinas expendedoras → consumibles.
-- Opción: apps de pago tipo "Ape" (Yape/Plin) para enviar monedas a compañeros.
+- Monedas: aparecen en **salones aleatorios** (pisos 2+, nunca en piso 1) —
+  cantidad **2-3** por partida (valor aleatorio: 6$, 13$, 25$, etc.) — máquinas
+  expendedoras → consumibles.
+- **App de pago = Nope** (parodia de Yape/Plín) — depósito final TRABAJO +
+  envío de monedas a compañeros (multiplayer).
 
 ### Valores por defecto del Nivel 1
 
@@ -189,40 +216,110 @@ de juego — menú → lobby → exploración → examen → pago → lobby.
 | Preguntas por examen            | 10                |
 | Tokens de IA                    | 4 (máx. 8 con Claude consumible) |
 | Batería por pregunta            | 2%                |
-| Monedas por partida             | 2 (5-25 cada una) |
 | Consumibles máx. por partida    | 2                 |
 | Máx. jugadores                  | 4                 |
 | Dinero inicial                  | 100               |
+| Monedas por partida             | 2-3 (6$-25$)      |
 
 ### Qué NO va en Nivel 1 (diferido)
 
 - Multijugador/lobby (Sprint 5-6)
-- Tienda, accesorios, ropa y habilidades pasivas
-- Roles secretos, mascota Claude en la tienda
-- Consumibles escondidos en todos los pisos (solo 2 máx. por partida)
+- Tienda, accesorios, ropa y habilidades pasivas (las tienda y habilidades pasivas
+  corresponden a Nivel 2+)
+- Roles secretos (misiones Among Us) — mapa completo de roles posterior
 - IA profunda de NPCs (solo roster estático)
-
-### Pendiente / por definir
-
-- Mecánica exacta de la manivela (¿por tick o continuous?).
-- Guardia + ID del primer diseño — pendiente de confirmar.
-- En qué pisos aparecen las monedas (default: salón aleatorio + pasillos).
-- App "Ape" — Yape/Plin o solo flavor.
+- EVA expirado (vuelve en Nivel 1 únicamente)
 
 ### Checklist Nivel 1
 
 - [ ] Escenario exterior (cenital, fuera del instituto)
 - [ ] Salón de examen random pero idéntico para todos
-- [ ] Exploración pre-examen (~30 s) — monedas + consumibles
+- [ ] Exploración pre-examen (~30 s) — consumibles
 - [ ] Penalización por llegar tarde (-10% / 5 s, máx -50%)
 - [ ] Primera persona al sentarse (móvil como vista)
-- [ ] Manivela del sueño (pantalla se oscurece → falla)
+- [ ] Manivela del sueño (círculo que se recarga con click; vignette)
 - [ ] Examen obligatorio + bonus (10 preguntas + 4 tokens de IA/Claude)
 - [ ] Guillermo — frases graciosas + respuesta a veces
 - [ ] Penalización de examen por retraso
-- [ ] Phone screen "TRABAJO" + motivo
+- [ ] EVA — solo Nivel 1 (app de idea; expira en Nivel 2/3)
+- [ ] Phone screen "TRABAJO" + motivo (app Nope)
 - [ ] Volver al lobby — todos fuera y en el lobby para salir
 - [ ] Espectador si desapruebas / atrapan
-- [ ] 4 NPCs: Guillermo / Makyo / Xiomara / Erick (Claude = mascot)
+- [ ] 4 NPCs: Guillermo / Makyo / Xiomara / Erick (Claude = mascot 🟨 amarillo) · slots 1-5 con colores únicos
 - [ ] Max 4 jugadores
 - [ ] README de Nivel 1 + concept
+
+---
+
+## 9. Nivel 2 — infiltración del edificio
+
+### Fase A — Entrada (creativas)
+
+- **Saltar un muro** — habilidad **"Salto de muro"** (tienda) + consumible (cuerda).
+- **Ventana rota / techo** — habilidad **"Escalada"** (tienda) o consumible (escalera).
+- **Puerta rota / ventilación** — habilidad **"Acceso forzoso"** o consumible **"Clavado"** + linterna.
+- **Artefacto/robot de auto-salto** — consumible **"Pico de techo"** (lanzador/visera).
+
+### Fase B — Infiltración
+
+- **Guardia patrulla** (si se mantiene en Nivel 1, también actúa aquí) — sigilo.
+- **Stun del guardia:** consumible **"Incapacitador"** (flash/flecha) — incapacita
+  al guardia por **5-10 s** → escapar más fácilmente.
+- **Habitantes del edificio** (profesores/conserjes por la noche) patrullan con
+  **rutas aleatorias** — evitarlos.
+- **Visión reducida:** al ocultarse, pantalla oscurece dejando círculo central difuminado.
+- **Cable de carga:** cables en puntos del mapa recargan el móvil (batería-linterna).
+- **EVA expirado** — si presentas tu idea: *"Ya es demasiado tarde para el ingreso de alumnos"*.
+
+### Fase C — Misiones económicas del SAE
+
+- **Obtener** en SAE (planta 1 — primera habitación).
+- **Completar** durante el trayecto del Nivel 2 (o Nivel 3 si es posible).
+- Ejemplos: recolectar $25 en monedas (salones aleatorios), comprar un consumible en
+  la expendedora, llegar a $150 de dinero, escapar sin ser detectado.
+- Cada misión completada **paga un bono** (dinero/monedas adicionales).
+
+### Valores por defecto del Nivel 2
+
+| Parámetro                       | Valor por defecto |
+| ------------------------------- | ----------------- |
+| Monedas por partida             | 2-3 (6$-25$)       |
+| Salones aleatorios              | Pisos 2+ (nunca piso 1) |
+| Stun / usos por partida          | 2-3               |
+| Misiones económicas del SAE     | 3-4               |
+| Tiempo patrulla (guardia)       | medio (random)    |
+
+---
+
+## 10. Nivel 3 — administración + escape
+
+### Objetivo y mecánica
+
+- **Objetivo:** alcanza la **salón de administración** (cámaras, control) y **escapa** del edificio
+  antes del cierre.
+- **Misiones del SAE pendientes** se completan aquí.
+- **EVA expirado** — mismo mensaje que en Nivel 2.
+- **Personas dentro:** profesores y conserjes con rutas aleatorias.
+- **Guardia:** si aparece, igual que en Nivel 2.
+- **Cámaras:** sistema de vigilancia (mapa de ruta de patrulla); con habilidad
+  **"Desactivar"** (tienda) se puede anular una cámara.
+- **Escape:** termina al alcanzar el objetivo final (la salida).
+- Bonus de dinero por las misiones del SAE completadas.
+
+### Valores por defecto del Nivel 3
+
+| Parámetro                       | Valor por defecto |
+| ------------------------------- | ----------------- |
+| Monedas por partida             | 2-3 (6$-25$)       |
+| Stun / usos por partida         | 2-3               |
+| Misiones del SAE pendientes     | 1-3               |
+
+### Checklist Nivel 3
+
+- [ ] Salón de administración (con cámaras) alcanzado
+- [ ] Misiones económicas del SAE completadas
+- [ ] Escape antes del cierre
+- [ ] Bonus de dinero por misiones
+- [ ] EVA expirado ("Ya es demasiado tarde")
+- [ ] NPCs dentro siguen patrullando
+- [ ] Stun disponible (si viene del Nivel 2)

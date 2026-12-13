@@ -34,7 +34,8 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 |---------|---------|
 | Nombre | IDT / El Sustitutorio |
 | Género | Terror escolar 2D + sigilo + supervivencia |
-| Vista | Nivel 1 en **primera persona FNAF** → **vista cenital** (Among Us) → vista **lateral** en ciertas situaciones |
+| Niveles | 1: examen FNAF 2 (exterior cenital → primera persona) · 2: infiltración del edificio · 3: administración + escape |
+| Vista | Nivel 1: **cenital exterior** → **primera persona FNAF** (examen) → **cenital Among Us** · Nivel 2/3: **cenital** (infiltración) |
 | Jugadores | Solo (1 + NPCs) · Multijugador (hasta 4 jugadores) |
 | Plataforma | PC (Win/Mac/Linux) |
 | Motor | Godot 4.8 (2D, GL Compatibility) |
@@ -56,15 +57,20 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 1. **Menú** (estilo Among Us) — elegir **solo** o **multiplayer**.
 2. **Lobby** — esperar a los compañeros (máx. 4).
 3. **Nivel 1 — Escenario exterior (cenital):** todos fuera del instituto. Hay
-   **~30 segundos** de exploración para buscar monedas y consumibles secretos.
+   **~30 segundos** de exploración para buscar consumibles.
 4. **Al entrar al salón → primera persona** (sentados); el salón es aleatorio pero
    **la misma para todos**.
-5. **Examen obligatorio + bonus** (1er y 2º).
+5. **Examen obligatorio + bonus** (1er y 2º) — manivela FNAF 2 en el móvil.
 6. **Después del examen** — explorar un poco + salir.
-7. **Pago (phone screen)** — ver en el móvil que te pagan del "trabajo".
+7. **Pago final (phone screen en la app Nope)** — el motivo ("aprobaste el examen", etc.).
 8. **Volver al lobby** (todos deben estar fuera y en el lobby para salir).
-   En el lobby se puede comprar en la tienda.
-9. **Desaprobar o atrapado → espectador** (ver la vista de los demás).
+9. **Nivel 2 — Infiltración del edificio** (por la noche):
+   entrar (salto de muro / ventana / puente / ventilación), esconder del guardia,
+   evitar gente dentro, monedas en salones aleatorios, EVA expirado,
+   misiones económicas del SAE (obtener en planta 1, completar en el trayecto).
+10. **Nivel 3 — Administración + escape** — alcanzar la sala de administración,
+    completar misiones del SAE pendientes, escapar antes del cierre.
+11. **Desaprobar, atrapado o dormido → espectador** (ver la vista de los demás).
 
 ---
 
@@ -75,15 +81,17 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 - Todos aparecen **fuera del instituto**, en **vista cenital**.
 - Hay que caminar hasta el salón de examen.
 - El salón es **aleatorio, pero la misma para todos** en la partida.
-- **Exploración de monedas/consumibles secretos** — ~30 segundos antes del examen.
+- **Exploración de consumibles secretos** — ~30 segundos antes del examen (poco — casi nada).
 - **Si llegas tarde** → se reducen los puntos de examen (-10% por cada 5 s tarde, máx -50%).
 
 ### Fase A — Examen en primera persona (FNAF)
 
 - **Vista primera persona** en el examen.
 - En vez de cámaras, se ve **el móvil** (la pantalla del móvil es la vista).
-- **Manivela del sueño** (tipo "puppet crank"): si no le das a la pantalla, se
-  oscurece de arriba a abajo como los ojos cerrándose; si se apaga totalmente → **fallas**.
+- **Manivela del sueño (estilo FNAF 2):** hay un **círculo en el móvil** —
+  **mantén el click para recargarlo**. Si el círculo se acaba → **te duermes** → **fallas**.
+  La pantalla **se oscurece progresivamente en los bordes** (vignette) — cada vez que el
+  círculo baja, los bordes se vuelven más oscuros poco a poco.
 - **2 exámenes:** 1 **obligatorio** + 1 **bonus extra**. El bonus paga la bonificación final.
 - **NPC Guillermo** justo detrás del jugador: dice **frases graciosas** y a veces
   gira la respuesta de la pregunta actual.
@@ -94,12 +102,95 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 - **AI = Claude** siempre que usemos IA en el juego — la mascota es **Claude**.
 - Internet es implícito — no hay indicador "conectado a internet" — las apps en
   el móvil funcionan siempre.
+- **EVA** (solo Nivel 1) — la app del móvil donde presentas tu idea. En Nivel 2/3,
+  si la presentas, la app responde: *"Ya es demasiado tarde para el ingreso de alumnos"*.
 
 ### Fase B — Vista cenital (Among Us)
 
 - Al salir del examen, la vista cambia a **cenital** (top-down) tipo Among Us.
 - El próximo examen vuelve a **primera persona**; luego vuelve a cenital.
 - Al **bajar la escalera** (cambio de piso), la vista se adapta.
+
+---
+
+## Nivel 2 — infiltración del edificio
+
+**Objetivo:** infiltrarte en el edificio por la **noche** (fuera del horario de clases),
+cumplir las **misiones económicas del SAE** (obtenidas en planta 1) y escapar antes
+del cierre.
+
+### Entradas (creativas)
+- **Saltar un muro** — habilidad pasiva **"Salto de muro"** (tienda) + consumible
+  (cuerda improvisada).
+- **Ventana rota / techo** — habilidad **"Escalada"** (tienda) o consumible
+  (cuerdas/escalera improvisada).
+- **Puerta rota / ventilación** — habilidad **"Acceso forzoso"** o consumible
+  **"Clavado"** + linterna para evitar cámaras.
+- **Artefacto/robot de auto-salto** — consumible **"Pico de techo"** (lanzador/visera).
+
+### Guardia + stun
+- El guardia patrulla (si lo dejamos en Nivel 1, también aparece aquí).
+- **Consumibles:** **"Incapacitador"** (flash / flecha) — incapacita al guardia
+  por **5-10 s** → escapar más fácilmente.
+
+### Personas dentro + rondas
+- Los habitantes (profesores/conserjes) patrullan con **rutas aleatorias**.
+- **Cámaras:** visibles como mapa, muestran la ruta de patrulla. Con habilidad
+  **"Desactivar"** (tienda) se puede desactivar una cámara.
+
+### EVA expirado
+- **EVA solo funciona en Nivel 1.** En Nivel 2 y 3, si presentas tu idea, la app
+  responde: *"Ya es demasiado tarde para el ingreso de alumnos"*.
+
+### Monedas en salones aleatorios
+- **Salones aleatorios en pisos 2+** (nunca piso 1 — SAE).
+- Valor aleatorio por moneda: **ej. 6$, 13$, 25$**.
+- **Cantidad:** 2-3 monedas por partida (configurable).
+- Consumibles → máquinas expendedoras.
+
+### Misiones económicas del SAE
+- **Obtener** en planta 1 (primer piso, SAE) — primera habitación del primer piso.
+- **Completar** durante el trayecto del Nivel 2 (o Nivel 3 si es posible).
+- Ejemplos: recolectar $25 en monedas, comprar en expendedora, llegar a $150,
+  escapar sin ser detectado.
+- Cada misión completada **paga un bono**.
+
+### Manivela / carga del móvil
+- La manivela del sueño es Nivel 1; en Nivel 2 no hay examen.
+- El móvil **agota batería** — cables cargadores en puntos del mapa recargan.
+- **Linterna** del móvil (consume batería).
+
+### Valores por defecto Nivel 2
+
+| Parámetro | Valor por defecto |
+| --------- | --------------- |
+| Monedas por partida | 2-3 (6$-25$, aleatorio) |
+| Stun / usos por partida | 2-3 |
+| Misiones económicas del SAE | 3-4 |
+
+---
+
+## Nivel 3 — administración + escape
+
+**Objetivo:** alcanzar el **salón de administración** (cámaras, control) y **escapar**
+del edificio antes del cierre.
+
+- **EVA expirado** — el mensaje es el mismo que en Nivel 2.
+- **Personas dentro:** profesores y conserjes con rutas aleatorias (siguen patrullando).
+- **Guardia:** si aparece, igual.
+- **Cámaras:** sistema de vigilancia — ver la ruta de patrulla; habilidad
+  **"Desactivar"** (tienda) para anular una.
+- **Misiones del SAE:** si quedaron pendientes en Nivel 2, se completan aquí.
+- **Escape:** nivel termina al alcanzar el objetivo final (la salida). El jugador
+  recibe el **bonus de dinero** por las misiones del SAE completadas.
+
+### Valores por defecto Nivel 3
+
+| Parámetro | Valor por defecto |
+| --------- | --------------- |
+| Monedas por partida | 2-3 (6$-25$, aleatorio) |
+| Stun / usos por partida | 2-3 |
+| Misiones del SAE pendientes | 1-3 |
 
 ---
 
@@ -130,24 +221,36 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 - **Al inicio:** un monto alto (por defecto **100**) en los inicios de la partida.
 - **Por ronda/mano:** **+50** de dinero.
 - **Si al final no tienes dinero**, la deuda se muestra **en rojo**.
-- **Monedas** colocadas por ahí (cantidad **2** por partida; valor **5-25** por moneda, aleatorio).
+- **Monedas** en salones aleatorios (pisos 2+, nunca en piso 1) — cantidad **2-3**
+  por partida; valor aleatorio por moneda (**ej. 6$, 13$, 25$**).
   - Las monedas se usan en **máquinas expendedoras** → consumibles.
-  - Opción (multiplayer): las monedas se envían a una **app de pago tipo "Ape"** (Yape/Plin) y se pueden **dar a compañeros**.
-- **Pago final (phone screen)**: en el móvil verás la pantalla de "TRABAJO" con el motivo ("aprobaste el examen", "aprobaste el segundo examen", etc.).
+  - Multiplayer: enviar monedas a compañeros desde la app **Nope**.
+- **Pago final (phone screen en la app Nope)**: recibís el depósito **TRABAJO**
+  (parodia de Yape/Plín) con el motivo ("aprobaste el examen", "aprobaste el segundo examen", etc.).
 - **Exámenes:** máximo 2 — 1 obligatorio + 1 bonus extra. El bonus da la bonificación final.
 
 ---
 
-## Modo solo — NPCs
+## Modo solo — NPCs / 5 personajes + colores
 
-Al jugar **solo** (1 jugador + NPCs), aparecen:
+**4 jugadores (slots 1-4) + 1 NPC Guillermo obligatorio (slot 5) = 5 personajes.**
 
-| NPC | Descripción |
-|-----|-------------|
-| **Guillermo** (siempre) | En el examen dice frases graciosas y a veces te gira la respuesta. |
-| **Makyo** | Se nota que no sabe. |
-| **Xiomara** | Alterada / agitada. |
-| **Erick** | Durmiendo. |
+Cada personaje tiene un **color individual** que ayuda con la mecánica de
+**saber quién es el móvil / el mensaje / el avatar / la posición** (la pantalla del
+móvil, los mensajes y el HUD usan el color del personaje):
+
+| Slot | Color | Personaje (solo = bot) | Función |
+|------|-------|------------------------|---------|
+| **1** | 🟠 naranja | Player 1 (humano en solo) | Slot 1 — inicia la partida |
+| **2** | 🩷 rosa | Makyo (+ bot) | Slot 2 — bot o multiplayer |
+| **3** | 🟦 azul | Xiomara (+ bot) | Slot 3 — bot o multiplayer |
+| **4** | 🟩 verde | Erick (+ bot) | Slot 4 — bot o multiplayer |
+| **5** | 🟪 morado | **Guillermo** (obligatorio NPC) | Slot 5 — siempre presente |
+| — | 🟨 amarillo | **Claude** (mascota del móvil) | Mascota decorativa, no compite con slots |
+
+- **Solo mode:** el humano es Player 1 (🟠 naranja); Makyo/Xiomara/Erick ocupan slots 2/3/4.
+- **Multiplayer:** los 4 slots humanos se asignan automáticamente en orden (1-4).
+- **Mascota Claude:** 🟨 amarillo — mascot decorativa; no compite con los slots.
 
 > **En Nivel 1 no importa la IA de estos NPCs ni sus notas** — solo le importa la nota del jugador.
 
@@ -166,7 +269,7 @@ Estilo **Among Us**:
 
 - **Tienda** (comprar con dinero): accesorios, ropa, **habilidades pasivas**.
 - **Ropa por defecto = descuidada:** el look "normal" es descuidado; vas obligado a usarla.
-- **Mascota/fantasma de espectador = Claude:** al lado, visible; te indica cuándo alguien te está mirando. Decorable con accesorios en tienda.
+- **Mascota/fantasma de espectador = Claude:** al lado, visible (🟨 amarillo); te indica cuándo alguien te está mirando. Decorable con accesorios en tienda.
 
 ---
 
@@ -176,6 +279,9 @@ Estilo **Among Us**:
 - **Sigilo vs. velocidad:** caminar o agachado minimiza ruido; correr genera ondas sonoras y alerta a enemigos cercanos.
 - **Plataformas:** usar altura, obstáculos y saltos para evadir láseres u ganar ventaja.
 - **Disfraz (inspirado en *Hitman*):** una bata de profesor o uniforme de conserje permite pasar frente a un enemigo **una sola vez** antes de que sospeche.
+- **Manivela del sueño (Nivel 1):** círculo en el móvil; mantén click para recargar; si se acaba → duermes → falla. La pantalla oscurece progresivamente en los bordes (vignette).
+- **Stun/Incapacitador (Nivel 2+):** consumible que incapacita al guardia por 5-10 s.
+- **Cable de carga:** los puntos de carga del mapa recargan el móvil (Nivel 2+).
 
 ### Escondites y agitación
 - **Visión reducida:** al ocultarse, la pantalla se oscurece dejando solo un círculo central difuminado.
@@ -203,7 +309,12 @@ Estilo **Among Us**:
 
 - **Internet es implícito** — no necesitamos un indicador; las apps en el móvil funcionan siempre.
 - **IA = Claude** — siempre que usemos IA en el juego, se basa en Claude (o equivalente); la mascota en pantalla es **Claude**.
-- **Tokens de IA** — 4 de 10 preguntas (por defecto). Con un consumible Claude → +4 tokens.
+- **Apps del móvil:**
+  - **Claude** (asistente de IA) — para resolver preguntas en el examen; consume batería.
+  - **EVA** (solo Nivel 1) — presentas tu idea. Nivel 2/3: *"Ya es demasiado tarde para el ingreso de alumnos"*.
+  - **Nope** — app de pago (parodia de Yape/Plín). Depósito final TRABAJO + envío a compañeros.
+  - **Mensajería privada (1 a 1).**
+- **Tokens de IA** — 4 de 10 preguntas (por defecto). Con un consumible Claude → +4 tokens (máx 8).
 - **Asistente de IA:** resolver preguntas difíciles durante el examen. El uso consume batería (2% por pregunta).
 - **Mensajería privada (1 a 1):** sin chat grupal; todo contacto usuario a usuario.
 - **Sonido vs. vibración:** modo sonido = notificaciones emergentes; modo vibración = ocultas (obliga a abrir el teléfono).
@@ -211,11 +322,13 @@ Estilo **Among Us**:
 - **Mensajes trampa con contexto:** notificaciones falsas verosímiles.
 - **Señuelo físico:** dejar el móvil en el escenario y pedir a un compañero que lo llame.
 - **Batería:** linterna, IA y envío de mensajes consumen batería; los cables cargadores en puntos del mapa recargan.
-- **Identificación visual:** cada teléfono se distingue por un **color de pantalla/interfaz único** por jugador.
+- **Identificación visual:** cada teléfono se distingue por un **color de pantalla/interfaz único por slot** (naranja/rosa/azul/verde/morado de Guillermo). El **color del mensaje** coincide con el **color del remitente**. El **color del avatar/HUD** también sigue el color del personaje.
 
 ---
 
-## Roles, castigo y espectador
+## Roles secretos, castigo y espectador
+
+> (Estos son los roles secretos del **juego**, no los roles del equipo de proyecto.)
 
 - **Roles secretos por partida** (misiones secundarias ocultas):
   - *El Becado:* aprobar el examen **sin utilizar la IA** una sola vez.
@@ -240,12 +353,20 @@ Estilo **Among Us**:
 - Evitar un NPC sin ser visto.
 - Completar antes de que la manivela se apague.
 
+### Misiones económicas del SAE (primer piso)
+
+- **Obtener** en SAE (planta 1, primera habitación) — la lista está ahí.
+- **Completar** durante el trayecto del Nivel 2 (o Nivel 3 si es posible).
+- Ejemplos: recolectar $25 en monedas, comprar un consumible en expendedora,
+  llegar a $150 de dinero, escapar sin ser detectado. Cada misión paga un bono.
+
 **Items:**
 
-- **Monedas** — encontradas por la partida; usadas en máquinas expendedoras.
-- **Consumibles** (aparición en los pisos + venta en máquinas): correr más rápido, IA del móvil sin WiFi por un tiempo, etc.
+- **Monedas** — encontradas en salones (pisos 2+); usadas en máquinas expendedoras.
+- **Consumibles** (aparición en pisos + venta en máquinas): correr más rápido,
+  IA sin WiFi por un tiempo, incapacitador, linterna.
 - **Accesorios** para decorar la mascota.
-- **App de pago tipo "Ape"** (Yape/Plin) para enviar monedas a compañeros.
+- **App de pago = Nope** — envío de monedas a compañeros (multiplayer).
 
 ---
 
@@ -308,14 +429,16 @@ Ahí se ve: un **fondo de color**, un **círculo personaje** y el movimiento con
 | **4** | Vista cenital tras el examen + salón básico | MVP v0.2 |
 | **5** | Multijugador Host/Cliente (`ENetMultiplayerPeer`) | MVP v0.3 |
 | **6** | Monedas + máquinas expendedoras + SAE | MVP v0.4 |
-| **7** | Tienda + app de pago "Ape" | MVP v0.5 |
+| **7** | Tienda + app de pago Nope | MVP v0.5 |
 | **8** | Pulido, balance, sonidos, locura | MVP v1.0 |
+| **9** | **Nivel 2 — infiltración del edificio** | MVP v1.1 |
+| **10** | **Nivel 3 — administración + escape** | MVP v1.2 |
 
 ### Hoja de ruta
 
 1. **Fase 1 — Nivel 1 (FNAF + 2 exámenes + Guillermo):** menú/lobby → examen FNAF → vista cenital → edificio.
-2. **Fase 2 — Sistemas centrales:** multiplayer, móvil/batería, monedas + máquinas expendedoras, SAE, lobby.
-3. **Fase 3 — Contenido y pulido:** salón de administración, misiones Among Us, tienda, espectador, balanceo.
+2. **Fase 2 — Sistemas centrales:** multiplayer, móvil/batería, monedas + máquinas expendedoras, SAE, Nope, lobby.
+3. **Fase 3 — Contenido y pulido:** Nivel 2 (infiltración), Nivel 3 (administración + escape), tienda, espectador, balanceo.
 
 ---
 
