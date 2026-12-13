@@ -28,8 +28,8 @@ Tecnología_ — nombre ficticio).
 | ---------- | -------------------------------------------------------------------------------------------------------- |
 | Nombre     | IDT / El Sustitutorio                                                                                    |
 | Género     | Terror escolar 2D + sigilo + supervivencia                                                               |
-| Vista      | Nivel 1: **cenital exterior** → **primera persona FNAF** (examen) → **cenital Among Us** (lobby)         |
-| Niveles    | 1: examen FNAF · 2: infiltración del edificio · 3: administración + escape                               |
+| Vista      | Nivel 1: **cenital exterior** → **primera persona FNAF** | Nivel 2/3: **cenital** (cambio de nota / skill check)                                                                  |
+| Niveles    | 1: examen FNAF 2 (manivela) · 2: cambio de nota en computadora · 3: skill check → 7 computadoras + escape |
 | Jugadores  | Solo (1 + NPCs) · Multiplayer hasta 4 jugadores                                                          |
 | Plataforma | PC (Win/Mac/Linux)                                                                                       |
 | Estado     | MVP sin arrancar (stub `main.tscn`) — decisión del equipo pendiente                                      |
@@ -45,12 +45,15 @@ Tecnología_ — nombre ficticio).
    (aleatorio, pero **la misma para todos**) → **primera persona FNAF** → **manivela
    del sueño** → **2 exámenes** (1 obligatorio + 1 bonus) → **pago (app Nope/TRABAJO)**.
 4. **Lobby final del Nivel 1** — todos deben estar fuera y en el lobby para salir.
-5. **Nivel 2 — Infiltración del edificio** (ver § 5) — entrar por la noche,
-   saltar muro, esconderse del guardia, NPC-habitantes, monedas en salones
-   aleatorios, EVA expirado, misiones económicas del SAE (obtener en primer piso,
-   cumplir en el trayecto).
-6. **Nivel 3 — Administración + escape** (ver § 6) — alcanzar la administración,
-   completar misiones del SAE, escapar antes del cierre.
+5. **Nivel 2 — Cambio de nota en computadora** (ver § 5) — cada jugador tiene
+   una computadora (ubicación aleatoria); acceder y cambiar la nota con
+   minijuegos. 1ª/2ª captura = confinado; 3ª captura = pierdes →
+   **opción de aplicar para ser guardia** en Nivel 3.
+6. **Nivel 3 — Escape (skill check circular)** (ver § 6) — completar 7 computadoras
+   (skill check circular tipo DBD) → la puerta principal se abre → escapar.
+   Guardia de la puerta + gente de seguridad patrullan. 1ª/2ª captura = mini-ronda
+   en puntos del mapa (compañeros pueden rescatar); 3ª captura = derrota
+   definitiva → espectador.
 7. **Desaprobar / atrapado / dormido → espectador** (ver la vista de los demás).
 
 ---
@@ -75,7 +78,7 @@ Tecnología_ — nombre ficticio).
   bonificación final).
 - **Cada examen: 10 preguntas · 3 minutos · 4 tokens de IA (Claude)** —
   con consumible Claude: **+4** (máx 8).
-- **Manivela del sueño (tipo FNAF 2):**
+- **Manivela del sueño (tipo FNAF 2) — SOLO NIVEL 1.** En Nivel 2/3 NO se aplica.
   - Hay un **círculo en la parte del móvil** — manteniendo el click se recarga el círculo.
   - Si el círculo se acaba → **te duermes** → fallas.
   - La pantalla **se oscurece progresivamente en los bordes** (vignette): cada vez que el
@@ -129,50 +132,45 @@ Tecnología_ — nombre ficticio).
 
 ---
 
-## 5. Nivel 2 — diseño detallado (infiltración del edificio)
+## 5. Nivel 2 — diseño detallado (cambio de nota en computadora)
 
 ### 5.1 Objetivo y premisa
 
-- **Objetivo:** infiltrarte en el edificio por la **noche (fuera del horario de clases)**,
-  cumplir las **misiones económicas del SAE** (obtenidas en planta 1) y escapar
-  antes del cierre.
-- **Flujo:** menú → lobby → exterior cenital → **Nivel 2** → (**Nivel 3**) → lobby final.
+- **Objetivo:** cambiar la **nota del examen** en una computadora (la nota
+  del jugador).
+- **Cada jugador tiene una ubicación de computadora aleatoria** (los 4 jugadores
+  tienen sus propias computadoras, ubicaciones aleatorias).
+- El jugador debe **acceder a su computadora con minijuegos** y cambiar la nota.
+- **Flujo:** menú → lobby → Nivel 1 → **Nivel 2** → (**Nivel 3**) → lobby final.
 - **EVA está expirada** — si presentas tu idea, la app responde:
   *"Ya es demasiado tarde para el ingreso de alumnos"*.
 - El **guardia** (si lo dejaste en Nivel 1) también aparece en Nivel 2.
 
-### 5.2 Entradas (creativas)
+### 5.2 Entrada (creativas)
 
 El edificio está cerrado — **hay que entrar por una ruta alternativa**. Entradas
 posibles (dependiendo de lo que el jugador tenga):
 
 - **Saltar un muro** — con la habilidad pasiva **"Salto de muro"** comprada en la
-  tienda (+ consumible / cuerda improvisada). Crea una ruta de entrada alterna
-  compatible con escape rápido.
+  tienda (+ consumible / cuerda improvisada).
 - **Ventana rota / techo** — con la habilidad **"Escalada"** (comprada en tienda)
-  o consumible (cuerdas/escalera improvisada). Más lento pero más seguro.
+  o consumible (cuerdas/escalera improvisada).
 - **Puerta rota / ventilación** — con la habilidad **"Acceso forzoso"** o el consumible
   **"Clavado"** + linterna para evitar cámaras.
-- **Artefacto/robot de auto-salto** — si está en tienda: un consumible
-  **"Pico de techo"** — conecta un lanzador/visera que salta la baranda.
-
-> Elegir la entrada es parte de la partida — la ruta elegida cambia el número de
-> fricción, el ruido y las chances de ser descubierto.
+- **Artefacto/robot de auto-salto** — consumible **"Pico de techo"** (lanzador/visera).
 
 ### 5.3 Guardia + stun
 
 - **El guardia patrulla** — sigilo (caminar/agachado) para evitar ser visto.
 - **Stun del guardia (consumible):** con un consumible **"Incapacitador"**
-  (p.ej. en"*flash*" / flecha incapacitante) — el guardia queda **incapacitado
-  por 5-10 s** → **escapar más fácilmente** de él.
-- El guardia busca exhaustivamente los escondites (responden a las alarmas);
-  si el guardia pasa por un escondite, escupe un sonido y abre la puerta.
+  (flash / flecha incapacitante) — el guardia queda **incapacitado por 5-10 s**.
+- El guardia busca exhaustivamente los escondites (responden a las alarmas).
 
 ### 5.4 Personas dentro + rondas
 
-- **Los habitantes del edificio** (profesores/conserjes por la noche) patrullan con
-  **rutas aleatorias** — también hay que evitarlos.
-- **Cámaras:** visibles como mapa — muestran la ruta de patrulla del guardia/habitantes.
+- **Los habitantes del edificio** (profesores/conserjes por la noche) patrullan
+  con **rutas aleatorias** — también hay que evitarlos.
+- **Cámaras:** visibles como mapa — muestran la ruta de patrulla.
 
 ### 5.5 Visión reducida y escondites
 
@@ -191,14 +189,13 @@ posibles (dependiendo de lo que el jugador tenga):
   **nunca en piso 1 (SAE/descanso)**.
 - **Salones aleatorios** — cada moneda en un salón diferente, aleatorio.
 - Valor aleatorio de cada moneda: **ej. 6$, 13$, 25$**.
-- **Cantidad:** 2-3 monedas por partida (configurable).
+- **Cantidad moderada** — ver § 9. **2-3 monedas por partida (configurable).**
 - Las monedas se usan en **máquinas expendedoras** → consumibles.
 
 ### 5.8 Misiones económicas del SAE (en primer piso del edificio)
 
 - **Obtener:** en el SAE hay una **lista de misiones económicas** (la primera
-  habitación del primer piso). El jugador toma la misión → la misión forma
-  parte de la partida.
+  habitación del primer piso).
 - **Completar:** durante el trayecto del Nivel 2 (o Nivel 3 si es posible).
 - Ejemplos:
   - **"Recolección de monedas"** — recolectar $25 de monedas en salones aleatorios.
@@ -207,13 +204,14 @@ posibles (dependiendo de lo que el jugador tenga):
   - **"Escapar sin ser detectado"** — terminar la partida sin estar marcado.
 - Cada misión completada **paga un bono** (dinero/monedas adicionales).
 
-### 5.9 Manivela / móvil (carga)
+### 5.9 Catch mechanics (estilo DBD)
 
-- **La mecánica de cargar el móvil es útil** — el celular del jugador agota
-  batería; **cables cargadores** en puntos del mapa recargan.
-- **Manivela del sueño** (estilo FNAF 2) es en Nivel 1; en Nivel 2 **no hay
-  examen**, pero el móvil sigue funcionando (apps del móvil, IA fuera del examen, linterna).
-- **Linterna del móvil** (carga); consume batería.
+- **1ª captura → confinado** (encerrado en el mapa / mini-modo — compañeros pueden rescatar).
+- **2ª captura → confinado.**
+- **3ª captura → pierdes** — la partida termina — y **se te da la opción de aplicar
+  para ser guardia en el siguiente nivel (Nivel 3)**.
+  - Si aceptas → en Nivel 3 serás **guardia** (tu plaza: capturar a los jugadores).
+  - Si lo rechazas → espectador en Nivel 3 y final.
 
 ### 5.10 Valores por defecto del Nivel 2
 
@@ -222,46 +220,72 @@ posibles (dependiendo de lo que el jugador tenga):
 | Monedas por partida            | **2-3**           | Salones aleatorios piso 2+ (valor 6$-25$) |
 | Stun por partida               | **2-3 usos**      | Incapacitador (5-10 s)              |
 | Valores de misiones del SAE    | **3-4**           | Económicas (dinero/monedas bonus)   |
-| Distancia de patrulla guardia  | **media**         | Configuración                       |
+| Tiempo patrulla (guardia)      | **medio**         | Configuración                       |
 
 ---
 
-## 6. Nivel 3 — diseño detallado (administración + escape)
+## 6. Nivel 3 — diseño detallado (7 computadoras + escape)
 
 ### 6.1 Objetivo y premisa
 
-- **Objetivo:** alcanzar el **salón de administración** (cámaras, control) y
-  **escapar del edificio** antes del cierre.
-- **Flujo:** menú → lobby → Nivel 1 → Nivel 2 → **Nivel 3** → lobby final.
-- **Misiones económicas del SAE:** si quedan pendientes (no completadas en
-  Nivel 2) se cumplen aquí.
-- **EVA expirado** — si presentas tu idea, *"Ya es demasiado tarde para el ingreso de alumnos"*.
+- **Objetivo:** completar **7 computadoras** en el mapa — cuando se completen las 7,
+  **la puerta principal se abre** y se puede **escapar** del edificio.
+- **Skill check circular tipo Dead by Daylight** — cada computadora requiere activarlo
+  con skill check (circular). **Una barra circular se llena** cuando se activa la
+  computadora — cuando se llena → la computadora está lista → cuenta **1/7**.
+- **Estructura similar** al sistema de generadores de DBD, pero con **computadoras**
+  en la institución.
+- **Manivela del sueño NO aplica** — esto es Nivel 3 (no tiene examen).
+- **EVA expirado** — si presentas tu idea: *"Ya es demasiado tarde para el ingreso de alumnos"*.
+- **Sin monedas masivas** — las monedas se usan para cosméticos y máquinas expendedoras,
+  no hay muchas (ver § 9).
 
-### 6.2 Enemigos y cámaras
+### 6.2 Enemies patrullando
 
-- **Salón de administración:** cámaras y personal de control — caminar con
-  sigilo para evitar ser descubierto.
-- **Personas dentro:** profesores y conserjes con rutas aleatorias (también
-  siguen patrullando).
-- **Guardia:** si aparece (si está activo en Nivel 1 y 2) — sigilo + stun.
-- **Cámaras:** sistema de vigilancia (como cámaras internas). El jugador ve
-  la ruta de patrulla; con la habilidad **"Desactivar"** (tienda) puede
-  desactivar una cámara.
+- **Guardia de la puerta** — además de patrullar, **persigue y busca** a los jugadores
+  que no completan sus computadoras ni escapan.
+- **Otros guardianes de seguridad** patrullan con **rutas aleatorias** por el edificio.
+- **Cámaras** — sistema de vigilancia — visibles como mapa — con habilidad
+  **"Desactivar"** (tienda) puede anular una.
+- **Guardia de redención** (si fuiste capturado y aceptaste para ser guardia en Nivel 2) —
+  su plaza es **capturar a los jugadores**.
 
-### 6.3 Escape
+### 6.3 Catch mechanics + mini-rounds
 
-- **Escape:** el nivel termina cuando se alcanza el objetivo final (p.ej. la salida
-  del edificio).
+- **1ª captura → llevar a mini-ronda** — ciertos puntos en el mapa del Nivel 3 (cualquier
+  piso) son **mini-rondas** por cualquier guardia del mapa. Los compañeros pueden
+  rescatar al jugador.
+- **2ª captura → mini-ronda.**
+- **3ª captura → pierdes definitivamente** — el jugador sale de la partida como
+  **espectador**.
+- **Mini-rondas:** mini-actividades en puntos del mapa (cualquier piso) donde un guardia
+  recibe la redención → los compañeros del jugador pueden rescatarlo.
+
+### 6.4 Escape
+
+- El nivel termina cuando se alcanza el objetivo final — completar las 7 computadoras
+  → abrir la puerta principal → escapar del edificio.
 - El jugador recibe el **bonus de dinero** por las misiones económicas del SAE
   completadas.
 
-### 6.4 Valores por defecto del Nivel 3
+### 6.5 Redención (guardas)
+
+- **Si perdiste en Nivel 2 (3ª captura)** — te da la opción de **aplicar para ser guardia**
+  en el siguiente nivel (Nivel 3).
+- Si eres aceptado → **serás guardia en Nivel 3** (tu plaza es **capturar a los jugadores**).
+- **Si al final ganan los guardias** → el que era guardia o los que eran guardias
+  **ganaran dinero por su pago al ser guardias** por cumplir esa labor.
+- El pago como guardia es **menor** que ganar como estudiante — es la **manera de redención**
+  para los que pierden en el segundo nivel.
+
+### 6.6 Valores por defecto del Nivel 3
 
 | Parámetro                       | Valor por defecto | Notas                                |
 | ------------------------------- | ----------------- | ------------------------------------ |
+| Computadoras a completar        | **7**             | Skill check circular (DBD-style)     |
 | Monedas por partida             | **2-3**           | Salones aleatorios piso 2+           |
-| Stun por partida                | **2-3 usos**      | Incapacitador                        |
-| Valores de misiones del SAE     | **3-4**           | Económicas (bonus de dinero)         |
+| Stun / usos por partida         | **2-3**           | Incapacitador                        |
+| Misiones del SAE pendientes     | **1-3**           | Económicas (bonus de dinero)         |
 
 ---
 
@@ -278,6 +302,13 @@ posibles (dependiendo de lo que el jugador tenga):
 - Los **eventos** ocurren en diversos pisos; se puede acceder a los salones para
   buscar **monedas** (Pisos 2+).
 - Las **máquinas expendedoras** se encuentran en salones/pasillos (Pisos 2+).
+- **Nivel 2 — computadoras:** cada jugador tiene una **computadora** en una ubicación
+  aleatoria (cualquier piso, piso 2+), donde se cambia la nota con minijuegos.
+- **Nivel 3 — computadoras + puerta:** hay **7 computadoras** en el mapa (cada una en
+  un punto conocido — en cualquier piso) + la **puerta principal** (en planta fina).
+  Cuando se completen las 7 computadoras → la puerta se abre.
+- **Nivel 3 — mini-rondas:** ciertos puntos del mapa (cualquier piso) son mini-rondas
+  para cualquier guardia del mapa.
 
 ---
 
@@ -299,8 +330,12 @@ posibles (dependiendo de lo que el jugador tenga):
 - **Por ronda/mano:** **+50** de dinero.
 - **Deuda insuficiente al final:** se muestra **en rojo**.
 - **Monedas** — aparecen en **salones aleatorios** en pisos 2+ (**nunca en piso 1**):
-  - **Cantidad:** 2-3 monedas por partida (valor aleatorio: 6$, 13$, 25$, etc.).
-  - Usadas en **máquinas expendedoras** → consumibles.
+  - **Cantidad moderada:** 2-3 monedas por partida (valor aleatorio: 6$, 13$, 25$, etc.).
+  - Se usan en **máquinas expendedoras** → consumibles **Y en cosméticos** (tienda).
+  - **Por qué moderado:** si las monedas se consiguen muy rápido o muy fáciles, no hay
+    tanta rejugabilidad. Los **precios de las cosas son algo moderados** (no bajos ni exagerados)
+    para poder **rejugable y conseguir suficientes monedas para los cosméticos**.
+  - **Filosofía similar a Dead by Daylight:** poca cantidad, precios moderados.
 - **App de pago = Nope (parodia de Yape/Plín):**
   - **Pago final (TRABAJO):** depósito en la app Nope en la pantalla del móvil, con motivo
     ("aprobaste el examen", "aprobaste el segundo examen", etc.).
@@ -406,6 +441,31 @@ Estilo **Among Us**:
 - **Incapacitador:** consumible que incapacita al guardia por 5-10 s — permite escapar
   más fácilmente.
 
+### Skill check circular (Nivel 3) — DBD-style
+
+- **Circular skill check** para activar las computadoras: una barra circular que se
+  llena mientras se activa la computadora. Al completarse → computadora lista → **1/7**.
+- Cuando se completen las **7 computadoras** → la **puerta principal se abre** → escape.
+- Estructura similar al sistema de generadores de Dead by Daylight, pero con
+  **computadoras** en la institución.
+
+### Mini-rondas (Nivel 3)
+
+- Al ser atrapado en Nivel 3, el jugador va a un **mini-ronda** en puntos del mapa
+  (cualquier piso) — recibiendo la atención de cualquier guardia.
+- Los **compañeros pueden rescatar** al jugador.
+- **3ª captura → derrota definitiva** — el jugador queda como espectador.
+
+### Redención — guardias (Nivel 3)
+
+- **Si perdiste en Nivel 2** (3ª captura) → te da la opción de **aplicar para ser guardia**
+  en Nivel 3 ("¿Aplicar para ser guardia?").
+- Si eres aceptado → **serás guardia** (tu plaza: **capturar a los jugadores**).
+- **Si al final ganan los guardias** → el que era guardia o los que eran guardias
+  **ganarán dinero por su pago al ser guardias** y por cumplir esa labor.
+- El pago como guardia es **menor** que ganar como estudiante — es la **manera de
+  redención** para los que pierden en el segundo nivel.
+
 ---
 
 ## 14. El sistema del celular (apps + IA)
@@ -486,7 +546,7 @@ Estilo **Among Us**:
 | LibreSprite | Animaciones de sprites | libresprite.org |
 | Inkscape | Iconos/logos | inkscape.org |
 
-### Nivel 2+ (más contenido — infiltración, escape, misiones SAE)
+### Nivel 2+ (más contenido — cambio de nota, escape, misiones SAE)
 
 | Herramienta | Uso | Link |
 | ----------- | --- | ---- |
@@ -536,14 +596,14 @@ Estilo **Among Us**:
 | **6**    | Monedas + máquinas expendedoras + SAE                               | MVP v0.4             |
 | **7**    | Tienda + app de pago Nope                                            | MVP v0.5             |
 | **8**    | Pulido, balance, sonidos, locura                                    | MVP v1.0             |
-| **9**    | **Nivel 2 — infiltración del edificio**                             | MVP v1.1             |
-| **10**   | **Nivel 3 — administración + escape**                               | MVP v1.2             |
+| **9**    | **Nivel 2 — cambio de nota en computadora**                          | MVP v1.1             |
+| **10**   | **Nivel 3 — skill check → 7 computadoras + escape**                 | MVP v1.2             |
 
 ### Hoja de ruta
 
 1. **Fase 1 — Nivel 1 (FNAF + 2 exámenes + Guillermo):** menú/lobby → examen FNAF → vista cenital → edificio.
 2. **Fase 2 — Sistemas centrales:** multiplayer, móvil/batería, monedas + máquinas expendedoras, SAE, Nope, lobby.
-3. **Fase 3 — Contenido y pulido:** Nivel 2 (infiltración), Nivel 3 (administración + escape), tienda, espectador, balanceo.
+3. **Fase 3 — Contenido y pulido:** Nivel 2 (cambio de nota), Nivel 3 (skill check → 7 computadoras + escape), tienda, espectador, balanceo.
 
 ---
 

@@ -34,8 +34,8 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 |---------|---------|
 | Nombre | IDT / El Sustitutorio |
 | Género | Terror escolar 2D + sigilo + supervivencia |
-| Niveles | 1: examen FNAF 2 (exterior cenital → primera persona) · 2: infiltración del edificio · 3: administración + escape |
-| Vista | Nivel 1: **cenital exterior** → **primera persona FNAF** (examen) → **cenital Among Us** · Nivel 2/3: **cenital** (infiltración) |
+| Niveles | 1: examen FNAF (exterior cenital → primera persona) · 2: cambio de nota en computadora · 3: skill check → 7 computadoras + escape |
+| Vista | Nivel 1: **cenital exterior** → **primera persona FNAF** (examen) → **cenital Among Us** · Nivel 2/3: **cenital** (cambio de nota / skill check) |
 | Jugadores | Solo (1 + NPCs) · Multijugador (hasta 4 jugadores) |
 | Plataforma | PC (Win/Mac/Linux) |
 | Motor | Godot 4.8 (2D, GL Compatibility) |
@@ -60,16 +60,18 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
    **~30 segundos** de exploración para buscar consumibles.
 4. **Al entrar al salón → primera persona** (sentados); el salón es aleatorio pero
    **la misma para todos**.
-5. **Examen obligatorio + bonus** (1er y 2º) — manivela FNAF 2 en el móvil.
+5. **Examen obligatorio + bonus** (1er y 2º) — manivela FNAF 2 en el móvil (SOLO Nivel 1).
 6. **Después del examen** — explorar un poco + salir.
 7. **Pago final (phone screen en la app Nope)** — el motivo ("aprobaste el examen", etc.).
 8. **Volver al lobby** (todos deben estar fuera y en el lobby para salir).
-9. **Nivel 2 — Infiltración del edificio** (por la noche):
-   entrar (salto de muro / ventana / puente / ventilación), esconder del guardia,
-   evitar gente dentro, monedas en salones aleatorios, EVA expirado,
-   misiones económicas del SAE (obtener en planta 1, completar en el trayecto).
-10. **Nivel 3 — Administración + escape** — alcanzar la sala de administración,
-    completar misiones del SAE pendientes, escapar antes del cierre.
+9. **Nivel 2 — Cambio de nota en computadora** (ver § Nivel 2):
+   cada jugador tiene una computadora (ubicación aleatoria) y debe acceder
+   con minijuegos y cambiar la nota; si te atrapan — 1ª/2ª captura te encerrarán,
+   3ª captura te hace perder — y te da la opción de **aplicar para ser guardia** en Nivel 3.
+10. **Nivel 3 — Skill check circular → escapar** (ver § Nivel 3):
+    completar **7 computadoras** con skill check circular (DBD-style) → la puerta principal
+    se abre → escape. Guardia de la puerta + seguridad patrullan; 1ª/2ª captura te lleva a
+    mini-ronda (compañeros pueden rescatar); 3ª captura te hace perder definitivamente.
 11. **Desaprobar, atrapado o dormido → espectador** (ver la vista de los demás).
 
 ---
@@ -88,10 +90,10 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 
 - **Vista primera persona** en el examen.
 - En vez de cámaras, se ve **el móvil** (la pantalla del móvil es la vista).
-- **Manivela del sueño (estilo FNAF 2):** hay un **círculo en el móvil** —
+- **Manivela del sueño (estilo FNAF 2) — SOLO NIVEL 1:** hay un **círculo en el móvil** —
   **mantén el click para recargarlo**. Si el círculo se acaba → **te duermes** → **fallas**.
   La pantalla **se oscurece progresivamente en los bordes** (vignette) — cada vez que el
-  círculo baja, los bordes se vuelven más oscuros poco a poco.
+  círculo baja, los bordes se vuelven más oscuros poco a poco. En Nivel 2/3 NO aplica.
 - **2 exámenes:** 1 **obligatorio** + 1 **bonus extra**. El bonus paga la bonificación final.
 - **NPC Guillermo** justo detrás del jugador: dice **frases graciosas** y a veces
   gira la respuesta de la pregunta actual.
@@ -113,52 +115,26 @@ el celular/IA, las delaciones entre compañeros y las persecuciones finales.
 
 ---
 
-## Nivel 2 — infiltración del edificio
+## Nivel 2 — cambio de nota en computadora
 
-**Objetivo:** infiltrarte en el edificio por la **noche** (fuera del horario de clases),
-cumplir las **misiones económicas del SAE** (obtenidas en planta 1) y escapar antes
-del cierre.
+**Objetivo:** cambiar la **nota del examen** en una computadora. Cada jugador tiene
+una **computadora** en una ubicación **aleatoria** (el jugador sabe su ubicación).
+Debe **acceder con minijuegos** y cambiar la nota.
 
-### Entradas (creativas)
-- **Saltar un muro** — habilidad pasiva **"Salto de muro"** (tienda) + consumible
-  (cuerda improvisada).
-- **Ventana rota / techo** — habilidad **"Escalada"** (tienda) o consumible
-  (cuerdas/escalera improvisada).
-- **Puerta rota / ventilación** — habilidad **"Acceso forzoso"** o consumible
-  **"Clavado"** + linterna para evitar cámaras.
-- **Artefacto/robot de auto-salto** — consumible **"Pico de techo"** (lanzador/visera).
-
-### Guardia + stun
-- El guardia patrulla (si lo dejamos en Nivel 1, también aparece aquí).
-- **Consumibles:** **"Incapacitador"** (flash / flecha) — incapacita al guardia
-  por **5-10 s** → escapar más fácilmente.
-
-### Personas dentro + rondas
-- Los habitantes (profesores/conserjes) patrullan con **rutas aleatorias**.
-- **Cámaras:** visibles como mapa, muestran la ruta de patrulla. Con habilidad
-  **"Desactivar"** (tienda) se puede desactivar una cámara.
-
-### EVA expirado
-- **EVA solo funciona en Nivel 1.** En Nivel 2 y 3, si presentas tu idea, la app
-  responde: *"Ya es demasiado tarde para el ingreso de alumnos"*.
-
-### Monedas en salones aleatorios
-- **Salones aleatorios en pisos 2+** (nunca piso 1 — SAE).
-- Valor aleatorio por moneda: **ej. 6$, 13$, 25$**.
-- **Cantidad:** 2-3 monedas por partida (configurable).
-- Consumibles → máquinas expendedoras.
-
-### Misiones económicas del SAE
-- **Obtener** en planta 1 (primer piso, SAE) — primera habitación del primer piso.
-- **Completar** durante el trayecto del Nivel 2 (o Nivel 3 si es posible).
-- Ejemplos: recolectar $25 en monedas, comprar en expendedora, llegar a $150,
-  escapar sin ser detectado.
-- Cada misión completada **paga un bono**.
-
-### Manivela / carga del móvil
-- La manivela del sueño es Nivel 1; en Nivel 2 no hay examen.
-- El móvil **agota batería** — cables cargadores en puntos del mapa recargan.
-- **Linterna** del móvil (consume batería).
+- **Entrada (creativas):** el edificio está cerrado — hay que entrar por ruta
+  alternativa:
+  - **Saltar un muro** — habilidad **"Salto de muro"** (tienda) + consumible (cuerda).
+  - **Ventana rota / techo** — habilidad **"Escalada"** (tienda) o consumible (escalera).
+  - **Puerta rota / ventilación** — habilidad **"Acceso forzoso"** o consumible **"Clavado"** + linterna.
+  - **Artefacto/robot de auto-salto** — consumible **"Pico de techo"** (lanzador/visera).
+- **Guardia + stun:** el guardia patrulla (si se mantiene en Nivel 1, también aparece).
+  Consumibles **"Incapacitador"** (flash/flecha) incapacitan al guardia por 5-10 s.
+- **Personas dentro:** profesores/conserjes patrullan con rutas aleatorias.
+- **Visión reducida:** al ocultarse, la pantalla se oscurece dejando círculo central difuminado.
+- **EVA expirado** — si presentas tu idea: *"Ya es demasiado tarde para el ingreso de alumnos"*.
+- **Monedas:** salones aleatorios en piso 2+, **valor aleatorio 6$-25$**, moderados (2-3 por partida).
+- **Misiones económicas del SAE** — se obtienen en planta 1, se completan en el trayecto del Nivel 2 o 3.
+- **Catch mechanics (estilo DBD):** 1ª captura → confinado; 2ª captura → confinado; 3ª captura → **pierdes** → te da la opción de **aplicar para ser guardia** en Nivel 3.
 
 ### Valores por defecto Nivel 2
 
@@ -167,30 +143,46 @@ del cierre.
 | Monedas por partida | 2-3 (6$-25$, aleatorio) |
 | Stun / usos por partida | 2-3 |
 | Misiones económicas del SAE | 3-4 |
+| 3ª captura | pierdes → aplicar para guardia |
 
----
+## Nivel 3 — skill check circular → escape
 
-## Nivel 3 — administración + escape
+**Objetivo:** completar **7 computadoras** en el mapa. Cuando se completen las 7,
+**la puerta principal se abre** y se puede **escapar** del edificio.
 
-**Objetivo:** alcanzar el **salón de administración** (cámaras, control) y **escapar**
-del edificio antes del cierre.
-
-- **EVA expirado** — el mensaje es el mismo que en Nivel 2.
-- **Personas dentro:** profesores y conserjes con rutas aleatorias (siguen patrullando).
-- **Guardia:** si aparece, igual.
-- **Cámaras:** sistema de vigilancia — ver la ruta de patrulla; habilidad
-  **"Desactivar"** (tienda) para anular una.
-- **Misiones del SAE:** si quedaron pendientes en Nivel 2, se completan aquí.
-- **Escape:** nivel termina al alcanzar el objetivo final (la salida). El jugador
-  recibe el **bonus de dinero** por las misiones del SAE completadas.
+- **Skill check circular tipo Dead by Daylight** — cada computadora requiere activarlo
+  con skill check circular: una barra se llena mientras se activa. Cuando se llena →
+  computadora lista → **1/7**. Estructura similar a los generadores de DBD, pero con
+  computadoras en la institución.
+- **Manivela del sueño NO aplica** (solo Nivel 1).
+- **EVA expirado** — mismo mensaje que Nivel 2.
+- **Enemigos:**
+  - **Guardia de la puerta** — patrullando, persiguiendo, buscando.
+  - **Otros guardias de seguridad** — rutas aleatorias por el edificio.
+  - **Guardia de redención** (si fuiste capturado y aceptaste para ser guardia en Nivel 2) —
+    su plaza es **capturar a los jugadores**.
+- **Cámaras:** visibles como mapa; habilidad **"Desactivar"** (tienda) para anular una.
+- **Catch mechanics + mini-rondas:** 1ª captura → llevado a **mini-ronda** en ciertos puntos
+  del mapa (cualquier piso) recibiendo atención de cualquier guardia del mapa — compañeros
+  pueden rescatar. 2ª captura → mini-ronda. 3ª captura → **pierdes definitivamente** y quedas
+  como espectador.
+- **Redención — guardias:** tras perder en Nivel 2, te da la opción de **aplicar para ser
+  guardia**; si eres aceptado → eres guardia en Nivel 3 (plaza: capturar a los jugadores).
+  Si al final ganan los guardias, ganan dinero por su pago — **menor** que ganar como
+  estudiante — pero es la redención para los que pierden en el segundo nivel.
+- **Misiones del SAE pendientes:** se completan aquí.
+- **Escape:** nivel termina al alcanzar el objetivo final (la puerta principal abierta). El
+  jugador recibe el **bonus de dinero** por las misiones del SAE completadas.
 
 ### Valores por defecto Nivel 3
 
 | Parámetro | Valor por defecto |
 | --------- | --------------- |
+| Computadoras a completar | 7 |
 | Monedas por partida | 2-3 (6$-25$, aleatorio) |
 | Stun / usos por partida | 2-3 |
 | Misiones del SAE pendientes | 1-3 |
+| 3ª captura | derrota definitiva → espectador |
 
 ---
 
@@ -221,9 +213,11 @@ del edificio antes del cierre.
 - **Al inicio:** un monto alto (por defecto **100**) en los inicios de la partida.
 - **Por ronda/mano:** **+50** de dinero.
 - **Si al final no tienes dinero**, la deuda se muestra **en rojo**.
-- **Monedas** en salones aleatorios (pisos 2+, nunca en piso 1) — cantidad **2-3**
-  por partida; valor aleatorio por moneda (**ej. 6$, 13$, 25$**).
-  - Las monedas se usan en **máquinas expendedoras** → consumibles.
+- **Monedas** en salones aleatorios (pisos 2+, nunca en piso 1) — **cantidad moderada**,
+  **2-3** por partida; valor aleatorio por moneda (**ej. 6$, 13$, 25$**).
+  - Las monedas se usan en **máquinas expendedoras** → consumibles **Y en tienda** → cosméticos.
+  - **Moderado:** si se consiguen muy rápido o muy fáciles → menos rejugabilidad. Los
+    precios de las cosas son moderados (no bajos ni exagerados) — similar a Dead by Daylight.
   - Multiplayer: enviar monedas a compañeros desde la app **Nope**.
 - **Pago final (phone screen en la app Nope)**: recibís el depósito **TRABAJO**
   (parodia de Yape/Plín) con el motivo ("aprobaste el examen", "aprobaste el segundo examen", etc.).
@@ -282,6 +276,15 @@ Estilo **Among Us**:
 - **Manivela del sueño (Nivel 1):** círculo en el móvil; mantén click para recargar; si se acaba → duermes → falla. La pantalla oscurece progresivamente en los bordes (vignette).
 - **Stun/Incapacitador (Nivel 2+):** consumible que incapacita al guardia por 5-10 s.
 - **Cable de carga:** los puntos de carga del mapa recargan el móvil (Nivel 2+).
+- **Skill check circular (Nivel 3):** barra circular tipo Dead by Daylight que se llena
+  mientras se activa la computadora. Completarla → computadora lista (1/7). 7/7 → puerta principal → escape.
+- **Mini-rondas (Nivel 3):** al ser atrapado, llevar a ciertos puntos del mapa (cualquier
+  piso) donde ocurre una mini-ronda por cualquier guardia del mapa — compañeros pueden
+  rescatar al jugador. 3ª captura → derrota definitiva → espectador.
+- **Redención — guardias (post-Nivel 2):** si perdiste en Nivel 2 (3ª captura) → opción
+  de **aplicar para ser guardia** en Nivel 3. Si eres aceptado → eres guardia en Nivel 3
+  (plaza: capturar a los jugadores). Si ganan los guardias, cobran por esa labor — menor
+  que ganar como estudiante — pero es la redención para los que pierden en Nivel 2.
 
 ### Escondites y agitación
 - **Visión reducida:** al ocultarse, la pantalla se oscurece dejando solo un círculo central difuminado.
@@ -431,14 +434,14 @@ Ahí se ve: un **fondo de color**, un **círculo personaje** y el movimiento con
 | **6** | Monedas + máquinas expendedoras + SAE | MVP v0.4 |
 | **7** | Tienda + app de pago Nope | MVP v0.5 |
 | **8** | Pulido, balance, sonidos, locura | MVP v1.0 |
-| **9** | **Nivel 2 — infiltración del edificio** | MVP v1.1 |
-| **10** | **Nivel 3 — administración + escape** | MVP v1.2 |
+| **9** | **Nivel 2 — cambio de nota en computadora** | MVP v1.1 |
+| **10** | **Nivel 3 — skill check → 7 computadoras + escape** | MVP v1.2 |
 
 ### Hoja de ruta
 
 1. **Fase 1 — Nivel 1 (FNAF + 2 exámenes + Guillermo):** menú/lobby → examen FNAF → vista cenital → edificio.
 2. **Fase 2 — Sistemas centrales:** multiplayer, móvil/batería, monedas + máquinas expendedoras, SAE, Nope, lobby.
-3. **Fase 3 — Contenido y pulido:** Nivel 2 (infiltración), Nivel 3 (administración + escape), tienda, espectador, balanceo.
+3. **Fase 3 — Contenido y pulido:** Nivel 2 (cambio de nota), Nivel 3 (skill check → 7 computadoras + escape), tienda, espectador, balanceo.
 
 ---
 

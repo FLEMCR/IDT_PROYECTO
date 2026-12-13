@@ -38,12 +38,13 @@ la trampa de usar el móvil.
   como vista de cámaras, manivela del sueño con círculo que se recarga con click,
   2 exámenes: uno obligatorio y uno bonus, EVA app de presentación de idea solo en Nivel 1)
   seguido de **vista cenital tipo Among Us** al salir del examen.
-- **Nivel 2 — infiltración del edificio:** entrar por la noche (salto de muro, ventana,
-  acceso forzoso), guardia + stun, habitantes con rutas aleatorias, monedas en salones
-  aleatorios (piso 2+), EVA expirado, misiones económicas del SAE (obtenérselas en planta 1,
-  completarlas en el trayecto).
-- **Nivel 3 — administración + escape:** alcanzar la sala de administración, cámaras +
-  habitantes, misiones del SAE pendientes, escape antes del cierre.
+- **Nivel 2 — cambio de nota en computadora:** cada jugador tiene una computadora
+  (ubicación aleatoria); acceder con minijuegos y cambiar la nota. 1ª/2ª captura =
+  confinado, 3ª captura = pierdes → opción "aplicar para ser guardia" en Nivel 3.
+- **Nivel 3 — skill check circular → escape:** completar **7 computadoras** con skill check
+  circular (DBD generator-style) → la puerta principal se abre → escape. Guardia de la puerta
+  + seguridad patrullan. 1ª/2ª captura = mini-ronda en puntos del mapa (compañeros pueden
+  rescatar); 3ª captura = derrota definitiva → espectador.
 - **Demo completo** al final de los sprints 3-4: entrada al instituto, guardia,
   escape y reglas de dinero funcionando; sprints 9-10: Nivel 2 / Nivel 3.
 - Un juego rejugable por turnos/rondas con arte y sonidos.
@@ -131,8 +132,10 @@ Punto clave: **el juego arranca en el menú y opcionalmente entra al lobby**.
 - **EVA** (solo Nivel 1): app del móvil donde presentas tu idea — en Nivel 2/3 la app
   responde *"Ya es demasiado tarde para el ingreso de alumnos"*.
 - **Nivel 2 + stun:** consumible incapacitador para incapacitar al guardia por 5-10 s.
-- **Manivela del sueño:** círculo en el móvil — mantén click para recargarlo;
+- **Manivela del sueño — SOLO NIVEL 1:** círculo en el móvil — mantén click para recargarlo;
   si se acaba → te duermes → fallas. Pantalla oscurece progresivamente en los bordes.
+- **Skill check circular (Nivel 3):** barra circular estilo DBD (generador) que se
+  llena mientras se activa la computadora → computadora lista = 1/7.
 
 ---
 
@@ -250,7 +253,11 @@ de juego — menú → lobby → exploración → examen → pago → lobby.
 
 ---
 
-## 9. Nivel 2 — infiltración del edificio
+## 9. Nivel 2 — cambio de nota en computadora
+
+**Objetivo:** cambiar la **nota del examen** en una computadora. Cada jugador tiene
+una **computadora** en una ubicación **aleatoria** (la ubicación es conocida por el
+jugador). Debe **acceder con minijuegos** y cambiar la nota.
 
 ### Fase A — Entrada (creativas)
 
@@ -269,6 +276,13 @@ de juego — menú → lobby → exploración → examen → pago → lobby.
 - **Visión reducida:** al ocultarse, pantalla oscurece dejando círculo central difuminado.
 - **Cable de carga:** cables en puntos del mapa recargan el móvil (batería-linterna).
 - **EVA expirado** — si presentas tu idea: *"Ya es demasiado tarde para el ingreso de alumnos"*.
+
+### Fase B2 — Catch mechanics (estilo DBD)
+
+- **1ª captura → confinado** (encerrado / mini-ronda — compañeros pueden rescatar).
+- **2ª captura → confinado.**
+- **3ª captura → pierdes** → **opción "aplicar para ser guardia"** en Nivel 3
+  (contexto: como no aprobaste, decides aplicar — si te aceptan, te conviertes en guardia).
 
 ### Fase C — Misiones económicas del SAE
 
@@ -290,35 +304,64 @@ de juego — menú → lobby → exploración → examen → pago → lobby.
 
 ---
 
-## 10. Nivel 3 — administración + escape
+## 10. Nivel 3 — skill check circular → escape
 
 ### Objetivo y mecánica
 
-- **Objetivo:** alcanza la **salón de administración** (cámaras, control) y **escapa** del edificio
-  antes del cierre.
-- **Misiones del SAE pendientes** se completan aquí.
-- **EVA expirado** — mismo mensaje que en Nivel 2.
-- **Personas dentro:** profesores y conserjes con rutas aleatorias.
-- **Guardia:** si aparece, igual que en Nivel 2.
-- **Cámaras:** sistema de vigilancia (mapa de ruta de patrulla); con habilidad
-  **"Desactivar"** (tienda) se puede anular una cámara.
-- **Escape:** termina al alcanzar el objetivo final (la salida).
+- **Objetivo:** completar **7 computadoras** en el mapa — cuando se completen las 7,
+  **la puerta principal se abre** y se puede **escapar** del edificio.
+- **Skill check circular tipo Dead by Daylight** — cada computadora requiere activarlo
+  con skill check circular: una barra se llena mientras se activa la computadora.
+  Al completarse → computadora lista → **1/7**.
+- **Manivela del sueño NO aplica** (solo Nivel 1).
+- **EVA expirado** — mismo mensaje que Nivel 2.
+
+### Fase A — Enemigos
+
+- **Guardia de la puerta** — patrullando, persiguiendo, buscando.
+- **Otros guardias de seguridad** — rutas aleatorias.
+- **Guardia de redención** — si fuiste capturado y aceptaste para ser guardia en Nivel 2,
+  eres guardia (plaza: capturar a los jugadores).
+- **Cámaras** — visibles como mapa; habilidad **"Desactivar"** (tienda) para anular una.
+
+### Fase B — Catch mechanics + mini-rondas
+
+- **1ª captura → mini-ronda** en ciertos puntos del mapa (cualquier piso) — recibiendo la
+  atención de cualquier guardia del mapa. Los compañeros pueden rescatar.
+- **2ª captura → mini-ronda.**
+- **3ª captura → pierdes definitivamente** — espectador para el final.
+
+### Fase C — Redención — guardias (post-Nivel 2)
+
+- **Si perdiste en Nivel 2** (3ª captura) → opción **"aplicar para ser guardia?"** (el
+  contexto: como no aprobaste, decides aplicar).
+- Si eres aceptado → **serás guardia en Nivel 3** (plaza: capturar a los jugadores).
+- **Si al final ganan los guardias** → los guardianes ganan dinero por su pago, por
+  cumplir esa labor — **menor que ganar como estudiante** — es la redención para los
+  que pierden en el segundo nivel.
+
+### Fase D — Escape
+
+- El nivel termina al completar las 7 computadoras → puerta principal se abre → escapar.
+- Misiones del SAE pendientes se completan aquí.
 - Bonus de dinero por las misiones del SAE completadas.
 
 ### Valores por defecto del Nivel 3
 
 | Parámetro                       | Valor por defecto |
 | ------------------------------- | ----------------- |
+| Computadoras a completar        | 7                 |
 | Monedas por partida             | 2-3 (6$-25$)       |
 | Stun / usos por partida         | 2-3               |
 | Misiones del SAE pendientes     | 1-3               |
+| 3ª captura                      | derrota definitiva → espectador |
 
 ### Checklist Nivel 3
 
-- [ ] Salón de administración (con cámaras) alcanzado
-- [ ] Misiones económicas del SAE completadas
-- [ ] Escape antes del cierre
-- [ ] Bonus de dinero por misiones
-- [ ] EVA expirado ("Ya es demasiado tarde")
-- [ ] NPCs dentro siguen patrullando
-- [ ] Stun disponible (si viene del Nivel 2)
+- [ ] 7 computadoras completadas (skill check circular)
+- [ ] Puerta principal abierta
+- [ ] Escape exitoso del edificio
+- [ ] Guardia de la puerta + seguridad patrullando
+- [ ] Mini-ronda en puntos del mapa (1ª/2ª captura)
+- [ ] Redención — guardias (si perdido en Nivel 2)
+- [ ] Bonus de dinero por misiones SAE

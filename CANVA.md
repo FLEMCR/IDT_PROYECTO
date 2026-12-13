@@ -78,6 +78,8 @@ similares (FNAF, Among Us, Dead by Daylight, Hitman, Puppetmaster):
 | 02 | Nivel 1 (cenital) | Buscar monedas en los salones | Explorar 9 salones + SAE · Encontrar monedas por partida |
 | 03 | Nivel 1 (bonus) | Sacar el examen bonus | Llegar al salón de exámenes y completar el bonus |
 | 04 | Nivel 1 | Correr a través del techo sin ser visto | Accesorios y consumibles en pasillos |
+| 05 | Nivel 2 | Cambiar la nota en la computadora | Acceder con minijuegos · Cambio de nota · Evitar al guardia |
+| 06 | Nivel 3 | Completar las 7 computadoras y escapar | Skill check circular (DBD-style) · Abrir la puerta principal · Escape |
 
 **Notas:** Las misiones activas están ocultas por partida (tipo Among Us). Las
 misiones se pueden ver en la primera habitación del primer piso — SAE.
@@ -191,10 +193,11 @@ misiones se pueden ver en la primera habitación del primer piso — SAE.
 
 | # | Regla |
 |---|-------|
-| 01 | **Manivela del sueño** — sin darle a la pantalla, se oscurece de arriba a abajo; si se apaga → fallas |
-| 02 | **2 exámenes** — 1 obligatorio + 1 bonus (el bonus paga la bonificación final) |
+| 01 | **Manivela del sueño (Nivel 1)** — círculo en el móvil; mantén click para recargar; si se acaba → falla |
+| 02 | **2 exámenes** — 1 obligatorio + 1 bonus (bonus paga la bonificación final) |
 | 03 | **Móvil como vista** (primera persona FNAF); al salir → vista cenital Among Us |
-| 04 | **Regla de cobro** — para recibir el pago final: tener el celular consigo, >0% de batería |
+| 04 | **Nivel 3 — Skill check circular** — completar 7 computadoras → puerta principal → escape |
+| 05 | **Regla de cobro** — para recibir el pago final: tener el celular consigo, >0% de batería |
 
 ---
 
