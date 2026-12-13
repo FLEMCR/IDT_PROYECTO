@@ -1,258 +1,226 @@
-# CANVA — El Sustitutorio (slide deck de organización)
+# CANVA — El Sustitutorio (deck de slides)
 
-> Documento organizativo pensado para **poner en slides** uno a uno.
-> Cada slide tiene: título, contenido exacto, visual recomendado y notas.
-> Úsalo como guía visual para presentarlo en el fan o en la planning.
+> Plantilla: **synthwave / pixel-art** — fondo oscuro con gradiente magenta/púrpura, cielo de puntos
+> en gradiente, neon pixel text, escenas pixel-art de ciudad/aventura (sol pixel-art, nubes, farolas,
+> pavimentos, autos). Cada slide es un fondo visual con "TV pixel-art" y texto arcade.
+> — Esta guía organiza los **11 slides** del deck; cada uno lleva un título, un layout visual
+> recomendado y contenido exacto para escribir.
+>
+> Nota de nombre de portada: la plantilla usa «GAME» como portada — es el branding por defecto
+> de la plantilla. El nombre del juego se decide en la diapositiva 2 (POSIBLES NOMBRES).
 
 ---
 
-## Slide 1 — Portada
+## 1 — GAME (Portada)
 
-**Título:** IDT — "El Sustitutorio"
+**Título:** GAME — «El Sustitutorio»
 **Subtítulo:** Un juego de terror escolar 2D
-**Visual:** portado de `ideas/image-1.png` + tagline
-**Notas:** el nombre IDT = Institución de Desarrollo y Tecnología (ficticio).
+**Visual:** sky gradient magenta→púrpura con puntos dithering, sol pixel-art amarillo/naranja/roja al
+puente, nubes puffy color rosa, ciudad synthwave al fondo, calle con auto y farolas rosas.
+**Texto (título principal):** GAME
+**Texto (subtítulo):** IDT — «El Sustitutorio»
+**Notas:** IDT = Institución de Desarrollo y Tecnología (nombre ficticio).
 
 ---
 
-## Slide 2 — Qué es y qué queremos lograr
+## 2 — POSIBLES NOMBRES
 
-| Qué | Qué |
-|-----|-----|
-| **Concepto** | Terror escolar: exámenes, sigilo, celular/IA |
-| **Nivel 1** | Primera persona FNAF → cenital Among Us |
-| **Hito 1** | Prototipo FNAF + 2 exámenes + Guillermo |
-| **Hito 2** | Monedas, app de pago, tienda, lobby |
+**Título:** POSIBLES NOMBRES
+**Subtítulo:** El grupo decide el nombre final
+**Visual:** fondo oscuro con cielo de puntos, glitch pixel text
+**Texto:** el candidato en mente = **Sustroom**
+**Notas:** el nombre actual del proyecto es «El Sustitutorio» (oficial). Estos son
+candidatos para salir del "yo sé qué" — **el grupo decide**. Basados en juegos
+similares (FNAF, Among Us, Dead by Daylight, Hitman, Puppetmaster):
 
-**Visual:** diagrama de flujo (Slide 3)
-
----
-
-## Slide 3 — Flujo de la partida (diagrama)
-
-```
-   [Menú]
-      |
-      v
-  [¿Solo / Multiplayer?]
-      |
-   +---+---+
-   |       |
-  [Solo]  [Lobby + 4-6 jugadores]
-   |       |
-   +---+---+
-      |
-      v
-   [NIVEL 1 — FNAF]
-    Móvil como vista
-    Manivela del sueño
-    Guillermo behind you
-      |
-      v
-   [Examen obligatorio]  ---> éxito --->  [Vista cenital / Among Us]
-      |
-   [Fallo: apagado total]
-      |
-      v
-   [Fallaste — dormir / quitar el MVP]
-```
+| # | Nombre | Inspiración |
+|---|--------|-------------|
+| 1 | **El Sustitutorio** | Oficia — el título actual. Terror escolar + sustituto. |
+| 2 | **Sustroom** | FNAF — sala de exámenes, primera persona, manivela, escucha. |
+| 3 | **El Suplente** | Hitman — el que reemplaza al vigilante del aula. |
+| 4 | **La Manivela** | Puppetmaster — el mecanismo central del sueño. |
+| 5 | **Examen Maestro** | Dead by Daylight — examenes finales, tension de "el último examen posible". |
+| 6 | **Vigilia** | Terror nocturno — la vigilancia del aula en madrugada. |
+| 7 | **Plagio Nocturno** | Infiltración — el plagio en una noche. |
+| 8 | **Te Dormiste** | FNAF — quedarse dormido en el examen (fallar). |
 
 ---
 
-## Slide 4 — Nivel 1: detalle
+## 3 — INSPIRACIÓN
 
-**Fase A (primera persona FNAF):**
-- Móvil como vista (en vez de cámaras)
-- Manivela del sueño: pantalla se oscurece de arriba a abajo → si se apaga TOTALMENTE → falla
-- NPC Guillermo (frases graciosas + da la respuesta a veces)
+**Título:** INSPIRACIÓN
+**Visual:** fondo gradiente + dos capturas de juego centradas
+**Capturas sugeridas:** FNAF (izquierda) · DEAD BY DAYLIGHT (derecha)
+**Texto:** FNAF
+**Texto:** DEAD BY DAYLIGHT
+**Notas — de los que inspiramos:**
 
-**Fase B (vista cenital Among Us):**
-- Al salir del examen → cenital
-- Próximo examen → primera persona otra vez
-- Al bajar la escalera → la vista se adapta
-
----
-
-## Slide 5 — El edificio (13 pisos)
-
-```
-   PISO 11  [  ]   9 salones + 1 admin
-   PISO 10  [  ]
-   PISO  9  [  ]
-   ...
-   PISO  1  [ SAE ] [preg] [desc]
-   -----
-   PARKING 2  [  ]
-   PARKING 1  [  ]
-```
-
-- **2 pisos de estacionamiento** + **11 hacia arriba** (13 totales)
-- **Planta 1:** área SAE (misiones) + habitación de preguntas + área con mesas para descansar (sin salones)
-- **Salón de administración:** con cámaras, etc.
-- **9 salones** distribuidos en los pisos para buscar monedas
+| Referencia | Qué toma del inspiración |
+|-----------|------------------------|
+| FNAF | Vista primera persona, pantallas, manivela del sueño, supervivencia. |
+| Dead by Daylight | Tensión, skill-check, persecución, misiones ocultas. |
+| Among Us | Lobby, misiones secundarias, roles secretos, NPCs solo. |
+| Hitman | Sigilo, disfraz, evitar ser descubierto. |
+| Puppetmaster | La mecánica de manivela del sueño (puppet crank). |
 
 ---
 
-## Slide 6 — Exámenes
+## 4 — MISIONES
 
-| | Examen 1 (Obligatorio) | Examen 2 (Bonus) |
-|--|----------------------|-------------------|
-| Vista | Primera persona (FNAF) | Primera persona (FNAF) |
-| Mando | Manivela del sueño + móvil | Manivela del sueño + móvil |
-| Bonus | No | Sí — más dinero al final |
-| NPC | Guillermo (frases graciosas) | Guillermo (frases graciosas) |
+**Título:** MISIONES
+**Número:** 01
+**Visual:** fondo pixel-art con nubes, gran imagen de aula (profesor al frente, alumno desde atrás), tarjeta de misión 01.
+**Texto:**
 
-**Nota:** son los **2 exámenes** de la partida. El bonus = bonificación final.
+| # | Nivel | Misión | Funciones |
+|---|-------|--------|-----------|
+| 01 | Nivel 1 (FNAF) | Plagiar para pasar el sustitorio | Agarrar el celular · Darle la manivela al sueño · Evitar al profesor vigilante |
+| 02 | Nivel 1 (cenital) | Buscar monedas en los salones | Explorar 9 salones + SAE · Encontrar monedas por partida |
+| 03 | Nivel 1 (bonus) | Sacar el examen bonus | Llegar al salón de exámenes y completar el bonus |
+| 04 | Nivel 1 | Correr a través del techo sin ser visto | Accesorios y consumibles en pasillos |
 
----
-
-## Slide 7 — Modo solo: NPC roster
-
-| NPC | Personalidad |
-|-----|--------------|
-| **Guillermo** (siempre) | En el examen — frases graciosas + ayuda |
-| **Makyo** | Se nota que no sabe |
-| **Xiomara** | Alterada / agitada |
-| **Erick** | Durmiendo |
-
-> **En Nivel 1 no importa la IA** de estos NPCs ni sus notas — solo le importa la nota del jugador.
+**Notas:** Las misiones activas están ocultas por partida (tipo Among Us). Las
+misiones se pueden ver en la primera habitación del primer piso — SAE.
 
 ---
 
-## Slide 8 — Economía
+## 5 — ITEMS INGAME
 
-| Fuente | Cómo |
-|--------|------|
-| Dinero inicial | Al inicio de la partida (un monto alto) |
-| +50 por ronda | Cada ronda exitosa da +50 |
-| Deuda en rojo | Si al final no tienes dinero — la deuda se muestra en rojo |
-| Monedas | Encontradas por la partida (salones, SAE, etc.) |
-| +Bonus final | Sacar el Examen 2 (bonus) da la bonificación final |
+**Título:** ITEMS INGAME
+**Visual:** 15 casillas numeradas (01-15) en grid, con borde neon y número
+**Texto: W E L C O M E** — el detalle abajo:
 
----
-
-## Slide 9 — Monedas → Máquinas → App de pago
-
-```
-[Monedas por la partida]
-      |
-      v
-[Máquinas expendedoras]
-      |
-      v
-[Consumibles: correr + IA sin WiFi]
-      |
-      v
-[App de pago tipo "Ape"] ---> [Compañeros (multiplayer)]
-```
+| # | Item | Efecto |
+|---|------|--------|
+| 01 | Monedas | Recompensas / compra en máquinas expendedoras |
+| 02 | Celular | Vista del juego en primera persona; IA y stickers |
+| 03 | Batería | Consumible de vida; < 0% → pierdes pago |
+| 04 | Máquina expendedora | Vender consumibles en el edificio |
+| 05 | Consumible (correr más) | +velocidad de movimiento |
+| 06 | Consumible (IA sin WiFi) | Asistente de IA sin conexión por un tiempo |
+| 07 | Cámara | Visión del rango de patrulla del profesor |
+| 08 | Escondite | Visión reducida (círculo oscuro) |
+| 09 | Profesor vigilante | Persecución al jugador (si te detectan) |
+| 10 | Escalera | Cambio de piso (vista se adapta) |
+| 11 | Salón | Ubicación de exámenes y monedas |
+| 12 | App Ape | Enviar monedas a compañeros |
+| 13 | Guillermo | NPC del examen (frases graciosas) |
+| 14 | Examen (bonus) | Segundo examen — bonificación final |
+| 15 | SAE | Área de misiones en planta 1 |
 
 ---
 
-## Slide 10 — Menú y lobby
+## 6 — ITEMS TIENDA
 
-- Estilo **Among Us**: esperas a los compañeros antes de empezar
-- **Solo** (1 + NPCs) vs **Multiplayer** (desde 4 jugadores, máx 6)
-- El menú arranca el Nivel 1 por defecto
+**Título:** ITEMS TIENDA
+**Visual:** 15 casillas numeradas (01-15) en grid, con borde neon
+**Texto — los items que compras con dinero / monedas:**
 
----
-
-## Slide 11 — Tienda y NPC roster
-
-| Ítem | Cómo |
-|------|------|
-| Accesorios (ropa/casquetas) | Comprar con dinero |
-| Ropa descuidada por defecto | Look "normal" forzado |
-| Habilidades pasivas | Comprar con dinero |
-| Mascota/fantasma con decoración | Visible, se sabe cuándo te miran |
-
----
-
-## Slide 12 — Misiones (por partida)
-
-| # | Misión | Forma |
-|---|--------|-------|
-| 1 | Revelar 2 exámenes | En el edificio |
-| 2 | Encontrar un objeto en un salón | En los salones |
-| 3 | Evitar un NPC sin ser visto | Pasillos / SAE |
-| 4 | Completar antes de que la manivela se apague | FNAF |
+| # | Ítem | Efecto |
+|---|------|--------|
+| 01 | Gorra | Accesorio visible |
+| 02 | Mochila | Más espacio para llevar items |
+| 03 | Funda de móvil | Identificación visual + resguardo |
+| 04 | Color interfaz | Color único de pantalla (cada jugador) |
+| 05 | Tono de llamada | Marcador visual de mensaje |
+| 06 | Habilidad: Correr más | Movimiento más rápido |
+| 07 | Habilidad: Resistencia | Aguantar más la manivela |
+| 08 | Habilidad: Tranquilidad | Disimula mejor en escondite |
+| 09 | Mascota decorada | Estética visual (esconder/decorar) |
+| 10 | Sticker (humor) | Interacción (a veces te ayuda) |
+| 11 | Luz de móvil | Pequeña linterna para visión de noche |
+| 12 | Insignia de rol | Visible para compañeros |
+| 13 | Disfraz | Usar en un salón (una sola vez) |
+| 14 | Habilidad: engaño | Desviar la atención del profesor |
+| 15 | Decoración mascot | Mejora estética en tienda |
 
 ---
 
-## Slide 13 — Inspiraciones (otras ideas)
+## 7 — PERSONAJES
 
-- **Among Us** — lobby, misiones, roles secretos, NPCs solo
-- **FNAF** — vista primera persona, pantalla, supervivencia
-- **Dead by Daylight** — tensión, sigilo, persecución
-- **Puppetmaster / manivela** — mecanismo de la manivela del sueño
-- **Hitman** — disfraz, sigilo, evitar ser descubierto
-- **Dead Space / supervivencia escolar** — presión por aprobar
+**Título:** PERSONAJES
+**Visual:** fondo oscuro con nubes, cuatro filas con punto de color + nombre
+**Texto:**
 
----
+| # | NPC | Dot | Personalidad |
+|---|-----|-----|--------------|
+| 01 | **Makyo** | 🟠 naranja | Se nota que no sabe |
+| 02 | **Xiomara** | 🩷 rosa | Alterada / agitada |
+| 03 | **Guillermo** | 🟠 naranja | En el examen — frases graciosas + respuesta a veces |
+| 04 | **Erick** | 🩷 rosa | Durmiendo |
 
-## Slide 14 — Estructura de carpetas
-
-```
-IDT_PROYECTO/
-├── README.md           # visión y flujo completo
-├── JUEGO_PLAN.md       # Plan de concepto y organización (Nivel 1)
-├── CONTEXTO.md         # Briefing para la IA + equipo
-├── CANVA.md            # Este deck
-├── proyecto/           # Base de aprendizaje Godot 4.8
-├── tests/proyecto_prueba_G/  # MVP (main.tscn stub — mvp.tscn real)
-├── ideas/              # arte de inspiración
-└── NOTOCAR/            # tablero web (separado)
-```
+> **Nota:** En Nivel 1 la IA de estos NPCs no importa — el primer nivel solo
+> le importa la **nota del jugador**. Guillermo es el único que aparece en el
+> examen (y siempre).
 
 ---
 
-## Slide 15 — Scrum por sprints (1 semana)
+## 8 — OUR PROJECT
 
-| Sprint | Objetivo |
-|--------|----------|
-| 1 | Base + MVP corriente — ya hechos |
-| 2 | Nivel 1 FNAF (móvil + manivela) |
-| 3 | Exámenes (obligatorio + bonus) + Guillermo |
-| 4 | Vista cenital + salón básico |
-| 5 | Multijugador (Host/Cliente) |
-| 6 | Monedas + expendedoras + SAE |
-| 7 | Tienda + app de pago "Ape" |
-| 8 | Pulido, balance, sonidos |
+**Título:** OUR PROJECT
+**Visual:** fondo con palmas + banco + farol arco, cielo de puntos con naranja
+**Texto:**
 
----
+> IDT — «El Sustitutorio». Un juego de terror escolar 2D (sigilo + supervivencia)
+> en la institución IDT. Los alumnos deben aprobar exámenes, escapar del edificio
+> y no ser atrapados por profesores/cámaras. El nombre IDT es inventado.
 
-## Slide 16 — Quién hace qué (roles)
-
-| Rol | Nombre | Qué |
-|-----|--------|-----|
-| Diseño / Narrativa | ___ | Historia, niveles, roles, personajes |
-| Código / Godot | ___ | Escenas, scripts, economy, menú |
-| Arte | ___ | Sprites, UI, icons |
-| Audio | ___ | Sonido, ambiente, música |
-| UI / Menú | ___ | Among Us menu, lobby, HUD |
-| Docs / Marketing | ___ | README, CANVA, itch.io |
+**Fila de etiquetas:**
+- Género: terror escolar 2D + sigilo
+- Plataforma: PC (Win/Mac/Linux)
+- Motor: Godot 4.8
+- Jugadores: solo (1+NPC) · multiplayer desde 4, máx 6
+- Tono: escolar / silencioso / tenso
 
 ---
 
-## Slide 17 — Pendiente / por definir
+## 9 — GAME RULES
 
-- Mecánica exacta de la manivela
-- Si guardia + ID sigue en Nivel 1
-- Monedas: en salones o en pisos generales
-- App "Ape": Yape/Plin o solo flavor
-- Nombres de los roles del equipo (Slide 16)
-- Máximo de jugadores (foco: desde 4)
-- Estado del MVP (main.tscn stub — mvp.tscn lista)
+**Título:** GAME RULES
+**Visual:** fondo gradiente con montañas y sol pixel-art, 4 casillas numeradas
+**Texto:**
 
----
-
-## Slide 18 — Próximos pasos
-
-1. **Fase 1 (Nivel 1)** — FNAF + manivela + 2 exámenes + Guillermo
-2. **Fase 2** — Vista cenital + salón + monedas + máquinas expendedoras
-3. **Fase 3** — Menú Among Us + lobby + multiplayer (4-6 jugadores)
-4. **Fase 4** — Tienda + app de pago + pulido
+| # | Regla |
+|---|-------|
+| 01 | **Manivela del sueño** — sin darle a la pantalla, se oscurece de arriba a abajo; si se apaga → fallas |
+| 02 | **2 exámenes** — 1 obligatorio + 1 bonus (el bonus paga la bonificación final) |
+| 03 | **Móvil como vista** (primera persona FNAF); al salir → vista cenital Among Us |
+| 04 | **Regla de cobro** — para recibir el pago final: tener el celular consigo, >0% de batería |
 
 ---
 
-> **Nota:** este deck es una base — los slides se juntan (uno por slide, en
-> PowerPoint/Google Slides). Ajustar textos y orden con el equipo.
+## 10 — OUR CONTACT
+
+**Título:** OUR CONTACT
+**Visual:** fondo con edificio/tienda, farol, cielo de puntos
+**Texto (derecha):**
+
+- **Sala de proyecto:** https://github.com/FLEMCR/IDT_PROYECTO
+- **Tablero de ideas:** https://ideas-idt-proyecto.netlify.app/
+- **Roles:** Diseño / Code / Arte / Audio / UI / Docs (nombres en CONTEXTO.md)
+- **¿Tienes idea?** Sujétala en las ideas, o escríbele al equipo (no publicar información privada).
+
+---
+
+## 11 — THANK YOU
+
+**Título:** THANK YOU
+**Visual:** fondo con edificios varios, sol al atardecer, nubes rosa
+**Texto:**
+
+> Gracias a los compañeros del grupo de IDT por proponer y construir este juego.
+> Cada slide se construyó en grupo — ahora a construirlo tú mismo.
+
+**Subtítulo:** THE END · ready for first level
+
+---
+
+## Qué va afuera / por definir
+
+- Posibles nombres: la etiqueta final la decide el grupo
+- El deck final (por slides en Canva / PowerPoint) se importa a Canva desde
+  estos 11 slides y se ajusta en cada agente de diseño
+- MVP no arranca todavía (stub `main.tscn` — asignado `main_scene`); decisión
+  del equipo pendiente
+- NPC IA no es obligatorio en Nivel 1 — solo la nota del jugador
+- Contenidos específicos se actualizan a medida que los slides se construyen

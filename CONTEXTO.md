@@ -37,7 +37,7 @@ IDT_PROYECTO/
 ├── README.md                # Visión completa (lectura principal)
 ├── JUEGO_PLAN.md            # Concept y organización — Nivel 1 detallado
 ├── CONTEXTO.md              # Este briefing (para la IA + el equipo)
-├── CANVA.md                 # Slide deck — organización y roadmap
+├── CANVA.md                 # Slide deck (synthwave/pixel-art) — 11 diapositivas
 ├── proyecto/                # Base de aprendizaje Godot 4.8 (lo usa el equipo)
 ├── tests/proyecto_prueba_G/ # MVP — main.tscn roto en stub, mvp.tscn lista (untracked)
 ├── ideas/                   # Arte de inspiración
@@ -48,9 +48,9 @@ IDT_PROYECTO/
 
 - `tests/proyecto_prueba_G/scenes/main.tscn` → **stub vacío** (0 nodos).
   `project.godot` apunta `run/main_scene` a su uid → **el juego no arranca**.
-- La **escena real con sprites** está en `scenes/mvp.tscn` (untracked en git).
+- La **escena real con sprites** está en `scenes/mvp.tscn` (tracked en git).
 - `tests/proyecto_prueba_G/sprites/` → 4 assets pixel-art (background,
-  player, teacher, goal) **sin rastrear en git**.
+  player, teacher, goal) — tracked en git.
 - `scripts/game.gd`, `player.gd`, `teacher.gd` funcionan pero **sin economía ni
   nombre** — todo pendiente.
 - **Arreglarlo = decisión del equipo** (o que `main_scene` apunte a `mvp.tscn`).
