@@ -4,9 +4,9 @@ Pixel-art arcade synthwave, estilo Among Us / Inmortal Trust — Guillermo = sty
 Director de arte: es un juego de 4 jugadores donde el profesor es una IA; los jugadores usan
 assets pixel-art 16-bit con contraste de neons sobre fondos oscuros.
 
-**Total: 77 PNGs** —
+**Total: 76 PNGs** —
 - ✅ characters (24) — 3 skins + 3 outfit variants + roster + mascotas (perro/gato) + la-chica (x2)
-- ✅ characters walk sheets (16) — 4-frame horizontal strips para animar en Godot (+ 1 bob sheet)
+- ✅ characters walk sheets (16) — 4-frame horizontal strips para animar en Godot (+ 1 bob sheet para el ghost)
 - ✅ items (19) — 16 básicos + linterna + escalera + no-trampa
 - ✅ maps (6) — exterior-cenital · sala-examen · sala-computadora · sala-sistemas · puerta-principal · edificio-cenital
 - ✅ hud (13) — barra-tension · bateria · reloj · progreso-plagio · sospecha · alerta · monedas · tokens + celular-{orange,pink,blue,green,purple}
