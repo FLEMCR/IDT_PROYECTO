@@ -4,9 +4,9 @@ Pixel-art arcade synthwave, estilo Among Us / Inmortal Trust — Guillermo = sty
 Director de arte: es un juego de 4 jugadores donde el profesor es una IA; los jugadores usan
 assets pixel-art 16-bit con contraste de neons sobre fondos oscuros.
 
-**Total: 69 PNGs** —
+**Total: 77 PNGs** —
 - ✅ characters (24) — 3 skins + 3 outfit variants + roster + mascotas (perro/gato) + la-chica (x2)
-- ✅ characters walk sheets (13) — 4-frame horizontal strips para animar en Godot
+- ✅ characters walk sheets (16) — 4-frame horizontal strips para animar en Godot (+ 1 bob sheet)
 - ✅ items (19) — 16 básicos + linterna + escalera + no-trampa
 - ✅ maps (6) — exterior-cenital · sala-examen · sala-computadora · sala-sistemas · puerta-principal · edificio-cenital
 - ✅ hud (13) — barra-tension · bateria · reloj · progreso-plagio · sospecha · alerta · monedas · tokens + celular-{orange,pink,blue,green,purple}
@@ -54,8 +54,12 @@ assets pixel-art 16-bit con contraste de neons sobre fondos oscuros.
 | `la-chica-walk.png` | La chica | 4 walking frames |
 | `mascota-perro-walk.png` | Mascota perro | 4 walking frames |
 | `mascota-gato-walk.png` | Mascota gato | 4 walking frames |
+| `player-gorra-walk.png` | Player (gorra) | 4 walking frames |
+| `player-mochila-walk.png` | Player (mochila) | 4 walking frames |
+| `player-funda-walk.png` | Player (funda de móvil) | 4 walking frames |
+| `mascota-claude-bob.png` | Mascota Claude (ghost) | 3-frame bob strip — floating high/mid/low |
 
-> Mascotas (cute ghost) — Claude no tiene sheet de caminar: se mueve con bob/float (FNAF ghost = bobbing sprite).
+> Mascota Claude (ghost) — sheet de bob (3 frames) en vez de caminar; se mueve con float/bob en Godot (FNAF-style ghost).
 
 ## Items (19)
 
