@@ -84,7 +84,8 @@ sistemas, 7 computadoras, la puerta principal, puerta-altar... No los usamos en 
 - ✅ hud (13) — celular-purple (Guillermo NPC) · celular-orange (Player 1) · pink (Makyo) · blue (Xiomara) · green (Erick)
 - ✅ mascotas (3) — Claude default (amarillo) · perro · gato
 - ✅ Nivel 2/3 — sala-sistemas (7/7 skill check amber arc + server racks) · edificio-cenital (3 classrooms A/B/C + reception + bathrooms + computer lab + escalera + reception) · puerta-principal (cyan EXIT door) · camara · laser
-- ✅ outfit variants — player-gorra · player-mochila (player-default sigue como baseline)
+- ✅ outfit variants — player-gorra · player-mochila · player-funda (con funda de móvil)
+- ✅ items adicionales — linterna (N2/3) · escalera (cambio de piso — N2/3) · no-trampa (ticket de castigo)
 
 - ✅ characters (11) — player-default + skin-light/dark · makyo · xiomara · erick · guillermo · teacher-1 · teacher-2 · guard · mascota-claude
 - ✅ items (10) — celular · carnet · plagio · examen · lapicero · borrador · bebida-energetica · monedas · consumible-claude · consumible-correr
