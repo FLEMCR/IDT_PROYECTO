@@ -74,6 +74,15 @@ sistemas, 7 computadoras, la puerta principal, puerta-altar... No los usamos en 
 | `lobby.png` | Lobby multiplayer (Esperar / invitar) |
 | `tienda.png` | Tienda (dinero → gorras, fundas, tonos, skins) |
 
+## Estado (actual)
+
+- ✅ characters (11) — player-default + skin-light/dark · makyo · xiomara · erick · guillermo · teacher-1 · teacher-2 · guard · mascota-claude
+- ✅ items (10) — celular · carnet · plagio · examen · lapicero · borrador · bebida-energetica · monedas · consumible-claude · consumible-correr
+- ⚠️ maps (3) — exterior-cenital ✅ · sala-examen ⚠️ (36 seats, spec = 30) · sala-computadora ⚠️ (idem)
+- ✅ hud (3) — barra-tension · bateria · reloj
+- ❌ hud (5 restan) — progreso-plagio · sospecha · alerta · monedas · tokens
+- ❌ screens (3) — menu · lobby · tienda
+
 ## Cuidado
 
 - **No** mezclar asset de Nivel 2/3 (skill check, la única puerta, 7 computadoras,
