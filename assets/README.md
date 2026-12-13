@@ -1,103 +1,121 @@
 # Assets — El Sustitutorio
 
-Todos los assets del juego (Nivel 1 + shared), un folder por tipo, kebab-case en vez
-del lenguaje hablado. Diseño pixel-art oscuro + neon magenta, estilo synthwave
-(referencias: `ideas/image-1.png`, `ideas/image-2.png`).
+Pixel-art arcade synthwave, estilo Among Us / Inmortal Trust — Guillermo = style reference.
+Director de arte: es un juego de 4 jugadores donde el profesor es una IA; los jugadores usan
+assets pixel-art 16-bit con contraste de neons sobre fondos oscuros.
 
-**Incluye:** characters (jugadores + NPCs), items, maps (exterior + salones), HUD icons,
-screens (menu / lobby / tienda).
-
-**EXCLUYE (Nivel 2/3):** mapeo completo de edificio, barra de skill check, la sala de
-sistemas, 7 computadoras, la puerta principal, puerta-altar... No los usamos en Nivel 1.
+**Total: 69 PNGs** —
+- ✅ characters (24) — 3 skins + 3 outfit variants + roster + mascotas (perro/gato) + la-chica (x2)
+- ✅ characters walk sheets (13) — 4-frame horizontal strips para animar en Godot
+- ✅ items (19) — 16 básicos + linterna + escalera + no-trampa
+- ✅ maps (6) — exterior-cenital · sala-examen · sala-computadora · sala-sistemas · puerta-principal · edificio-cenital
+- ✅ hud (13) — barra-tension · bateria · reloj · progreso-plagio · sospecha · alerta · monedas · tokens + celular-{orange,pink,blue,green,purple}
+- ✅ screens (3) — menu · lobby · tienda
 
 ---
 
-## Characters (estilo cenital 3/4 — personajes fuera del aula)
+## Characters — sprites (single standing pose, 3/4 top-down)
 
-| Archivo | Personaje | Detalles de diseño |
-|---------|-----------|---------------------|
-| `player-default.png` | Player (default) | Causa blanca, pantalón drill oscuro, zapatillas blancas; skin media tono marrón |
-| `player-skin-light.png` | Player (light) | Misma ropa, skin clara |
-| `player-skin-dark.png` | Player (dark) | Misma ropa, piel marrón oscura |
-| `makyo.png` | Makyo (slot 2 🩷) | Polo negro manga corta, pantalón holgado negro, cabello normal; piel con un par de granos |
-| `xiomara.png` | Xiomara (slot 3 🟦) | Polo azul manga larga, cabello largo con pestañas, maquillaje, pantalón jeans estilado |
-| `erick.png` | Erick (slot 4 🟩) | Chaqueta negra, polo blanco, pantalón drill oscuro; cabello corto, piel marrón |
-| `guillermo.png` | Guillermo (slot 5 🟪 — NPC) | Blanco, cabello medio-largo con una cola fina (más largo que corto pero no super largo), marrón anaranjado rojizo; ropa de cuadraditos marrón-amarillento (estilo leñador) |
-| `teacher-1.png` | Profesor (curso 1) | Elegante, traje gris, corbata, anteojos, carnet en el pecho |
-| `teacher-2.png` | Profesor (curso 2) | Joven, chaqueta oscura/khaki, cara expresión amable, carnet en el pecho |
-| `guard.png` | Guardia | Hombre negro alto, algo gordo, chaleco amarillo fosforescente, gorrita, carnet en el pecho |
-| `mascota-claude.png` | Mascota (default = Claude 🟨) | Fantasma pequeño amarillo con glow |
+| Archivo | Personaje | Detalles |
+|---------|-----------|----------|
+| `player-default.png` | Player (default) | Camisa blanca, pantalón drill oscuro, zapatillas blancas |
+| `player-skin-light.png` | Player (skin light) | Skin clara, pelo rubio despeinado |
+| `player-skin-dark.png` | Player (skin dark) | Piel marrón oscura, cabello negro corto |
+| `player-gorra.png` | Player (gorra) | Player + gorra |
+| `player-mochila.png` | Player (mochila) | Player + mochila |
+| `player-funda.png` | Player (funda) | Player + funda de móvil gradient (pink→blue→green) |
+| `makyo.png` | Makyo (slot 2 🩷) | Polo negro, pantalón holgado negro, sneaks blancos; skin crema, piel limpia |
+| `xiomara.png` | Xiomara (slot 3 🟦) | Polo azul navy, jeans light-denim con rodilleras, sneaks blancos; piel blanca/fair, cabello casi negro wavy |
+| `erick.png` | Erick (slot 4 🟩) | Chaqueta de cuero negro, polo blanco, pantalón drill oscuro; skin marrón media, cabello corto |
+| `guillermo.png` | Guillermo (slot 5 🟪 NPC) | Polo flannel marrón-anaranjado, pantalones marrón, botas marrón; skin blanca, cola fina rojiza |
+| `la-chica.png` | La chica (NPC) | Rubia, dress rojo fitted + collar white, stockings negras, zapatos tacón negros, clutch negro; skin white/fair |
+| `la-chica-stunned.png` | La chica (stun) | Reutiliza la chica + beam de linterna de arriba + dizzy spiral — estado stun (DBD) |
+| `teacher-1.png` | Teacher 1 (elegante) | Traje gris oscuro, camisa blanca, corbata roja, anteojos, carnet; elegante |
+| `teacher-2.png` | Teacher 2 (joven) | Camisa khaki, jeans navy, anteojos simples, expression amable |
+| `guard.png` | Guard (edificio) | Uniform navy + chaleco hi-vis amarillo, pantalones cargo, botas negras, gorra navy, porra |
+| `mascota-claude.png` | Claude (ghost default) | Fantasma pequeño amarillo con glow y ojos negros |
+| `mascota-perro.png` | Mascota perro | Perro marrón con chest patch crema, collar azul, cola alzada |
+| `mascota-gato.png` | Mascota gato | Gato negro con big eyes orange, big ears, cola larga |
 
-> Los jugadores pueden cambiar su **skin** y su **ropa** en el lobby (comprable en tienda).
+## Characters — walk sheets (4-frame horizontal strips, 3/4 top-down)
 
-## Items (referencia: ideas/image-2.png)
+| Archivo | Personaje | Frames |
+|---------|-----------|--------|
+| `player-walk.png` | Player default | 4 walking frames |
+| `player-skin-light-walk.png` | Player (skin light) | 4 walking frames |
+| `player-skin-dark-walk.png` | Player (skin dark) | 4 walking frames |
+| `makyo-walk.png` | Makyo | 4 walking frames |
+| `xiomara-walk.png` | Xiomara | 4 walking frames |
+| `erick-walk.png` | Erick | 4 walking frames |
+| `guillermo-walk.png` | Guillermo | 4 walking frames |
+| `teacher-1-walk.png` | Teacher 1 | 4 walking frames |
+| `teacher-2-walk.png` | Teacher 2 | 4 walking frames |
+| `guard-walk.png` | Guard | 4 walking frames |
+| `la-chica-walk.png` | La chica | 4 walking frames |
+| `mascota-perro-walk.png` | Mascota perro | 4 walking frames |
+| `mascota-gato-walk.png` | Mascota gato | 4 walking frames |
+
+> Mascotas (cute ghost) — Claude no tiene sheet de caminar: se mueve con bob/float (FNAF ghost = bobbing sprite).
+
+## Items (19)
 
 | Archivo | Item |
 |---------|------|
-| `celular.png` | Celular (pantalla de IA / EVA / Nope) |
-| `carnet.png` | Carnet / ID con photo en el pecho |
-| `plagio.png` | Plagio — papel con letras borrosas |
-| `examen.png` | Examen — papel con "EXAMEN" y nota en rojo |
-| `lapicero.png` | Lapicero azul |
-| `borrador.png` | Borrador / corrector |
-| `bebida-energetica.png` | Bebida energética (placeholder en la mesa) |
-| `monedas.png` | Monedas (apiladas) |
-| `consumible-claude.png` | Consumible Claude — cápsulas IA (+2 tokens) |
-| `consumible-correr.png` | Consumible correr más — bota energik |
+| `celular.png` | Celular |
+| `carnet.png` | Carnet/ID |
+| `plagio.png` | Plagio |
+| `examen.png` | Examen |
+| `lapicero.png` | Lapicero |
+| `borrador.png` | Borrador |
+| `bebida-energetica.png` | Bebida energética |
+| `monedas.png` | Monedas apiladas |
+| `consumible-claude.png` | Consumible Claude (+2 tokens) |
+| `consumible-correr.png` | Consumible correr |
+| `gorra.png` | Gorra |
+| `mochila.png` | Mochila |
+| `funda-movil.png` | Funda de móvil |
+| `tono-llamada.png` | Tono de llamada |
+| `camara.png` | Cámara (drone en Nivel 2/3) |
+| `laser.png` | Láser (DBD stun — N2) |
+| `linterna.png` | Linterna (DBD stun — N2) |
+| `escalera.png` | Escalera (cambio de piso — N2/3) |
+| `no-trampa.png` | Ticket "NO TRAMPA" + fingerprint (sala de castigo) |
 
-## Maps (cenital top-down)
+## Maps (cenital)
 
-| Archivo | Vista | Layout |
-|---------|-------|--------|
-| `exterior-cenital.png` | Cenital — exterior del instituto | Césped, camino a la puerta principal, escuela, árboles, guardpost |
-| `sala-examen.png` | Cenital — sala de examen | 30 estudiantes + profesor en el frente (mesas 3-por-fila en el lado del profesor), mesa del profesor con computadora, espaciado para moverse/escapar |
-| `sala-computadora.png` | Cenital — sala de cómputo | Mismo layout + laptop en cada mesa |
+| Archivo | Layout |
+|---------|--------|
+| `exterior-cenital.png` | Cenital exterior — Césped, camino, escuela, árboles, guardpost |
+| `sala-examen.png` | 30 estudiantes + profesor + mesa con computadora |
+| `sala-computadora.png` | Mismo layout + laptop en cada mesa |
+| `sala-sistemas.png` | 2 server racks por lado, 7/7 skill check (amber arc + cursor), 2 side monitors, EXIT bottom-center |
+| `puerta-principal.png` | Cyan EXIT door, metal panels, status lights, magenta EXIT sign, bollards |
+| `edificio-cenital.png` | 2 plantas — 3 classrooms A/B/C + reception + bathrooms + computer lab + escalera + exterior stairs |
 
-## HUD (iconos pixel-art)
+## HUD (13 icons)
 
-| Archivo | Función |
-|---------|---------|
-| `barra-tension.png` | Barra de tensión / estrés |
-| `progreso-plagio.png` | Progreso de plagio |
-| `sospecha.png` | Ojo / indicador de sospecha |
-| `alerta.png` | Alerta / disparo (alarma) |
-| `bateria.png` | Batería del celular |
-| `reloj.png` | Reloj del instituto |
-| `monedas.png` | Conteo de monedas |
-| `tokens.png` | Tokens de IA |
+8 utilidad: barra-tension · bateria · reloj · progreso-plagio · sospecha (amber eye) · alerta (red beacon) · monedas · tokens (magenta glow)
++ 5 celulares colore, mapping por player:
+- celular-orange (Player 1) · celular-pink (Makyo) · celular-blue (Xiomara) · celular-green (Erick) · celular-purple (Guillermo NPC)
 
-## Screens (menu / lobby / tienda)
+## Screens
 
-| Archivo | Pantalla |
-|---------|---------|
-| `menu.png` | Menú principal (Among Us-style) |
-| `lobby.png` | Lobby multiplayer (Esperar / invitar) |
-| `tienda.png` | Tienda (dinero → gorras, fundas, tonos, skins) |
+- `menu.png` — Menú principal (EL SUSTITUTORIO synthwave + IDT silhouette + 3 arcade buttons)
+- `lobby.png` — Lobby multiplayer (ESPERANDO JUGADORES + 4 slots + NPC Guillermo)
+- `tienda.png` — Tienda (TIENDA + $100 balance + 6 item cards + COMPRAR)
 
-## Estado (actual)
+---
 
-- ✅ characters (12) — player-default + skin-light/dark · makyo · xiomara · erick · guillermo · teacher-1 · teacher-2 · guard · mascota-claude · la-chica
-- ✅ items (14) — celular · carnet · plagio · examen · lapicero · borrador · bebida-energetica · monedas · consumible-claude · consumible-correr · gorra · mochila · funda-movil · tono-llamada
-- ✅ maps (3) — exterior-cenital · sala-examen (30 estudiantes) · sala-computadora (30 estudiantes + laptop)
-- ✅ hud (12/13) — barra-tension · bateria · reloj · progreso-plagio · sospecha · alerta · monedas · tokens · celular-orange · celular-pink · celular-blue · celular-green
-- ✅ screens (3) — menu · lobby · tienda
-- ✅ hud (13) — celular-purple (Guillermo NPC) · celular-orange (Player 1) · pink (Makyo) · blue (Xiomara) · green (Erick)
-- ✅ mascotas (3) — Claude default (amarillo) · perro · gato
-- ✅ Nivel 2/3 — sala-sistemas (7/7 skill check amber arc + server racks) · edificio-cenital (3 classrooms A/B/C + reception + bathrooms + computer lab + escalera + reception) · puerta-principal (cyan EXIT door) · camara · laser
-- ✅ outfit variants — player-gorra · player-mochila · player-funda (con funda de móvil)
-- ✅ items adicionales — linterna (N2/3) · escalera (cambio de piso — N2/3) · no-trampa (ticket de castigo)
+## Notas de uso
 
-- ✅ characters (11) — player-default + skin-light/dark · makyo · xiomara · erick · guillermo · teacher-1 · teacher-2 · guard · mascota-claude
-- ✅ items (10) — celular · carnet · plagio · examen · lapicero · borrador · bebida-energetica · monedas · consumible-claude · consumible-correr
-- ⚠️ maps (3) — exterior-cenital ✅ · sala-examen ⚠️ (36 seats, spec = 30) · sala-computadora ⚠️ (idem)
-- ✅ hud (3) — barra-tension · bateria · reloj
-- ❌ hud (5 restan) — progreso-plagio · sospecha · alerta · monedas · tokens
-- ❌ screens (3) — menu · lobby · tienda
+- **Alpha transparency** — sprite/HUD PNGs tienen fondo transparente (keyizado por flood-fill from border, threshold 28).
+- Las **walk sheets** son 4-frame horizontal strips, en row (no panel borders). Para grid de 4 en Godot:
+  `SpriteSheet` node con `texture` = sheet, `hframes = 4`, animation `walk` (4 frames, loop, ~0.18 s/frame).
+- Las **mapas** y **screens** NO tienen alpha — son full-screen PNGs 1408×768.
+- La chica-stunned sigue con fondo blanco (beam de linterna se pierde con keying).
 
 ## Cuidado
 
-- **No** mezclar asset de Nivel 2/3 (skill check, la única puerta, 7 computadoras,
-  sala de sistemas) — son assets N2/3, los dejamos aparte.
-- Las cadenas de frames "corriendo/alerta" (FNAF, guardias en persecución) se
-  añadirán como reemplaza (versioned filenames, p.ej. `teacher-1-alarma.png`)
-  cuando el equipo lo quiera.
+- **No** mezclar assets N2/3 (sala-sistemas, puerta-principal, edificio) con N1 finos.
+- Juegos de persecución/alarma (FNAF-style) — se añadirían como versioned filenames
+  (p.ej. `teacher-1-alarma.png`) cuando el equipo lo pida.
