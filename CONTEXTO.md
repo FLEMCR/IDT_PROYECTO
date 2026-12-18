@@ -110,7 +110,8 @@ institución **IDT** (_Institución de Desarrollo y Tecnología_, nombre fictici
 |---|---|---|
 | **Makyo** | **Protagonista** (el que controla el jugador) | — |
 | **Guillermo** | Compañero; aparece en el examen (Nivel 1) | Hace **chistes medio raros**, pero **a veces te ayuda** |
-| **Xiomara** _(¿o "Selene"? confirmar nombre)_ | Compañera | **Seria**, un poco **científica** |
+| **Xiomara** | Compañera | Chica de **modas** e **influencer** |
+| **Selene** | Compañera | **Seria**, un poco **científica** |
 | **Erick** | Compañero que te puede ayudar | **Va a tener un papel muy importante** en la historia (por definir) |
 | **Claude** | Mascota / **acompañante** que te sigue en todas las misiones y te guía | — |
 | **El profesor** | Vigila el examen y te manda al 4.º piso | — |
@@ -119,7 +120,7 @@ institución **IDT** (_Institución de Desarrollo y Tecnología_, nombre fictici
 - En el **Nivel 1** aparece al menos uno de los compañeros (Guillermo).
 - Desde el **Nivel 2 / exploración** aparecen todos por los salones y pasillos;
   se puede **hablar con ellos** y **uno puede acompañarte**.
-- Sprites listos en `proyecto/assets/characters/`.
+- Sprites listos en `proyecto/assets/characters/` (falta el de **Selene**).
 
 ---
 
@@ -137,7 +138,7 @@ institución **IDT** (_Institución de Desarrollo y Tecnología_, nombre fictici
 - [ ] **Mecánica principal del Nivel 2** (escaleras con pesadillas).
 - [ ] **Papel exacto de Erick** en la historia.
 - [ ] **Nombre del juego:** El Sustitutorio / Sustiroom / Vigilia.
-- [ ] **Nombre de la compañera seria:** Xiomara o Selene.
+- [ ] **Sprite de Selene** (todavía no existe).
 - [ ] **Economía y tienda:** en Discord se dijo que la prioridad era "el primer
       nivel y el sistema de economía con la tienda". ¿Sigue en la historia?
 - [ ] **Multijugador:** la versión anterior lo tenía (hasta 4). ¿Se deja para

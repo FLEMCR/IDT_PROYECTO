@@ -36,7 +36,8 @@ o leelo antes de empezar a programar.
 | **Nivel 3 — La noche** | Son las 12 de la noche y la puerta está cerrada. Sobrevive a las pesadillas y a un **espectro**, guiado por **Claude**. | Desde arriba · al esconderse, cambia a una escena con Claude en grande |
 
 **Personajes:** Makyo (protagonista) · Guillermo (chistes raros, a veces ayuda) ·
-Xiomara (seria, científica) · Erick (te ayuda; papel importante) · Claude
+Xiomara (modas, influencer) ·
+Selene (seria, científica) · Erick (te ayuda; papel importante) · Claude
 (mascota que te acompaña y guía).
 
 ---
